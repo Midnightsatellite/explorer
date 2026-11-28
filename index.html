@@ -53,6 +53,7 @@ h2{font-size:clamp(28px,4vw,40px);margin-top:10px}
 header{position:sticky;top:0;z-index:10;background:rgba(5,8,22,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
 nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.1em;font-size:15px}
+@media(max-width:600px){.brand .full{display:none}header .btn-line{display:none}}
 .logo{width:36px;height:36px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--gold-ink);font-size:18px}
 
 /* Stars + Saturn */
@@ -69,7 +70,7 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 
 /* Hero */
 .hero{position:relative;overflow:hidden}
-.hero-grid{position:relative;display:grid;gap:36px;align-items:center;padding:48px 0 64px}
+.hero-grid{position:relative;display:grid;gap:36px;align-items:center;padding:48px 20px 64px}
 @media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr}}
 .pill{display:inline-block;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--teal)}
 h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin-top:20px}
@@ -152,7 +153,7 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
 <header>
   <div class="wrap">
     <nav>
-      <a href="#top" class="brand"><span class="logo">🪐</span><span>MIDNIGHT SATELLITE <span style="color:var(--gold)">•</span> SPACE EXPLORER</span></a>
+      <a href="#top" class="brand"><span class="logo">🪐</span><span>MIDNIGHT SATELLITE<span class="full"> <span style="color:var(--gold)">•</span> SPACE EXPLORER</span></span></a>
       <div class="btns">
         <a class="btn btn-line btn-sm" href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free</a>
         <a class="btn btn-gold btn-sm" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">☕ Go Pro</a>
