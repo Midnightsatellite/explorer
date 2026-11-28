@@ -121,6 +121,11 @@ td:last-child{color:var(--gold);font-weight:600}
 .parents{display:grid;gap:20px;align-items:center;margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px}
 @media(min-width:900px){.parents{grid-template-columns:1.3fr .7fr}}
 .parents ul{margin:14px 0 0}
+/* YouTube subscribe */
+.btn-yt{background:#e62117;color:#fff;box-shadow:0 8px 24px rgba(230,33,23,.25)}
+.btn-yt:hover{background:#ff2a1f}
+@media(max-width:600px){.btn-yt .full{display:none}}
+@media(max-width:440px){header .btn-yt{display:none}}
 /* Contact */
 .contact{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
 .contact .card h3{font-size:20px;margin:14px 0 6px}
@@ -158,6 +163,7 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
       <a href="#top" class="brand"><span class="logo">🪐</span><span>MIDNIGHT SATELLITE<span class="full"> <span style="color:var(--gold)">•</span> SPACE EXPLORER</span></span></a>
       <div class="btns">
         <a data-goatcounter-click="lp-explore-free-top" class="btn btn-line btn-sm" href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free</a>
+        <a data-goatcounter-click="lp-subscribe-top" class="btn btn-yt btn-sm" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe free on YouTube">🔔<span class="full"> Subscribe</span></a>
         <a data-goatcounter-click="lp-go-pro-top" class="btn btn-gold btn-sm" href="https://ko-fi.com/midnightsatellite/tiers" target="_blank" rel="noopener">☕ Go Pro</a>
       </div>
     </nav>
@@ -180,6 +186,7 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
         </div>
         <p class="muted" style="margin-top:16px;font-size:14px">Free forever • Pro adds saved views and 4K pictures</p>
         <p style="margin-top:18px"><a class="link-gold" href="https://www.youtube.com/shorts/Ic_wkzjGEK0" target="_blank" rel="noopener">▶ Watch the Saturn Short on YouTube</a></p>
+        <p style="margin-top:10px"><a data-goatcounter-click="lp-subscribe-hero" class="link-gold" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe free on YouTube for new space videos</a></p>
       </div>
       <div>
         <div class="saturn" role="img" aria-label="Illustration of Saturn and its rings">
@@ -210,7 +217,7 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
           <li><span class="tick">✓</span>From the One Fact series on the Midnight Satellite YouTube channel</li>
           <li><span class="tick">✓</span>A perfect first stop before you fly to Saturn in the explorer</li>
         </ul>
-        <a class="btn btn-line" style="margin-top:24px" href="https://www.youtube.com/shorts/Ic_wkzjGEK0" target="_blank" rel="noopener">Watch more on YouTube ↗</a>
+        <div class="btns" style="margin-top:24px"><a data-goatcounter-click="lp-subscribe-short" class="btn btn-yt" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe free</a><a class="btn btn-line" href="https://www.youtube.com/@MidnightSatellite/shorts" target="_blank" rel="noopener">Watch more Shorts ↗</a></div>
       </div>
     </div>
   </section>
@@ -370,6 +377,7 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
       <a href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free</a>
       <a href="#kids">For kids and classrooms</a>
       <a href="#contact">Contact and feedback</a>
+      <a data-goatcounter-click="lp-subscribe-footer" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe on YouTube</a>
       <a href="#short">YouTube Short</a>
       <a href="https://ko-fi.com/midnightsatellite/tiers" target="_blank" rel="noopener">Support on Ko-fi</a>
     </nav>
@@ -378,6 +386,13 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
 
 <script>
 {
+  // Logo: back to the very top (the bar is sticky, so a plain #top jump can look like nothing happened)
+  document.querySelector('.brand').addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', location.pathname);
+  });
+
   // Stars – scattered the same way every time
   document.querySelectorAll('.stars').forEach(box => {
     let html = '';
