@@ -13,7 +13,7 @@ VOICE: late-night, calm, friendly – a space channel inviting you to try someth
 IDEA: a mission poster at midnight – one planet, one clear "launch" button.
 PICTURE: a drawn Saturn with rings over a scattered starfield.
 COLOUR and TYPE: deep night blue, gold accent, teal for ticks; Space Grotesk titles, IBM Plex Sans body.
-LAYOUT: sticky nav, hero, Short, 3 steps, Free vs Pro, how Pro works, FAQ, footer.
+LAYOUT: sticky nav, hero, Short, 3 steps, what's inside, support, FAQ, footer.
 */
 
 /* ===== EDIT YOUR COLOURS HERE ===== */
@@ -110,7 +110,8 @@ th,td{padding:14px 16px;border-top:1px solid var(--line)}
 thead th{border-top:0;background:var(--surface-2)}
 td:last-child{color:var(--gold);font-weight:600}
 
-/* How Pro works */
+/* Support */
+.support{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 .band{background:#090f2a;border-block:1px solid var(--line)}
 .num{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;font-weight:700}
 
@@ -139,7 +140,7 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
       <a href="#top" class="brand"><span class="logo">🪐</span><span>MIDNIGHT SATELLITE <span style="color:var(--gold)">•</span> SPACE EXPLORER</span></a>
       <div class="btns">
         <a class="btn btn-line btn-sm" href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free</a>
-        <a class="btn btn-gold btn-sm" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">☕ Go Pro</a>
+        <a class="btn btn-gold btn-sm" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">☕ Support</a>
       </div>
     </nav>
   </div>
@@ -157,9 +158,9 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
         <p class="lead">Explore the solar system in your browser. Drag to rotate, scroll to zoom, click a planet name to fly there. Sizes and distances are compressed so everything fits on screen.</p>
         <div class="btns" style="margin-top:28px">
           <a class="btn btn-gold" href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free ↗</a>
-          <a class="btn btn-white" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">Go Pro on Ko-fi ↗</a>
+          <a class="btn btn-white" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">Support on Ko-fi ↗</a>
         </div>
-        <p class="muted" style="margin-top:16px;font-size:14px">Free forever • Pro unlocks guided tours + extras</p>
+        <p class="muted" style="margin-top:16px;font-size:14px">Free forever • No sign-up • English and French</p>
         <p style="margin-top:18px"><a class="link-gold" href="https://www.youtube.com/shorts/Ic_wkzjGEK0" target="_blank" rel="noopener">▶ Watch the Saturn Short on YouTube</a></p>
       </div>
       <div>
@@ -203,65 +204,29 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
     <div class="grid3">
       <article class="card"><span class="step-n">1</span><div class="icon">🚀</div><h3>Open in browser</h3><p class="muted">No download. No install. It just opens and works.</p></article>
       <article class="card"><span class="step-n">2</span><div class="icon">🖱️</div><h3>Drag, scroll, click to fly</h3><p class="muted">Move around the solar system with simple touches or a mouse.</p></article>
-      <article class="card"><span class="step-n">3</span><div class="icon">☕</div><h3>Go Pro for tours</h3><p class="muted">Want a guide? Pro adds tours, constellations and more.</p></article>
+      <article class="card"><span class="step-n">3</span><div class="icon">▶️</div><h3>Take the guided tour</h3><p class="muted">Want a guide? Press Guided tour and it flies you around for you.</p></article>
     </div>
     <div class="card hint">Drag to rotate • Pinch / scroll to zoom • Tap a name to fly there</div>
   </section>
 
-  <!-- FREE VS PRO -->
-  <section id="pricing" class="wrap section">
+  <!-- WHAT'S INSIDE -->
+  <section id="inside" class="wrap section">
     <div class="center">
-      <p class="label">FREE VS PRO</p>
-      <h2>Start free. Upgrade when you want a guide.</h2>
+      <p class="label">WHAT'S INSIDE</p>
+      <h2>Everything is free. All of it.</h2>
     </div>
-    <div class="plans">
-      <article class="card plan">
-        <p style="font-weight:700">FREE</p>
-        <p class="price">$0</p>
-        <p class="muted">For curious explorers.</p>
-        <ul class="list muted">
-          <li><span class="tick">✓</span>Solar system explorer</li>
-          <li><span class="tick">✓</span>Fly to planets</li>
-          <li><span class="tick">✓</span>Drag / zoom / pan</li>
-          <li><span class="tick">✓</span>Works on desktop and mobile</li>
-        </ul>
-        <a class="btn btn-line" href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore now ↗</a>
-      </article>
-      <article class="card plan pro">
-        <span class="badge">FOR TEACHERS + SPACE FANS</span>
-        <p style="font-weight:700;color:var(--gold)">PRO</p>
-        <p class="price">$4<small>/month</small> <small>or $29 one-time</small></p>
-        <p class="muted">Guided tours and extras.</p>
-        <ul class="list">
-          <li><span class="tick">✓</span>Everything in Free</li>
-          <li><span class="tick">✓</span>Guided tours</li>
-          <li><span class="tick">✓</span>Constellations</li>
-          <li><span class="tick">✓</span>Time travel / save your favourite views</li>
-          <li><span class="tick">✓</span>High-res textures</li>
-          <li><span class="tick">✓</span>New features first</li>
-        </ul>
-        <a class="btn btn-gold" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">☕ Go Pro on Ko-fi</a>
-        <p class="muted center" style="margin-top:12px;font-size:14px">Paid on Ko-fi. You get the secret Pro link in your Ko-fi welcome message.</p>
-      </article>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>What you get</th><th>Free</th><th>Pro</th></tr></thead>
-        <tbody id="compare"></tbody>
-      </table>
-    </div>
+    <div class="grid3" id="features"></div>
   </section>
 
-  <!-- HOW PRO WORKS -->
+  <!-- SUPPORT -->
   <section class="band">
-    <div class="wrap section">
-      <h2>How Pro works</h2>
-      <p class="muted" style="margin-top:10px">No login, no app to install.</p>
-      <div class="grid3">
-        <div class="card"><span class="num">1</span><h3>Click Go Pro on Ko-fi</h3><p class="muted">Choose the option that suits you.</p></div>
-        <div class="card"><span class="num">2</span><h3>Monthly or one-time</h3><p class="muted">$4/month or $29 one-time. Simple and clear.</p></div>
-        <div class="card"><span class="num">3</span><h3>Get your secret Pro link</h3><p class="muted">Find it in your Ko-fi welcome message. Open it and explore.</p></div>
+    <div class="wrap section support">
+      <div>
+        <p class="label gold">☕ SUPPORT THE PROJECT</p>
+        <h2>Enjoying the trip? Buy me a coffee.</h2>
+        <p class="muted" style="margin-top:12px;max-width:600px">Space Explorer stays free with no ads. If you enjoy it, a coffee on Ko-fi helps pay for new features, new places to fly to, and the Midnight Satellite videos behind them.</p>
       </div>
+      <a class="btn btn-gold" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
     </div>
   </section>
 
@@ -270,8 +235,9 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
     <p class="label gold">★ FAQ</p>
     <h2>Good questions</h2>
     <details><summary>Do I need to install anything?</summary><p>No. Space Explorer runs in your browser on desktop and mobile.</p></details>
-    <details><summary>How do I get Pro after paying?</summary><p>Check your Ko-fi welcome message for the secret Pro link. Open that link to start Pro.</p></details>
-    <details><summary>Can I cancel?</summary><p>Yes, cancel anytime on Ko-fi.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. Every feature is free, with no ads and no account needed.</p></details>
+    <details><summary>Does it work on my phone?</summary><p>Yes. Drag with one finger to rotate and pinch to zoom.</p></details>
+    <details><summary>How can I support it?</summary><p>Buy a coffee on Ko-fi, or watch and share the Midnight Satellite videos on YouTube.</p></details>
     <div class="card ready">
       <span style="font-size:22px">⏱</span>
       <p>Ready to fly? It takes less than a minute to start.</p>
@@ -290,7 +256,7 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
     <nav aria-label="Footer">
       <a href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free</a>
       <a href="#short">YouTube Short</a>
-      <a href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">Ko-fi</a>
+      <a href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">Support on Ko-fi</a>
     </nav>
   </div>
 </footer>
@@ -307,15 +273,20 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
     box.innerHTML = html;
   });
 
-  // Comparison table – edit the rows here
-  const rows = [
-    ['Solar system explorer','✓','✓'], ['Fly to planets','✓','✓'],
-    ['Drag / zoom / pan','✓','✓'], ['Desktop + mobile','✓','✓'],
-    ['Guided tours','—','✓'], ['Constellations','—','✓'],
-    ['Save favourite views','—','✓'], ['High-res textures','—','✓']
+  // Features – edit the list here
+  const features = [
+    ['▶️','Guided tour','Sit back and let it fly you around the solar system.'],
+    ['🎬','20-minute documentary','Press play and watch a 20-minute trip through space.'],
+    ['✨','Constellations and star signs','Turn on the lines and names of the constellations.'],
+    ['🔴','The ISS, live','See where the space station is right now.'],
+    ['⚖️','Compare sizes','Put planets and stars side by side.'],
+    ['📸','Photo mode','Hide the buttons and frame your own shot.'],
+    ['⏩','Time travel','Speed up time, rewind, or jump to eclipses and meteor showers.'],
+    ['🌌','Beyond the planets','Moons, comets, nebulae, black holes and galaxies.'],
+    ['🇫🇷','English and French','Switch language with one tap.']
   ];
-  document.getElementById('compare').innerHTML =
-    rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  document.getElementById('features').innerHTML = features.map(f =>
+    `<article class="card"><div class="icon">${f[0]}</div><h3>${f[1]}</h3><p class="muted">${f[2]}</p></article>`).join('');
 }
 </script>
 </body>
