@@ -348,7 +348,8 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
         <div class="icon">💡</div>
         <h3>Send feedback or ideas</h3>
         <p class="muted">What did you like? What should we add next? A planet, a mission, a game, anything!</p>
-        <a class="btn btn-line" id="feedbackBtn" href="mailto:midnightsatellite.hello@gmail.com?subject=Idea%20for%20Space%20Explorer">💡 Share an idea</a>
+        <a class="btn btn-line" id="feedbackBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSes3_liYV5q7NGC6LEhhrW86TnQgJjpScfjkXiIEP8onDo22A/viewform" target="_blank" rel="noopener">💡 Share an idea ↗</a>
+        <p class="muted" style="margin-top:10px;font-size:13px">A short form, 1 minute. No sign-in needed.</p>
       </article>
     </div>
   </section>
@@ -396,16 +397,17 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
     ['🇫🇷','English and French','Switch language with one tap.']
   ];
   // Kids cards – edit the list here
+  const S = 'https://midnightsatellite.github.io/space/';
   const kids = [
-    ['❓','Space quiz','Test yourself on planets, rockets and astronauts. Can you get every answer right?','Try the quiz'],
-    ['🎂','Your age on other planets','On Mars you would be much younger! See your age and weight on every planet.','Find your space age'],
-    ['🐾','Animals in space','Meet the dogs, monkeys, a cat, tortoises and tiny water bears that flew before people.','Meet the animals'],
-    ['💌','Space postcard','Make a postcard from anywhere in space and send it to a friend.','Make a postcard'],
-    ['✨','One amazing fact','Saturn would float in water. Get a new mind-blowing fact in 30 seconds.','Get a fact'],
-    ['⚖️','How big is it?','Put Earth next to Jupiter or the Sun and see how tiny we really are.','Compare sizes']
+    ['❓','Space quiz','Test yourself on planets, rockets and astronauts. Can you get every answer right?','Try the quiz', S + '?quiz=easy'],
+    ['🎂','Your age on other planets','On Mars you would be much younger! See your age and weight on every planet.','Find your space age', S + '?age=1'],
+    ['🐾','Animals in space','Meet the dogs, monkeys, a cat, tortoises and tiny water bears that flew before people.','Meet the animals', S + '?go=AN_All'],
+    ['💌','Space postcard','Start at Saturn, turn it the way you like, then press 📸 Postcard to save your own picture.','Make a postcard', S + '?go=Saturn'],
+    ['✨','One amazing fact','Saturn would float in water. Get a new mind-blowing fact in 30 seconds.','Get a fact', S + '?open=fact'],
+    ['⚖️','How big is it?','Put Earth next to Jupiter or the Sun and see how tiny we really are.','Compare sizes', S + '?open=compare']
   ];
   document.getElementById('kidcards').innerHTML = kids.map(k =>
-    `<a class="card kid-card" href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener"><div class="big">${k[0]}</div><h3>${k[1]}</h3><p class="muted">${k[2]}</p><span class="try">${k[3]} →</span></a>`).join('');
+    `<a class="card kid-card" href="${k[4]}" target="_blank" rel="noopener"><div class="big">${k[0]}</div><h3>${k[1]}</h3><p class="muted">${k[2]}</p><span class="try">${k[3]} →</span></a>`).join('');
 
   document.getElementById('features').innerHTML = features.map(f =>
     `<article class="card"><div class="icon">${f[0]}</div><h3>${f[1]}</h3><p class="muted">${f[2]}</p></article>`).join('');
