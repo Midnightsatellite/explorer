@@ -13,7 +13,7 @@ VOICE: late-night, calm, friendly – a space channel inviting you to try someth
 IDEA: a mission poster at midnight – one planet, one clear "launch" button.
 PICTURE: a drawn Saturn with rings over a scattered starfield.
 COLOUR and TYPE: deep night blue, gold accent, teal for ticks; Space Grotesk titles, IBM Plex Sans body.
-LAYOUT: sticky nav, hero, Short, 3 steps, what's inside, kids + parents, free vs pro, how pro works, FAQ, contact, footer.
+LAYOUT: page-wide starfield with astronauts; sticky nav, hero, Short, 3 steps, what's inside, kids + parents, free vs pro, how pro works, FAQ, contact, footer.
 */
 
 /* ===== EDIT YOUR COLOURS HERE ===== */
@@ -31,7 +31,7 @@ p{margin:0}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{max-width:1150px;margin:0 auto;padding:0 20px}
-.section{padding:56px 0}
+.section{padding-block:56px}
 .label{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
 .label.gold{color:var(--gold)}
 h2{font-size:clamp(28px,4vw,40px);margin-top:10px}
@@ -65,7 +65,25 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .saturn .r1{width:118%;height:34%;border:7px solid var(--gold);opacity:.9}
 .saturn .r2{width:98%;height:24%;border:2px solid #fff3c9}
 .saturn.small{width:200px}
-@media (prefers-reduced-motion:no-preference){.saturn{animation:float 6s ease-in-out infinite}}
+@media (prefers-reduced-motion:no-preference){.saturn{animation:float 6s ease-in-out infinite}.stars i.tw{animation:tw var(--d,4s) ease-in-out infinite;animation-delay:var(--dl,0s)}}
+@keyframes tw{50%{opacity:.15}}
+/* Hero: live mini solar system */
+.orrery{position:relative;width:100%;aspect-ratio:1/.72;max-width:600px;margin:0 auto}
+.orrery canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+.orrery .tip{position:absolute;pointer-events:none;transform:translate(-50%,-140%);background:rgba(12,18,42,.95);border:1px solid var(--gold);color:var(--text);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.orrery .tip.on{opacity:1}
+@media(max-width:899px){
+  .wrap.hero-grid{row-gap:0}
+  .hero-text{display:contents}
+  .hero-text>*{order:3}
+  .hero-text>.pill{order:1}
+  .hero-text>h1{order:2}
+  .hero-pic{order:2;margin:18px 0 6px}
+  .hero-pic .status{display:none}
+  .hero-text>.pill{justify-self:start}
+  .orrery{aspect-ratio:1/.64}
+  .hero-text>.lead{margin-top:6px}
+}
 @keyframes float{50%{transform:translateY(-10px)}}
 
 /* Hero */
@@ -112,7 +130,7 @@ thead th{border-top:0;background:var(--surface-2)}
 td:last-child{color:var(--gold);font-weight:600}
 
 /* Kids */
-.kids{background:linear-gradient(180deg,#0b1240,#120c35);border-block:1px solid var(--line)}
+.kids{position:relative;overflow:clip;background:linear-gradient(180deg,rgba(11,18,64,.82),rgba(18,12,53,.82));border-block:1px solid var(--line)}
 #kidcards{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .kid-card{position:relative;overflow:hidden}
 .kid-card .big{font-size:38px;line-height:1}
@@ -126,6 +144,51 @@ td:last-child{color:var(--gold);font-weight:600}
 .btn-yt:hover{background:#ff2a1f}
 @media(max-width:600px){.btn-yt .full{display:none}}
 @media(max-width:440px){header .btn-yt{display:none}}
+/* Whole-page sky, astronauts and rocket (decoration only) */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+header{z-index:20}
+section{position:relative}
+.astro{position:absolute;z-index:2;width:var(--w,84px);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.astro svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.astro .hi{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%) scale(.6);opacity:0;background:#fff;color:#0b1028;font:700 13px/1.2 'IBM Plex Sans',sans-serif;padding:6px 10px;border-radius:12px;white-space:nowrap;transition:.25s;pointer-events:none}
+.astro .hi::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.astro.wave .hi{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.astro.r .hi{left:auto;right:0;transform:translate(0,-100%) scale(.6);transform-origin:right bottom}
+.astro.r.wave .hi{transform:translate(0,-100%) scale(1)}
+.astro.r .hi::after{left:auto;right:18px;margin-left:0}
+.astro.l .hi{left:0;transform:translate(0,-100%) scale(.6);transform-origin:left bottom}
+.astro.l.wave .hi{transform:translate(0,-100%) scale(1)}
+.astro.l .hi::after{left:18px;margin-left:0}
+html{overflow-x:clip}
+/* the kids astronaut sits at the top of its section, so its bubble opens underneath */
+.a-kids .hi{top:auto;bottom:-8px;transform:translate(0,100%) scale(.6);transform-origin:left top}
+.a-kids.wave .hi{transform:translate(0,100%) scale(1)}
+.a-kids .hi::after{bottom:auto;top:-6px;border-top:0;border-bottom:6px solid #fff}
+.astro:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
+@media (prefers-reduced-motion:no-preference){
+  .astro{animation:drift var(--t,9s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+  .astro.wave svg{animation:spin 1s ease-in-out}
+  .rocket.go{animation:fly 6s ease-in-out forwards}
+}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(var(--r0,-8deg))}50%{transform:translate(var(--dx,10px),-16px) rotate(var(--r1,8deg))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rocket{position:absolute;z-index:2;left:-80px;top:var(--top,40px);width:64px;pointer-events:none;opacity:0}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(20deg)}100%{opacity:1;transform:translate(calc(100vw + 160px),-90px) rotate(20deg)}}
+/* where each astronaut floats */
+.a-hero{right:2%;top:12px;--w:70px}
+.a-kids{left:2%;top:28px;--w:90px;--t:11s;--dl:-3s}
+.a-kids2{right:3%;bottom:40px;--w:64px;--t:8s;--dl:-1s;--r0:10deg;--r1:-6deg}
+.a-price{left:1%;top:60px;--w:70px;--t:10s;--dl:-5s}
+.a-contact{right:2%;top:20px;--w:76px;--t:9s;--dl:-2s;--r0:6deg;--r1:-10deg}
+@media(max-width:1100px){.a-price{display:none}}
+@media(max-width:700px){
+  .a-hero{display:none}
+  .a-kids{--w:46px;left:12px;top:2px;--dx:6px}
+  .a-kids2{--w:50px;right:10px;bottom:auto;top:auto}
+  .a-kids2{display:none}
+  .a-contact{--w:56px;right:8px;top:4px}
+}
 /* Contact */
 .contact{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
 .contact .card h3{font-size:20px;margin:14px 0 6px}
@@ -133,7 +196,7 @@ td:last-child{color:var(--gold);font-weight:600}
 .mail{font-weight:600;color:var(--text);overflow-wrap:anywhere}
 /* Support */
 .support{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
-.band{background:#090f2a;border-block:1px solid var(--line)}
+.band{position:relative;background:rgba(9,15,42,.78);border-block:1px solid var(--line)}
 .num{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;font-weight:700}
 
 /* FAQ */
@@ -148,7 +211,7 @@ details p{padding:0 20px 20px;color:var(--muted)}
 .ready p{flex:1;min-width:200px;font-weight:600}
 
 /* Footer */
-footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-size:14px}
+footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px solid var(--line);padding:40px 0;font-size:14px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
 .foot nav{display:grid;gap:8px;padding:0;font-weight:600}
 </style>
@@ -156,6 +219,40 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a5bd9"/><stop offset=".6" stop-color="#0e1a4f"/><stop offset="1" stop-color="#ffd66b"/></linearGradient>
+    <symbol id="astronaut" viewBox="0 0 120 150">
+      <path d="M60 128c-6 8-10 16-8 20" stroke="#ffd66b" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
+      <rect x="28" y="62" width="64" height="58" rx="22" fill="#cfd6ef"/>
+      <rect x="20" y="66" width="20" height="44" rx="9" fill="#9aa3c7"/>
+      <rect x="80" y="66" width="20" height="44" rx="9" fill="#9aa3c7"/>
+      <rect x="34" y="66" width="52" height="54" rx="20" fill="#ffffff"/>
+      <rect x="47" y="82" width="26" height="16" rx="4" fill="#e7ebfa"/>
+      <circle cx="54" cy="90" r="3" fill="#ff6b6b"/><circle cx="62" cy="90" r="3" fill="#6fe6d8"/><circle cx="70" cy="90" r="3" fill="#ffd66b"/>
+      <rect x="14" y="74" width="20" height="14" rx="7" fill="#ffffff" transform="rotate(-25 24 81)"/>
+      <circle cx="13" cy="86" r="7" fill="#e7ebfa"/>
+      <rect x="86" y="70" width="20" height="14" rx="7" fill="#ffffff" transform="rotate(35 96 77)"/>
+      <circle cx="107" cy="64" r="7" fill="#e7ebfa"/>
+      <rect x="38" y="112" width="18" height="24" rx="8" fill="#ffffff"/><rect x="64" y="112" width="18" height="24" rx="8" fill="#ffffff"/>
+      <rect x="36" y="130" width="22" height="10" rx="5" fill="#9aa3c7"/><rect x="62" y="130" width="22" height="10" rx="5" fill="#9aa3c7"/>
+      <circle cx="60" cy="40" r="34" fill="#ffffff"/>
+      <circle cx="60" cy="40" r="34" fill="none" stroke="#cfd6ef" stroke-width="3"/>
+      <rect x="34" y="22" width="52" height="38" rx="19" fill="url(#visor)"/>
+      <path d="M42 32c4-6 12-8 18-8" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="78" cy="50" r="3" fill="#fff" fill-opacity=".6"/>
+      <rect x="56" y="2" width="8" height="10" rx="3" fill="#cfd6ef"/><circle cx="60" cy="2" r="4" fill="#ff6b6b"/>
+    </symbol>
+    <symbol id="rocket" viewBox="0 0 64 64">
+      <path d="M8 36c6-2 12-2 16 2-6 2-12 6-16 12 0-6-2-10 0-14z" fill="#ff9a3c"/>
+      <path d="M14 34c10-18 26-28 44-30-2 18-12 34-30 44z" fill="#f4f6ff"/>
+      <circle cx="40" cy="22" r="6" fill="#3a5bd9" stroke="#cfd6ef" stroke-width="3"/>
+      <path d="M28 48l-8 10 2-12zM14 34l-10 6 12-2z" fill="#ff6b6b"/>
+      <path d="M6 58c4-8 8-12 12-14" stroke="#ffd66b" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<canvas id="sky" aria-hidden="true"></canvas>
 
 <header>
   <div class="wrap">
@@ -175,8 +272,9 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
   <!-- HERO -->
   <section class="hero">
     <div class="stars"></div>
+    <span class="astro a-hero r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi">Hello, explorer! 👋</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
     <div class="wrap hero-grid">
-      <div>
+      <div class="hero-text">
         <span class="pill">✦ FREE IN YOUR BROWSER • NO SIGN-UP</span>
         <h1>Fly to Saturn yourself in 3D.</h1>
         <p class="lead">Explore the solar system in your browser. Drag to rotate, scroll to zoom, click a planet name to fly there. Sizes and distances are compressed so everything fits on screen.</p>
@@ -188,11 +286,12 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
         <p style="margin-top:18px"><a class="link-gold" href="https://www.youtube.com/shorts/Ic_wkzjGEK0" target="_blank" rel="noopener">▶ Watch the Saturn Short on YouTube</a></p>
         <p style="margin-top:10px"><a data-goatcounter-click="lp-subscribe-hero" class="link-gold" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe free on YouTube for new space videos</a></p>
       </div>
-      <div>
-        <div class="saturn" role="img" aria-label="Illustration of Saturn and its rings">
-          <div class="ball"></div><div class="ring r1"></div><div class="ring r2"></div>
+      <div class="hero-pic">
+        <div class="orrery" id="orWrap">
+          <canvas data-goatcounter-click="lp-orrery-planet" id="orrery" role="img" aria-label="Animated solar system: the planets circling the Sun. Tap a planet to fly there in the explorer."></canvas>
+          <span class="tip" id="orTip"></span>
         </div>
-        <div class="status"><span><span class="dot"></span>Saturn is ready</span><span style="color:var(--gold);font-weight:600">Tap a name to fly</span></div>
+        <div class="status"><span><span class="dot"></span><span id="orNow">The planets are moving</span></span><span style="color:var(--gold);font-weight:600">Tap a planet to fly there</span></div>
       </div>
     </div>
   </section>
@@ -245,6 +344,9 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
 
   <!-- KIDS -->
   <section id="kids" class="kids">
+    <span class="astro a-kids l" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi">Ready for launch? 🚀</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <span class="astro a-kids2 r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi">I love Saturn! 🪐</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <svg class="rocket" aria-hidden="true"><use href="#rocket"/></svg>
     <div class="wrap section">
       <div class="center">
         <p class="label gold">🚀 FOR KIDS AND CLASSROOMS</p>
@@ -274,6 +376,7 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
 
   <!-- FREE VS PRO -->
   <section id="pricing" class="wrap section">
+    <span class="astro a-price l" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi">Zero gravity! ✨</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
     <div class="center">
       <p class="label">FREE VS PRO</p>
       <h2>Start free. Go Pro to keep your favourite views.</h2>
@@ -341,6 +444,7 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
 
   <!-- CONTACT + FEEDBACK -->
   <section id="contact" class="wrap section">
+    <span class="astro a-contact r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi">Send us an idea! 💡</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
     <div class="center">
       <p class="label">💬 GET IN TOUCH</p>
       <h2>Questions, ideas or feedback?</h2>
@@ -393,12 +497,172 @@ footer{background:#03050f;border-top:1px solid var(--line);padding:40px 0;font-s
     history.replaceState(null, '', location.pathname);
   });
 
+  // Hero: a live mini solar system (sizes and distances not to scale)
+  {
+    const cv = document.getElementById('orrery'), ctx = cv.getContext('2d');
+    const tip = document.getElementById('orTip'), now = document.getElementById('orNow');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const S = 'https://midnightsatellite.github.io/space/?go=';
+    // name, orbit (0..1 of radius), size, days per year (real), colours [light, dark], extra
+    const P = [
+      ['Mercury', .2,  2.8, 88,    ['#d9cbb8', '#6e6358']],
+      ['Venus',   .29, 4.4, 225,   ['#f3d9a4', '#8a6a3a']],
+      ['Earth',   .38, 4.7, 365,   ['#7fc3ff', '#1d4f8f'], 'moon'],
+      ['Mars',    .47, 3.6, 687,   ['#ff9a6b', '#8a3518']],
+      ['Jupiter', .6,  10.5, 4333, ['#f1d3a8', '#8b6440']],
+      ['Saturn',  .74, 8.8, 10759, ['#f3dca0', '#8d7240'], 'rings'],
+      ['Uranus',  .85, 5.6, 30687, ['#b9f1f4', '#3d8f9c']],
+      ['Neptune', .97, 5.4, 60190, ['#8fb4ff', '#26419c']]
+    ];
+    // start each planet where it really is today (roughly), then speed time up
+    const J2000 = Date.UTC(2000, 0, 1.5), L0 = [252, 182, 100, 355, 34, 50, 314, 304];
+    const days0 = (Date.now() - J2000) / 864e5;
+    let W = 0, H = 0, R = 0, cx = 0, cy = 0, simDays = 0, last = 0, hover = -1, pos = [];
+    const TILT = .56, SPEED = 40; // days of planet time per second of screen time
+    function size() {
+      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      cx = W / 2; cy = H / 2; R = Math.min(W / 2 - 14, (H / 2 - 14) / TILT);
+    }
+    function ball(x, y, r, c, glow) {
+      const g = ctx.createRadialGradient(x - r * .4, y - r * .4, r * .1, x, y, r);
+      g.addColorStop(0, c[0]); g.addColorStop(1, c[1]);
+      if (glow) { ctx.shadowColor = c[0]; ctx.shadowBlur = glow; }
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const k = Math.max(.8, Math.min(1.6, W / 330)); // planet size scale
+      // orbits
+      ctx.lineWidth = 1;
+      P.forEach((p, i) => { ctx.strokeStyle = i === hover ? 'rgba(255,214,107,.55)' : 'rgba(150,170,255,.16)';
+        ctx.beginPath(); ctx.ellipse(cx, cy, p[1] * R, p[1] * R * TILT, 0, 0, 7); ctx.stroke(); });
+      pos = P.map((p, i) => {
+        const a = (L0[i] + 360 * (days0 + simDays) / p[3]) * Math.PI / 180;
+        return { i, x: cx + Math.cos(a) * p[1] * R, y: cy + Math.sin(a) * p[1] * R * TILT, r: p[2] * k, a };
+      });
+      const sun = () => { const sr = 15 * k; const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, sr * 3.2);
+        g.addColorStop(0, 'rgba(255,214,107,.55)'); g.addColorStop(1, 'rgba(255,214,107,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, sr * 3.2, 0, 7); ctx.fill();
+        ball(cx, cy, sr, ['#fff6d0', '#ffb43a'], 30); };
+      // far side first, then the Sun, then the near side
+      const order = pos.slice().sort((a, b) => a.y - b.y);
+      let sunDone = false;
+      order.forEach(q => {
+        if (!sunDone && q.y > cy) { sun(); sunDone = true; }
+        const p = P[q.i];
+        if (p[5] === 'rings') { // back half of the rings
+          ctx.strokeStyle = 'rgba(255,220,150,.75)'; ctx.lineWidth = q.r * .32;
+          ctx.beginPath(); ctx.ellipse(q.x, q.y, q.r * 2.1, q.r * .7, -.35, Math.PI, 2 * Math.PI); ctx.stroke(); }
+        ball(q.x, q.y, q.r, p[4], q.i === hover ? 18 : 0);
+        if (p[5] === 'rings') { ctx.beginPath(); ctx.ellipse(q.x, q.y, q.r * 2.1, q.r * .7, -.35, 0, Math.PI); ctx.stroke(); }
+        if (p[5] === 'moon') { const m = (days0 + simDays) / 27.3 * 2 * Math.PI;
+          ball(q.x + Math.cos(m) * q.r * 2.2, q.y + Math.sin(m) * q.r * 2.2 * .5, q.r * .3, ['#eeeeee', '#777777']); }
+      });
+      if (!sunDone) sun();
+      if (hover >= 0) { const q = pos[hover]; tip.style.left = q.x + 'px'; tip.style.top = (q.y - q.r) + 'px'; }
+    }
+    function frame(t) {
+      if (last) simDays += Math.min(t - last, 100) / 1000 * SPEED;
+      last = t; draw();
+      if (running) requestAnimationFrame(frame);
+    }
+    let running = false;
+    const start = () => { if (still || running) return; running = true; last = 0; requestAnimationFrame(frame); };
+    const stop = () => { running = false; };
+    function pick(e) {
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      let best = -1, bd = 1e9;
+      pos.forEach(q => { const d = Math.hypot(q.x - x, q.y - y); if (d < Math.max(q.r + 10, 18) && d < bd) { bd = d; best = q.i; } });
+      return best;
+    }
+    cv.addEventListener('pointermove', e => {
+      const h = pick(e); if (h === hover) return; hover = h;
+      tip.classList.toggle('on', h >= 0); if (h >= 0) { tip.textContent = P[h][0] + ' · fly there →'; now.textContent = P[h][0]; }
+      if (!running) draw();
+    });
+    cv.addEventListener('pointerleave', () => { hover = -1; tip.classList.remove('on'); now.textContent = 'The planets are moving'; if (!running) draw(); });
+    cv.addEventListener('click', e => {
+      const h = pick(e);
+      window.open(S + (h >= 0 ? P[h][0] : 'Saturn'), '_blank', 'noopener');
+    });
+    new ResizeObserver(() => { size(); draw(); }).observe(cv);
+    new IntersectionObserver(es => es[0].isIntersecting ? start() : stop()).observe(cv);
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    size(); draw();
+  }
+
+  // Whole-page sky: twinkling stars in 3 layers that drift with scrolling, plus shooting stars
+  {
+    const sky = document.getElementById('sky'), c = sky.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, stars = [], shoot = null, nextShoot = 2500, on = true, lastT = 0;
+    const COLORS = ['#ffffff', '#ffffff', '#ffe9b0', '#cfe0ff', '#bfe8ff'];
+    function build() {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight; sky.width = w * d; sky.height = h * d; c.setTransform(d, 0, 0, d, 0, 0);
+      const n = Math.round(w * h / 4200);
+      stars = Array.from({ length: n }, (_, i) => ({
+        x: Math.random() * w, y: Math.random() * h * 3, z: [0.15, 0.35, 0.6][i % 3],
+        r: [0.6, 1, 1.5][i % 3] * (Math.random() * .6 + .7), p: Math.random() * 6.3, s: Math.random() * 1.5 + .5,
+        col: COLORS[i % COLORS.length]
+      }));
+    }
+    function draw(t) {
+      c.clearRect(0, 0, w, h);
+      const sy = scrollY;
+      for (const st of stars) {
+        const y = ((st.y - sy * st.z) % (h * 3) + h * 3) % (h * 3);
+        if (y > h) continue;
+        const a = still ? .7 : .45 + .45 * Math.sin(st.p + t / 1000 * st.s);
+        c.globalAlpha = a; c.fillStyle = st.col; c.beginPath(); c.arc(st.x, y, st.r, 0, 7); c.fill();
+      }
+      c.globalAlpha = 1;
+      if (shoot) {
+        const k = (t - shoot.t0) / 900;
+        if (k > 1) shoot = null; else {
+          const x = shoot.x + shoot.dx * k, y = shoot.y + shoot.dy * k;
+          const g = c.createLinearGradient(x, y, x - shoot.dx * .25, y - shoot.dy * .25);
+          g.addColorStop(0, 'rgba(255,255,255,' + (1 - k) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+          c.strokeStyle = g; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.lineTo(x - shoot.dx * .25, y - shoot.dy * .25); c.stroke();
+        }
+      }
+    }
+    function loop(t) {
+      if (!on) return;
+      if (!still && !shoot && t > nextShoot) {
+        shoot = { t0: t, x: Math.random() * w * .7 + w * .2, y: Math.random() * h * .4, dx: -(260 + Math.random() * 200), dy: 140 + Math.random() * 80 };
+        nextShoot = t + 4000 + Math.random() * 6000;
+      }
+      draw(t); lastT = t;
+      if (!still) requestAnimationFrame(loop);
+    }
+    build(); draw(0);
+    addEventListener('resize', () => { build(); draw(lastT); });
+    if (still) addEventListener('scroll', () => draw(0), { passive: true });
+    else requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange', () => { on = !document.hidden; if (on && !still) requestAnimationFrame(loop); });
+  }
+
+  // Astronauts: tap or press Enter to make them wave hello
+  document.querySelectorAll('.astro').forEach(a => {
+    const wave = () => { a.classList.remove('wave'); void a.offsetWidth; a.classList.add('wave'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('wave'), 2200); };
+    a.addEventListener('click', wave);
+    a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wave(); } });
+  });
+
+  // Rocket: flies across the kids section when it comes into view
+  {
+    const r = document.querySelector('.rocket');
+    if (r) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { r.classList.add('go'); ob.disconnect(); } }, { threshold: .4 }).observe(r.parentElement);
+  }
+
   // Stars – scattered the same way every time
   document.querySelectorAll('.stars').forEach(box => {
     let html = '';
     for (let i = 0; i < 72; i++) {
       const size = i % 7 === 0 ? 3 : i % 3 === 0 ? 2 : 1;
-      html += `<i style="left:${(i*37.7+11)%100}%;top:${(i*23.3+7)%100}%;width:${size}px;height:${size}px;opacity:${0.28+((i*13)%50)/100}"></i>`;
+      html += `<i class="${i % 3 === 0 ? 'tw' : ''}" style="left:${(i*37.7+11)%100}%;top:${(i*23.3+7)%100}%;width:${size}px;height:${size}px;opacity:${0.28+((i*13)%50)/100};--d:${3+(i%5)}s;--dl:-${(i*0.7)%5}s"></i>`;
     }
     box.innerHTML = html;
   });
