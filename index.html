@@ -168,9 +168,12 @@ section{position:relative}
 .astro.l .hi::after{left:18px;margin-left:0}
 html{overflow-x:clip}
 /* the kids astronaut sits at the top of its section, so its bubble opens underneath */
-.a-kids .hi{top:auto;bottom:-8px;transform:translate(0,100%) scale(.6);transform-origin:left top}
-.a-kids.wave .hi{transform:translate(0,100%) scale(1)}
-.a-kids .hi::after{bottom:auto;top:-6px;border-top:0;border-bottom:6px solid #fff}
+/* the hero astronaut floats just under the sticky header: open its bubble underneath too, or the header hides it */
+.astro.a-kids .hi,.astro.a-hero .hi{top:auto;bottom:-8px;transform:translate(0,100%) scale(.6)}
+.astro.a-kids .hi{transform-origin:left top}
+.astro.a-hero .hi{transform-origin:right top}
+.astro.a-kids.wave .hi,.astro.a-hero.wave .hi{transform:translate(0,100%) scale(1)}
+.astro.a-kids .hi::after,.astro.a-hero .hi::after{bottom:auto;top:-6px;border-top:0;border-bottom:6px solid #fff}
 .astro:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
 @media (prefers-reduced-motion:no-preference){
   .astro{animation:drift var(--t,9s) ease-in-out infinite;animation-delay:var(--dl,0s)}
@@ -279,7 +282,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
   <!-- HERO -->
   <section class="hero">
     <div class="stars"></div>
-    <span class="astro a-hero r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi">Hello, explorer! 👋</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <span class="astro a-hero r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi" data-fr="Salut, explorateur ! 👋">Hello, explorer! 👋</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
     <div class="wrap hero-grid">
       <div class="hero-text">
         <span class="pill">✦ FREE IN YOUR BROWSER • NO SIGN-UP</span>
@@ -351,8 +354,8 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 
   <!-- KIDS -->
   <section id="kids" class="kids">
-    <span class="astro a-kids l" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi">Ready for launch? 🚀</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
-    <span class="astro a-kids2 r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi">I love Saturn! 🪐</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <span class="astro a-kids l" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi" data-fr="Prêt pour le décollage ? 🚀">Ready for launch? 🚀</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <span class="astro a-kids2 r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi" data-fr="J'adore Saturne ! 🪐">I love Saturn! 🪐</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
     <svg class="rocket" aria-hidden="true"><use href="#rocket"/></svg>
     <div class="wrap section">
       <div class="center">
@@ -384,7 +387,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 
   <!-- FREE VS PRO -->
   <section id="pricing" class="wrap section">
-    <span class="astro a-price l" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi">Zero gravity! ✨</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <span class="astro a-price l" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi" data-fr="Apesanteur ! ✨">Zero gravity! ✨</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
     <div class="center">
       <p class="label">FREE VS PRO</p>
       <h2>Start free. Go Pro for weekly quests and badges.</h2>
@@ -457,7 +460,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 
   <!-- CONTACT + FEEDBACK -->
   <section id="contact" class="wrap section">
-    <span class="astro a-contact r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi">Send us an idea! 💡</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <span class="astro a-contact r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi" data-fr="Envoie-nous une idée ! 💡">Send us an idea! 💡</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
     <div class="center">
       <p class="label">💬 GET IN TOUCH</p>
       <h2>Questions, ideas or feedback?</h2>
@@ -656,6 +659,15 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
     else requestAnimationFrame(loop);
     document.addEventListener('visibilitychange', () => { on = !document.hidden; if (on && !still) requestAnimationFrame(loop); });
   }
+
+  // Astronauts speak French when the visitor uses French: same choice as the 3D explorer (EN/FR button), else ?lang=fr, else the browser language
+  let lpFr = false;
+  try { lpFr = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('ss_lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en')) === 'fr'; } catch (e) { }
+  if (lpFr) document.querySelectorAll('.astro').forEach(a => {
+    const hi = a.querySelector('.hi[data-fr]');
+    if (hi) hi.textContent = hi.dataset.fr;
+    a.setAttribute('aria-label', 'Astronaute. Touche pour dire bonjour');
+  });
 
   // Astronauts: tap or press Enter to make them wave hello
   document.querySelectorAll('.astro').forEach(a => {
