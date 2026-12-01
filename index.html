@@ -120,6 +120,9 @@ h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin-top:20px}
 .short-pic{position:relative;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#090f2e;padding:24px;text-align:center}
 .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#ff3b3b;display:grid;place-items:center;font-size:28px;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .short-text{padding:32px}
+.short-vid{padding:0;background:#000;min-height:0;aspect-ratio:9/16;max-height:640px;justify-self:center;width:100%}
+.short-vid video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.short-vid.playing .play{opacity:0;transition:opacity .4s}.short-vid:hover .play{opacity:1}
 ul.list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
 
 /* Steps */
@@ -310,7 +313,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
           <a data-goatcounter-click="lp-go-pro-hero" class="btn btn-white" href="https://ko-fi.com/midnightsatellite/tiers" target="_blank" rel="noopener">Go Pro on Ko-fi ↗</a>
         </div>
         <p class="muted" style="margin-top:16px;font-size:14px">Free forever • Pro adds weekly Space Quests, badges, saved views and 4K pictures</p>
-        <p style="margin-top:18px"><a class="link-gold" href="https://www.youtube.com/shorts/Ic_wkzjGEK0" target="_blank" rel="noopener">▶ Watch the Saturn Short on YouTube</a></p>
+        <p style="margin-top:18px"><a class="link-gold" href="#short">▶ Watch the 30-second galaxy tour</a></p>
         <p style="margin-top:10px"><a data-goatcounter-click="lp-subscribe-hero" class="link-gold" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe free on YouTube for new space videos</a></p>
       </div>
       <div class="hero-pic">
@@ -326,27 +329,34 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
   <!-- YOUTUBE SHORT -->
   <section id="short" class="wrap section">
     <div class="card short">
-      <a class="short-pic" href="https://www.youtube.com/shorts/Ic_wkzjGEK0" target="_blank" rel="noopener">
-        <div class="stars"></div>
-        <div style="position:relative">
-          <div class="saturn small"><div class="ball"></div><div class="ring r1"></div><div class="ring r2"></div></div>
-          <span class="play" aria-hidden="true">▶</span>
-        </div>
-        <p style="position:relative;margin-top:12px;font-weight:700">ONE FACT • Saturn would float in water</p>
-        <p class="muted" style="position:relative;font-size:14px">30-second Short on YouTube</p>
+      <a class="short-pic short-vid" id="tourLink" href="https://youtube.com/shorts/F8Jgv31Ezlw" target="_blank" rel="noopener" data-goatcounter-click="lp-galaxy-tour-video">
+        <video id="tourVid" muted loop playsinline preload="none" poster="galaxy-tour-en.jpg" aria-label="30-second tour of the universe, filmed in Space Explorer">
+          <source src="galaxy-tour-en.mp4" type="video/mp4">
+        </video>
+        <span class="play" aria-hidden="true">▶</span>
       </a>
       <div class="short-text">
-        <p class="label">WATCH THE SHORT</p>
-        <h2>Watch 30 seconds, then try it.</h2>
-        <p class="muted" style="margin-top:16px">More than 700 Earths could fit inside Saturn… yet it's lighter than water. Its rings stretch almost 280,000 km across, but in most places they're only about 10 metres thick.</p>
+        <p class="label" data-fr="REGARDER LE SHORT">WATCH THE SHORT</p>
+        <h2 data-fr="Le tour de l'univers en 30 secondes.">A 30-second tour of the universe.</h2>
+        <p class="muted" style="margin-top:16px" data-fr="Du système solaire à toute la Voie lactée : la Terre entourée de satellites, les anneaux de Saturne, les constellations et la galaxie d'Andromède. Tout est filmé en direct dans Space Explorer.">From our solar system to the whole Milky Way: Earth wrapped in satellites, Saturn's rings, the constellations and the Andromeda Galaxy. All filmed live in Space Explorer.</p>
         <ul class="list">
-          <li><span class="tick">✓</span>From the One Fact series on the Midnight Satellite YouTube channel</li>
-          <li><span class="tick">✓</span>A perfect first stop before you fly to Saturn in the explorer</li>
+          <li><span class="tick">✓</span><span data-fr="Planètes à leur vraie place, en ce moment">Planets in their real positions, right now</span></li>
+          <li><span class="tick">✓</span><span data-fr="Ensuite, volez où vous voulez vous-même">Then fly anywhere you like yourself</span></li>
         </ul>
-        <div class="btns" style="margin-top:24px"><a data-goatcounter-click="lp-subscribe-short" class="btn btn-yt" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe free</a><a class="btn btn-line" href="https://www.youtube.com/@MidnightSatellite/shorts" target="_blank" rel="noopener">Watch more Shorts ↗</a></div>
+        <div class="btns" style="margin-top:24px"><a data-goatcounter-click="lp-galaxy-tour-sound" class="btn btn-yt" id="tourBtn" href="https://youtube.com/shorts/F8Jgv31Ezlw" target="_blank" rel="noopener" data-fr="▶ Regarder avec le son">▶ Watch with sound</a><a data-goatcounter-click="lp-subscribe-short" class="btn btn-line" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener" data-fr="🔔 S'abonner">🔔 Subscribe free</a></div>
       </div>
     </div>
   </section>
+  <script>
+  (()=>{ let fr=false; try { fr=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('ss_lang')||((navigator.language||'').startsWith('fr')?'fr':'en'))==='fr'; } catch(e){}
+    const v=document.getElementById('tourVid'); if(!v) return;
+    if(fr){ const u='https://youtube.com/shorts/OZTn-Yl4NdA'; document.getElementById('tourLink').href=u; document.getElementById('tourBtn').href=u;
+      v.poster='galaxy-tour-fr.jpg'; v.querySelector('source').src='galaxy-tour-fr.mp4';
+      document.querySelectorAll('#short [data-fr]').forEach(e=>e.textContent=e.dataset.fr); }
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if('IntersectionObserver' in window && !reduce){ new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(v.preload==='none'){v.preload='auto';v.load();} v.play().catch(()=>{}); v.parentElement.classList.add('playing'); } else v.pause(); }),{threshold:.35}).observe(v); }
+  })();
+  </script>
 
   <!-- HOW IT WORKS -->
   <section class="wrap section">
