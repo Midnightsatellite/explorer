@@ -1,776 +1,750 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Space Explorer – Midnight Satellite</title>
-<meta name="description" content="Fly to any planet, moon, star, nebula or black hole in an interactive 3D universe. By Midnight Satellite.">
-<meta property="og:title" content="Space Explorer – Midnight Satellite">
-<meta property="og:description" content="Fly to any planet, moon, star, nebula or black hole in an interactive 3D universe.">
+<meta name="description" content="Fly to Saturn yourself in 3D. A free solar system explorer in your browser, by Midnight Satellite.">
+<link rel="canonical" href="https://midnightsatellite.github.io/explorer/">
+<meta property="og:title" content="Space Explorer – Fly to Saturn in 3D">
+<meta property="og:description" content="A free 3D solar system explorer in your browser, with space quests for kids. By Midnight Satellite.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://midnightsatellite.github.io/space/">
+<meta property="og:url" content="https://midnightsatellite.github.io/explorer/">
 <meta property="og:site_name" content="Midnight Satellite">
 <meta property="og:image" content="https://midnightsatellite.github.io/space/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Saturn in the Midnight Satellite Space Explorer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Space Explorer – Midnight Satellite">
-<meta name="twitter:description" content="Fly to any planet, moon, star, nebula or black hole in an interactive 3D universe.">
+<meta name="twitter:title" content="Space Explorer – Fly to Saturn in 3D">
+<meta name="twitter:description" content="A free 3D solar system explorer in your browser, with space quests for kids. By Midnight Satellite.">
 <meta name="twitter:image" content="https://midnightsatellite.github.io/space/og.jpg">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#020309">
-<link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Space Explorer">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#05060f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪐</text></svg>">
+<link rel="apple-touch-icon" href="https://midnightsatellite.github.io/space/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-  html,body{margin:0;height:100%;background:#020309;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;color:#cfd8ff}
-  canvas{display:block}
-  #ui{position:fixed;left:16px;bottom:16px;background:rgba(10,14,30,.74);backdrop-filter:blur(8px);border:1px solid rgba(140,160,255,.18);border-radius:12px;padding:12px 14px;font-size:13px;display:flex;flex-direction:column;gap:8px;min-width:230px;z-index:5}
-  #ui h1{font-size:14px;margin:0 0 2px;font-weight:600;color:#fff}
-  #ui label{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  #ui input[type=range]{width:110px}
-  #ui select{background:#141a33;color:#e6ebff;border:1px solid #2c3766;border-radius:6px;padding:3px 6px;font-size:13px}
-  #ui #focus{flex:1 1 auto;width:0;min-width:0;max-width:100%;text-overflow:ellipsis}
-  #hint{position:fixed;top:14px;left:50%;transform:translateX(-50%);font-size:12px;opacity:.6;pointer-events:none;text-align:center;z-index:5}
-  .lbl{color:#dfe6ff;font-size:12px;letter-spacing:.04em;padding:2px 7px;border-radius:10px;background:rgba(8,12,30,.45);border:1px solid rgba(150,170,255,.25);cursor:pointer;pointer-events:auto;white-space:nowrap;user-select:none}
-  .lbl:hover{background:rgba(60,80,170,.6);color:#fff}
-  #info{position:fixed;top:44px;right:16px;max-width:300px;background:rgba(10,14,30,.74);backdrop-filter:blur(8px);border:1px solid rgba(140,160,255,.18);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;z-index:5;display:none}
-  #info b{display:block;font-size:15px;color:#fff;margin-bottom:2px}
-  #info .cat{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.65}
-  #info .dist{color:#9fc0ff;margin:4px 0}
-  #ui select optgroup{color:#8fa0d8}
-  .lbl.star{border-color:rgba(255,220,140,.4)} .lbl.neb{border-color:rgba(255,120,200,.45)}
-  .lbl.bh{border-color:rgba(255,110,60,.5)} .lbl.gal{border-color:rgba(170,140,255,.5)} .lbl.craft{border-color:rgba(120,230,170,.45)}
-  #sunin{display:none;font-size:12px;color:#ffd98a;max-width:230px;line-height:1.35}
-  .con{color:rgba(150,175,255,.75);font-size:11px;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;white-space:nowrap}
-  .zod{color:#ffd27a;font-size:15px;font-weight:600;letter-spacing:.04em;text-shadow:0 0 8px rgba(0,0,0,.9);pointer-events:none;white-space:nowrap}
-  #date{font-size:12px;width:150px;background:#141a33;color:#e6ebff;border:1px solid #2c3766;border-radius:6px;padding:2px 4px;color-scheme:dark}
-  #ui button{background:#24306a;color:#fff;border:1px solid #3a4aa0;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer}
-  #ui button:hover{background:#3445a0}
-  #clock{position:fixed;top:34px;left:50%;transform:translateX(-50%);font-size:13px;color:#cfe0ff;opacity:.85;z-index:5;text-align:center;pointer-events:none}
-  #clock .ev{color:#ffcf6a;font-weight:600}
-  #caption{position:fixed;left:50%;bottom:9%;transform:translateX(-50%);text-align:center;z-index:6;pointer-events:none;opacity:0;transition:opacity 1s;max-width:70vw}
-  #caption .t{font-size:clamp(22px,3.2vw,46px);font-weight:300;letter-spacing:.06em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.9)}
-  #caption .s{font-size:clamp(13px,1.3vw,19px);color:#cdd8ff;margin-top:6px;text-shadow:0 1px 10px rgba(0,0,0,.95)}
-  body.clean #ui, body.clean #info, body.clean #hint, body.clean #note, body.clean #labelLayer, body.clean #clock, body.clean .con, body.clean .zod{display:none!important}
-  #ground-labels .card{font-weight:700}
-  .cardinal{color:#ffe6a0;font-size:14px;font-weight:700;text-shadow:0 0 6px #000;pointer-events:none}
-  #note{position:fixed;right:16px;bottom:16px;font-size:11px;opacity:.6;z-index:5}
+/*
+VOICE: late-night, calm, friendly – a space channel inviting you to try something.
+IDEA: a mission poster at midnight – one planet, one clear "launch" button.
+PICTURE: a drawn Saturn with rings over a scattered starfield.
+COLOUR and TYPE: deep night blue, gold accent, teal for ticks; Space Grotesk titles, IBM Plex Sans body.
+LAYOUT: page-wide starfield with astronauts; sticky nav, hero, Short, 3 steps, what's inside, kids + parents, free vs pro, how pro works, FAQ, contact, footer.
+*/
+
+/* ===== EDIT YOUR COLOURS HERE ===== */
+:root{
+  color-scheme:dark;
+  --bg:#050816; --surface:#0c122a; --surface-2:#111a3d; --line:#263164;
+  --text:#f4f6ff; --muted:#b9c1e3; --faint:#8d97c4;
+  --gold:#ffd66b; --gold-ink:#241a00; --teal:#6fe6d8;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'IBM Plex Sans',system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1150px;margin:0 auto;padding:0 20px}
+.section{padding-block:56px}
+.label{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+.label.gold{color:var(--gold)}
+h2{font-size:clamp(28px,4vw,40px);margin-top:10px}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px}
+.grid3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:28px}
+.tick{color:var(--teal);font-weight:700;margin-right:10px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:999px;font-weight:600;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--gold-ink);box-shadow:0 10px 30px rgba(255,214,107,.22)}
+.btn-white{background:#fff;color:#0b1028}
+.btn-line{border:1px solid rgba(255,255,255,.3)}
+.btn-sm{min-height:44px;padding:8px 16px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Nav */
+header{position:sticky;top:0;z-index:10;background:rgba(5,8,22,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.1em;font-size:15px}
+@media(max-width:600px){.brand .full{display:none}header .btn-line{display:none}}
+.logo{width:36px;height:36px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--gold-ink);font-size:18px}
+
+/* Stars + Saturn */
+.stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.stars i{position:absolute;border-radius:50%;background:#fff}
+.saturn{position:relative;width:min(300px,70vw);aspect-ratio:1;margin:0 auto}
+.saturn .ball{position:absolute;left:21%;top:21%;width:58%;height:58%;border-radius:50%;background:#e8c77f;box-shadow:inset -18px -12px 34px rgba(120,72,15,.55),0 0 48px rgba(255,214,107,.28)}
+.saturn .ring{position:absolute;left:50%;top:52%;border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg)}
+.saturn .r1{width:118%;height:34%;border:7px solid var(--gold);opacity:.9}
+.saturn .r2{width:98%;height:24%;border:2px solid #fff3c9}
+.saturn.small{width:200px}
+@media (prefers-reduced-motion:no-preference){.saturn{animation:float 6s ease-in-out infinite}.stars i.tw{animation:tw var(--d,4s) ease-in-out infinite;animation-delay:var(--dl,0s)}}
+@keyframes tw{50%{opacity:.15}}
+/* Hero: live mini solar system */
+.orrery{position:relative;width:100%;aspect-ratio:1/.72;max-width:600px;margin:0 auto}
+.orrery canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+.orrery .tip{position:absolute;pointer-events:none;transform:translate(-50%,-140%);background:rgba(12,18,42,.95);border:1px solid var(--gold);color:var(--text);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.orrery .tip.on{opacity:1}
+@media(max-width:899px){
+  .wrap.hero-grid{row-gap:0}
+  .hero-text{display:contents}
+  .hero-text>*{order:3}
+  .hero-text>.pill{order:1}
+  .hero-text>h1{order:2}
+  .hero-pic{order:2;margin:18px 0 6px}
+  .hero-pic .status{display:none}
+  .hero-text>.pill{justify-self:start}
+  .orrery{aspect-ratio:1/.64}
+  .hero-text>.lead{margin-top:6px}
+}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden}
+.hero-grid{position:relative;display:grid;gap:36px;align-items:center;padding:48px 20px 64px}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.pill{display:inline-block;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--teal)}
+h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin-top:20px}
+.lead{font-size:19px;color:var(--muted);margin-top:20px;max-width:560px}
+.status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-6px 16px 0;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(12,18,42,.95);font-size:14px;position:relative}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#34d399;margin-right:8px}
+.link-gold{color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* Short */
+.short{display:grid;overflow:hidden;padding:0}
+@media(min-width:900px){.short{grid-template-columns:1fr 1fr}}
+.short-pic{position:relative;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#090f2e;padding:24px;text-align:center}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#ff3b3b;display:grid;place-items:center;font-size:28px;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.short-text{padding:32px}
+ul.list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+
+/* Steps */
+.step-n{float:right;font:700 40px 'Space Grotesk';color:rgba(255,255,255,.15)}
+.icon{width:48px;height:48px;border-radius:16px;background:var(--surface-2);display:grid;place-items:center;font-size:22px}
+.card h3{font-size:20px;margin:18px 0 6px}
+.hint{margin-top:18px;text-align:center;font-weight:600;background:var(--surface-2)}
+
+/* Pricing */
+.center{text-align:center}
+.plans{display:grid;gap:20px;margin-top:32px}
+@media(min-width:900px){.plans{grid-template-columns:1fr 1fr}}
+.plan{display:flex;flex-direction:column}
+.plan .price{font:700 48px 'Space Grotesk';margin-top:10px}
+.plan .price small{font-size:17px;font-weight:500;color:var(--muted)}
+.plan .btn{margin-top:auto}
+.plan ul{margin-bottom:28px}
+.pro{position:relative;border:2px solid var(--gold);background:#171233}
+.pro .tick{color:var(--gold)}
+.badge{position:absolute;top:-13px;left:24px;background:var(--gold);color:var(--gold-ink);font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px}
+.table-wrap{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:16px}
+table{width:100%;min-width:480px;border-collapse:collapse;text-align:left}
+th,td{padding:14px 16px;border-top:1px solid var(--line)}
+thead th{border-top:0;background:var(--surface-2)}
+td:last-child{color:var(--gold);font-weight:600}
+
+/* Kids */
+.kids{position:relative;overflow:clip;background:linear-gradient(180deg,rgba(11,18,64,.82),rgba(18,12,53,.82));border-block:1px solid var(--line)}
+#kidcards{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.kid-card{position:relative;overflow:hidden}
+.kid-card .big{font-size:38px;line-height:1}
+.kid-card h3{font-size:21px}
+.kid-card .try{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--gold)}
+.parents{display:grid;gap:20px;align-items:center;margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px}
+@media(min-width:900px){.parents{grid-template-columns:1.3fr .7fr}}
+.parents ul{margin:14px 0 0}
+/* YouTube subscribe */
+.btn-yt{background:#e62117;color:#fff;box-shadow:0 8px 24px rgba(230,33,23,.25)}
+.btn-yt:hover{background:#ff2a1f}
+.btn-quest{background:linear-gradient(160deg,rgba(124,204,255,.22),rgba(155,123,255,.22));color:#fff;border:1px solid rgba(124,204,255,.7);box-shadow:0 0 18px rgba(124,204,255,.25)}
+.btn-quest:hover{border-color:#7cf;background:linear-gradient(160deg,rgba(124,204,255,.35),rgba(155,123,255,.35))}
+@media(max-width:900px){header .btn-quest .full{display:none}}
+@media(max-width:480px){.brand{font-size:12px;letter-spacing:.05em;gap:7px}.brand>span:last-child{max-width:84px;line-height:1.2}nav{flex-wrap:nowrap}header .btn-sm{padding:8px 12px;font-size:13px;white-space:nowrap}header .btns{gap:6px;flex-wrap:nowrap}}
+@media(max-width:380px){header .btn-sm{padding:8px 10px}.brand .logo{width:32px;height:32px}}
+@media(max-width:330px){.brand>span:last-child{display:none}}
+@media(max-width:600px){.btn-yt .full{display:none}}
+@media(max-width:440px){header .btn-yt{display:none}}
+/* Whole-page sky, astronauts and rocket (decoration only) */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+header{z-index:20}
+section{position:relative}
+.astro{position:absolute;z-index:2;width:var(--w,84px);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.astro svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.astro .hi{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%) scale(.6);opacity:0;background:#fff;color:#0b1028;font:700 13px/1.2 'IBM Plex Sans',sans-serif;padding:6px 10px;border-radius:12px;white-space:nowrap;transition:.25s;pointer-events:none}
+.astro .hi::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.astro.wave .hi{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.astro.r .hi{left:auto;right:0;transform:translate(0,-100%) scale(.6);transform-origin:right bottom}
+.astro.r.wave .hi{transform:translate(0,-100%) scale(1)}
+.astro.r .hi::after{left:auto;right:18px;margin-left:0}
+.astro.l .hi{left:0;transform:translate(0,-100%) scale(.6);transform-origin:left bottom}
+.astro.l.wave .hi{transform:translate(0,-100%) scale(1)}
+.astro.l .hi::after{left:18px;margin-left:0}
+html{overflow-x:clip}
+/* the kids astronaut sits at the top of its section, so its bubble opens underneath */
+/* the hero astronaut floats just under the sticky header: open its bubble underneath too, or the header hides it */
+.astro.a-kids .hi,.astro.a-hero .hi{top:auto;bottom:-8px;transform:translate(0,100%) scale(.6)}
+.astro.a-kids .hi{transform-origin:left top}
+.astro.a-hero .hi{transform-origin:right top}
+.astro.a-kids.wave .hi,.astro.a-hero.wave .hi{transform:translate(0,100%) scale(1)}
+.astro.a-kids .hi::after,.astro.a-hero .hi::after{bottom:auto;top:-6px;border-top:0;border-bottom:6px solid #fff}
+.astro:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
+@media (prefers-reduced-motion:no-preference){
+  .astro{animation:drift var(--t,9s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+  .astro.wave svg{animation:spin 1s ease-in-out}
+  .rocket.go{animation:fly 6s ease-in-out forwards}
+}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(var(--r0,-8deg))}50%{transform:translate(var(--dx,10px),-16px) rotate(var(--r1,8deg))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rocket{position:absolute;z-index:2;left:-80px;top:var(--top,40px);width:64px;pointer-events:none;opacity:0}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(20deg)}100%{opacity:1;transform:translate(calc(100vw + 160px),-90px) rotate(20deg)}}
+/* where each astronaut floats */
+.a-hero{right:2%;top:12px;--w:70px}
+.a-kids{left:2%;top:28px;--w:90px;--t:11s;--dl:-3s}
+.a-kids2{right:3%;bottom:40px;--w:64px;--t:8s;--dl:-1s;--r0:10deg;--r1:-6deg}
+.a-price{left:1%;top:60px;--w:70px;--t:10s;--dl:-5s}
+.a-contact{right:2%;top:20px;--w:76px;--t:9s;--dl:-2s;--r0:6deg;--r1:-10deg}
+@media(max-width:1100px){.a-price{display:none}}
+@media(max-width:700px){
+  .a-hero{display:none}
+  .a-kids{--w:46px;left:12px;top:2px;--dx:6px}
+  .a-kids2{--w:50px;right:10px;bottom:auto;top:auto}
+  .a-kids2{display:none}
+  .a-contact{--w:56px;right:8px;top:4px}
+}
+/* Contact */
+.contact{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
+.contact .card h3{font-size:20px;margin:14px 0 6px}
+.contact .btn{margin-top:16px}
+.mail{font-weight:600;color:var(--text);overflow-wrap:anywhere}
+/* Support */
+.support{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.band{position:relative;background:rgba(9,15,42,.78);border-block:1px solid var(--line)}
+.num{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;font-weight:700}
+
+/* FAQ */
+.faq{max-width:860px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-top:12px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 20px;font-weight:600;font-size:17px;min-height:60px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"⌄";transition:transform .2s}
+details[open] summary::after{transform:rotate(180deg)}
+details p{padding:0 20px 20px;color:var(--muted)}
+.ready{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}
+.ready p{flex:1;min-width:200px;font-weight:600}
+
+/* Footer */
+footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px solid var(--line);padding:40px 0;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+.foot nav{display:grid;gap:8px;padding:0;font-weight:600}
 </style>
-<script type="importmap">
-{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}
-</script>
-<!-- preload:start (generated by preload.py: all start-up code fetched in parallel) -->
-<link rel="modulepreload" href="cosmos.js?v=90">
-<link rel="modulepreload" href="three/examples/jsm/renderers/CSS2DRenderer.js">
-<link rel="modulepreload" href="three/examples/jsm/controls/OrbitControls.js">
-<link rel="modulepreload" href="three/build/three.module.js">
-<link rel="modulepreload" href="extras.js?v=90">
-<link rel="modulepreload" href="documentary.js?v=90">
-<link rel="modulepreload" href="more.js?v=90">
-<link rel="modulepreload" href="features.js?v=90">
-<link rel="modulepreload" href="i18n.js?v=90">
-<link rel="modulepreload" href="channel.js?v=90">
-<link rel="modulepreload" href="explore.js?v=90">
-<link rel="modulepreload" href="astronauts.js?v=90">
-<link rel="modulepreload" href="craftmodels.js?v=54">
-<link rel="modulepreload" href="flyermodels.js?v=40">
-<link rel="modulepreload" href="earthside.js?v=90">
-<link rel="modulepreload" href="neighbours.js?v=90">
-<link rel="modulepreload" href="voyager.js?v=90">
-<link rel="modulepreload" href="cinema.js?v=90">
-<link rel="modulepreload" href="three/examples/jsm/postprocessing/EffectComposer.js">
-<link rel="modulepreload" href="three/examples/jsm/postprocessing/RenderPass.js">
-<link rel="modulepreload" href="three/examples/jsm/postprocessing/OutputPass.js">
-<link rel="modulepreload" href="three/examples/jsm/postprocessing/UnrealBloomPass.js">
-<link rel="modulepreload" href="three/examples/jsm/postprocessing/ShaderPass.js">
-<link rel="modulepreload" href="three/examples/jsm/shaders/CopyShader.js">
-<link rel="modulepreload" href="three/examples/jsm/postprocessing/Pass.js">
-<link rel="modulepreload" href="three/examples/jsm/postprocessing/MaskPass.js">
-<link rel="modulepreload" href="three/examples/jsm/shaders/OutputShader.js">
-<link rel="modulepreload" href="three/examples/jsm/shaders/LuminosityHighPassShader.js">
-<link rel="modulepreload" href="mars.js?v=90">
-<link rel="modulepreload" href="three/examples/jsm/loaders/DRACOLoader.js">
-<link rel="modulepreload" href="three/examples/jsm/loaders/GLTFLoader.js">
-<link rel="modulepreload" href="three/examples/jsm/utils/BufferGeometryUtils.js">
-<link rel="modulepreload" href="fun.js?v=90">
-<link rel="modulepreload" href="sun.js?v=90">
-<link rel="modulepreload" href="life.js?v=90">
-<link rel="modulepreload" href="more2.js?v=90">
-<link rel="modulepreload" href="visuals2.js?v=90">
-<link rel="modulepreload" href="apollo.js?v=90">
-<link rel="modulepreload" href="apollo2.js?v=90">
-<link rel="modulepreload" href="more3.js?v=90">
-<link rel="modulepreload" href="media.js?v=90">
-<link rel="modulepreload" href="planetinfo.js?v=90">
-<link rel="modulepreload" href="parker.js?v=90">
-<link rel="modulepreload" href="roman.js?v=90">
-<link rel="modulepreload" href="nasa2.js?v=90">
-<link rel="modulepreload" href="sats.js?v=90">
-<link rel="modulepreload" href="webb.js?v=90">
-<link rel="modulepreload" href="cards2.js?v=90">
-<link rel="modulepreload" href="missions.js?v=90">
-<link rel="modulepreload" href="ilrs.js?v=90">
-<link rel="modulepreload" href="spacex.js?v=90">
-<link rel="modulepreload" href="spacexmodels.js?v=38">
-<link rel="modulepreload" href="esaiss.js?v=90">
-<link rel="modulepreload" href="esamissions.js?v=90">
-<link rel="modulepreload" href="flyers.js?v=90">
-<link rel="modulepreload" href="dragonfly.js?v=90">
-<link rel="modulepreload" href="moonmaps.js?v=90">
-<link rel="modulepreload" href="obs.js?v=90">
-<link rel="modulepreload" href="nasafleet.js?v=90">
-<link rel="modulepreload" href="nasa3d.js?v=90">
-<link rel="modulepreload" href="skymonth.js?v=90">
-<link rel="modulepreload" href="weather.js?v=90">
-<link rel="modulepreload" href="livespace.js?v=90">
-<link rel="modulepreload" href="skycity.js?v=90">
-<link rel="modulepreload" href="satellite.min.js">
-<link rel="modulepreload" href="doc2.js?v=90">
-<link rel="modulepreload" href="earthpins.js?v=90">
-<link rel="modulepreload" href="mobile.js?v=103">
-<link rel="modulepreload" href="animals.js?v=90">
-<link rel="modulepreload" href="today.js?v=90">
-<link rel="modulepreload" href="panels.js?v=90">
-<link rel="modulepreload" href="speech.js?v=90">
-<link rel="modulepreload" href="launches.js?v=90">
-<link rel="modulepreload" href="shorts.js?v=90">
-<link rel="modulepreload" href="stations.js?v=90">
-<link rel="modulepreload" href="departures.js?v=90">
-<link rel="modulepreload" href="classics.js?v=90">
-<link rel="modulepreload" href="livetv.js?v=90">
-<link rel="modulepreload" href="news.js?v=90">
-<!-- preload:end -->
+<!-- Visitor counts: GoatCounter (no cookies, no personal data) -->
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;});</script>
 </head>
 <body>
-<div id="info"></div>
-<div id="clock"></div>
-<div id="caption"><div class="t"></div><div class="s"></div></div>
-<div id="hint">Drag to rotate · scroll to zoom · right-drag to pan · click a name to fly there</div>
-<div id="ui">
-  <h1>Space Explorer <span style="font-weight:400;font-size:11px;color:#ffd27a;letter-spacing:.05em">by Midnight Satellite</span></h1>
-  <label>Fly to
-    <select id="focus">
-      <option value="overview">Overview</option>
-    </select>
-  </label>
-  <label>Time speed
-    <select id="speed">
-      <option value="0">Paused</option>
-      <option value="0.0000115741" selected>Real time</option>
-      <option value="0.000694">1 minute / sec</option>
-      <option value="0.0416667">1 hour / sec</option>
-      <option value="0.25">6 hours / sec</option>
-      <option value="1">1 day / sec</option>
-      <option value="3.5">3.5 days / sec</option>
-      <option value="7">1 week / sec</option>
-      <option value="30">1 month / sec</option>
-      <option value="365">1 year / sec</option>
-    </select>
-  </label>
-  <label>Date <input id="date" type="datetime-local" step="60"> <button id="now" type="button">Now</button></label>
-  <label>Auto-rotate camera <input id="auto" type="checkbox"></label>
-  <label>Names <input id="labels" type="checkbox" checked></label>
-  <label>Constellations <input id="const" type="checkbox"></label>
-  <label>Zodiac / star signs <input id="zodiac" type="checkbox"></label>
-  <div id="sunin"></div>
-  <label>Orbit paths <input id="paths" type="checkbox"></label>
-</div>
-<div id="note">Sizes and distances compressed so everything fits on screen · Planet maps: <a href="https://www.solarsystemscope.com/textures/" style="color:inherit">Solar System Scope</a> (CC BY 4.0), Earth: NASA · Star positions: Hipparcos catalogue · <a href="https://www.youtube.com/@MidnightSatellite" style="color:#ffd27a">Midnight Satellite on YouTube</a> · <a href="https://ko-fi.com/midnightsatellite" style="color:#ffd27a">☕ Ko-fi</a></div>
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a5bd9"/><stop offset=".6" stop-color="#0e1a4f"/><stop offset="1" stop-color="#ffd66b"/></linearGradient>
+    <symbol id="astronaut" viewBox="0 0 120 150">
+      <path d="M60 128c-6 8-10 16-8 20" stroke="#ffd66b" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
+      <rect x="28" y="62" width="64" height="58" rx="22" fill="#cfd6ef"/>
+      <rect x="20" y="66" width="20" height="44" rx="9" fill="#9aa3c7"/>
+      <rect x="80" y="66" width="20" height="44" rx="9" fill="#9aa3c7"/>
+      <rect x="34" y="66" width="52" height="54" rx="20" fill="#ffffff"/>
+      <rect x="47" y="82" width="26" height="16" rx="4" fill="#e7ebfa"/>
+      <circle cx="54" cy="90" r="3" fill="#ff6b6b"/><circle cx="62" cy="90" r="3" fill="#6fe6d8"/><circle cx="70" cy="90" r="3" fill="#ffd66b"/>
+      <rect x="14" y="74" width="20" height="14" rx="7" fill="#ffffff" transform="rotate(-25 24 81)"/>
+      <circle cx="13" cy="86" r="7" fill="#e7ebfa"/>
+      <rect x="86" y="70" width="20" height="14" rx="7" fill="#ffffff" transform="rotate(35 96 77)"/>
+      <circle cx="107" cy="64" r="7" fill="#e7ebfa"/>
+      <rect x="38" y="112" width="18" height="24" rx="8" fill="#ffffff"/><rect x="64" y="112" width="18" height="24" rx="8" fill="#ffffff"/>
+      <rect x="36" y="130" width="22" height="10" rx="5" fill="#9aa3c7"/><rect x="62" y="130" width="22" height="10" rx="5" fill="#9aa3c7"/>
+      <circle cx="60" cy="40" r="34" fill="#ffffff"/>
+      <circle cx="60" cy="40" r="34" fill="none" stroke="#cfd6ef" stroke-width="3"/>
+      <rect x="34" y="22" width="52" height="38" rx="19" fill="url(#visor)"/>
+      <path d="M42 32c4-6 12-8 18-8" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="78" cy="50" r="3" fill="#fff" fill-opacity=".6"/>
+      <rect x="56" y="2" width="8" height="10" rx="3" fill="#cfd6ef"/><circle cx="60" cy="2" r="4" fill="#ff6b6b"/>
+    </symbol>
+    <symbol id="rocket" viewBox="0 0 64 64">
+      <path d="M8 36c6-2 12-2 16 2-6 2-12 6-16 12 0-6-2-10 0-14z" fill="#ff9a3c"/>
+      <path d="M14 34c10-18 26-28 44-30-2 18-12 34-30 44z" fill="#f4f6ff"/>
+      <circle cx="40" cy="22" r="6" fill="#3a5bd9" stroke="#cfd6ef" stroke-width="3"/>
+      <path d="M28 48l-8 10 2-12zM14 34l-10 6 12-2z" fill="#ff6b6b"/>
+      <path d="M6 58c4-8 8-12 12-14" stroke="#ffd66b" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<canvas id="sky" aria-hidden="true"></canvas>
 
-// ---------- Renderer / scene ----------
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(innerWidth,innerHeight);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-document.body.appendChild(renderer.domElement);
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="brand"><span class="logo">🪐</span><span>MIDNIGHT SATELLITE<span class="full"> <span style="color:var(--gold)">•</span> SPACE EXPLORER</span></span></a>
+      <div class="btns">
+        <a data-goatcounter-click="lp-explore-free-top" class="btn btn-line btn-sm" href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free</a>
+        <a data-goatcounter-click="lp-subscribe-top" class="btn btn-yt btn-sm" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe free on YouTube">🔔<span class="full"> Subscribe</span></a>
+        <a data-goatcounter-click="lp-quests-top" class="btn btn-quest btn-sm" href="https://midnightsatellite.github.io/space/?open=quests" target="_blank" rel="noopener" title="Space Quests: weekly treasure hunt, badges and log in">🗺️ Quests<span class="full"> · Log in</span></a>
+        <a data-goatcounter-click="lp-go-pro-top" class="btn btn-gold btn-sm" href="https://ko-fi.com/midnightsatellite/tiers" target="_blank" rel="noopener">☕ Go Pro</a>
+      </div>
+    </nav>
+  </div>
+</header>
 
-const labelRenderer = new CSS2DRenderer();
-labelRenderer.setSize(innerWidth,innerHeight);
-Object.assign(labelRenderer.domElement.style,{position:'fixed',top:'0',left:'0',pointerEvents:'none'});
-document.body.appendChild(labelRenderer.domElement);
+<main id="top">
 
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.02, 40000);
-const OVERVIEW_POS = new THREE.Vector3(0, 110, 200);
-camera.position.copy(OVERVIEW_POS);
+  <!-- HERO -->
+  <section class="hero">
+    <div class="stars"></div>
+    <span class="astro a-hero r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi" data-fr="Salut, explorateur ! 👋">Hello, explorer! 👋</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="pill">✦ FREE IN YOUR BROWSER • NO SIGN-UP</span>
+        <h1>Fly to Saturn yourself in 3D.</h1>
+        <p class="lead">Explore the solar system in your browser. Drag to rotate, scroll to zoom, click a planet name to fly there. Sizes and distances are compressed so everything fits on screen.</p>
+        <div class="btns" style="margin-top:28px">
+          <a data-goatcounter-click="lp-explore-free-hero" class="btn btn-gold" href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free ↗</a>
+          <a data-goatcounter-click="lp-go-pro-hero" class="btn btn-white" href="https://ko-fi.com/midnightsatellite/tiers" target="_blank" rel="noopener">Go Pro on Ko-fi ↗</a>
+        </div>
+        <p class="muted" style="margin-top:16px;font-size:14px">Free forever • Pro adds weekly Space Quests, badges, saved views and 4K pictures</p>
+        <p style="margin-top:18px"><a class="link-gold" href="https://www.youtube.com/shorts/Ic_wkzjGEK0" target="_blank" rel="noopener">▶ Watch the Saturn Short on YouTube</a></p>
+        <p style="margin-top:10px"><a data-goatcounter-click="lp-subscribe-hero" class="link-gold" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe free on YouTube for new space videos</a></p>
+      </div>
+      <div class="hero-pic">
+        <div class="orrery" id="orWrap">
+          <canvas data-goatcounter-click="lp-orrery-planet" id="orrery" role="img" aria-label="Animated solar system: the planets circling the Sun. Tap a planet to fly there in the explorer."></canvas>
+          <span class="tip" id="orTip"></span>
+        </div>
+        <div class="status"><span><span class="dot"></span><span id="orNow">The planets are moving</span></span><span style="color:var(--gold);font-weight:600">Tap a planet to fly there</span></div>
+      </div>
+    </div>
+  </section>
 
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.autoRotate = false;
-controls.autoRotateSpeed = 0.25;
-controls.minDistance = 0.03;
-controls.maxDistance = 12000;
+  <!-- YOUTUBE SHORT -->
+  <section id="short" class="wrap section">
+    <div class="card short">
+      <a class="short-pic" href="https://www.youtube.com/shorts/Ic_wkzjGEK0" target="_blank" rel="noopener">
+        <div class="stars"></div>
+        <div style="position:relative">
+          <div class="saturn small"><div class="ball"></div><div class="ring r1"></div><div class="ring r2"></div></div>
+          <span class="play" aria-hidden="true">▶</span>
+        </div>
+        <p style="position:relative;margin-top:12px;font-weight:700">ONE FACT • Saturn would float in water</p>
+        <p class="muted" style="position:relative;font-size:14px">30-second Short on YouTube</p>
+      </a>
+      <div class="short-text">
+        <p class="label">WATCH THE SHORT</p>
+        <h2>Watch 30 seconds, then try it.</h2>
+        <p class="muted" style="margin-top:16px">More than 700 Earths could fit inside Saturn… yet it's lighter than water. Its rings stretch almost 280,000 km across, but in most places they're only about 10 metres thick.</p>
+        <ul class="list">
+          <li><span class="tick">✓</span>From the One Fact series on the Midnight Satellite YouTube channel</li>
+          <li><span class="tick">✓</span>A perfect first stop before you fly to Saturn in the explorer</li>
+        </ul>
+        <div class="btns" style="margin-top:24px"><a data-goatcounter-click="lp-subscribe-short" class="btn btn-yt" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe free</a><a class="btn btn-line" href="https://www.youtube.com/@MidnightSatellite/shorts" target="_blank" rel="noopener">Watch more Shorts ↗</a></div>
+      </div>
+    </div>
+  </section>
 
-scene.add(new THREE.PointLight(0xfff4e0, 3.2, 0, 0));
-scene.add(new THREE.AmbientLight(0x404a70, 0.18));
+  <!-- HOW IT WORKS -->
+  <section class="wrap section">
+    <p class="label gold">HOW IT WORKS</p>
+    <h2>Three steps. No learning curve.</h2>
+    <div class="grid3">
+      <article class="card"><span class="step-n">1</span><div class="icon">🚀</div><h3>Open in browser</h3><p class="muted">No download needed. It just opens and works. Want an icon on your phone? See below.</p></article>
+      <article class="card"><span class="step-n">2</span><div class="icon">🖱️</div><h3>Drag, scroll, click to fly</h3><p class="muted">Move around the solar system with simple touches or a mouse.</p></article>
+      <article class="card"><span class="step-n">3</span><div class="icon">▶️</div><h3>Take the guided tour</h3><p class="muted">Want a guide? Press Guided tour and it flies you around for you.</p></article>
+    </div>
+    <div class="card hint">Drag to rotate • Pinch / scroll to zoom • Tap a name to fly there</div>
+    <div class="card" id="phone" style="margin-top:18px;text-align:left">
+      <h3 style="margin-bottom:6px">📲 Put it on your phone</h3>
+      <p class="muted" style="margin:0 0 10px">Open <a href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener" data-goatcounter-click="lp-install-open">the explorer</a> first, then add it to your Home Screen. It opens full screen like a real app, with its own icon.</p>
+      <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        <div><strong>iPhone / iPad (Safari)</strong><ol style="margin:6px 0 0 18px;padding:0"><li>Tap the Share button ⬆︎</li><li>Scroll down and tap “Add to Home Screen”</li><li>Tap “Add”</li></ol></div>
+        <div><strong>Android (Chrome)</strong><ol style="margin:6px 0 0 18px;padding:0"><li>Tap the ⋮ menu, top right</li><li>Tap “Install app” or “Add to Home screen”</li><li>Tap “Install”</li></ol></div>
+      </div>
+    </div>
+  </section>
 
-// ---------- Noise helpers ----------
-function hash(x,y){ const s=Math.sin(x*127.1+y*311.7)*43758.5453; return s-Math.floor(s); }
-function noise(x,y){
-  const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi;
-  const u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf);
-  const a=hash(xi,yi), b=hash(xi+1,yi), c=hash(xi,yi+1), d=hash(xi+1,yi+1);
-  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;
-}
-function fbm(x,y,oct=6){ let s=0,a=0.5,f=1; for(let i=0;i<oct;i++){ s+=a*noise(x*f,y*f); f*=2; a*=0.5; } return s; }
-function hash3(x,y,z){ const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453; return s-Math.floor(s); }
-function noise3(x,y,z){
-  const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z), xf=x-xi,yf=y-yi,zf=z-zi;
-  const u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf), w=zf*zf*(3-2*zf);
-  const l=(a,b,t)=>a+(b-a)*t;
-  const c=(dx,dy,dz)=>hash3(xi+dx,yi+dy,zi+dz);
-  return l(l(l(c(0,0,0),c(1,0,0),u),l(c(0,1,0),c(1,1,0),u),v), l(l(c(0,0,1),c(1,0,1),u),l(c(0,1,1),c(1,1,1),u),v), w);
-}
-function fbm3(x,y,z,oct=6){ let s=0,a=0.5,f=1; for(let i=0;i<oct;i++){ s+=a*noise3(x*f,y*f,z*f); f*=2; a*=0.5; } return s; }
-const hex = h => { const c=new THREE.Color(h); return [c.r*255,c.g*255,c.b*255]; };
-const mix = (a,b,t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
+  <!-- WHAT'S INSIDE -->
+  <section id="inside" class="wrap section">
+    <div class="center">
+      <p class="label">WHAT'S INSIDE</p>
+      <h2>All of this is free.</h2>
+    </div>
+    <div class="grid3" id="features"></div>
+  </section>
 
-// Fill a seamless equirectangular canvas texture from a per-pixel function.
-// While the page is starting, each texture is first drawn coarsely (one sample per 4×4 block, 16× less work) and then
-// redrawn at full detail in small slices once everything has loaded, so the start is fast and nothing looks different later.
-let texDetail=false; const texJobs=[], texOf=new WeakMap();
-function makeTex(W,H,fn,post){
-  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
-  const ctx=cv.getContext('2d');
-  const px=(img,x,y,step)=>{ const ang=x/W*Math.PI*2; const [r,g,b,a=255]=fn(Math.cos(ang), Math.sin(ang), y/H);
-    for(let yy=y;yy<Math.min(H,y+step);yy++) for(let xx=x;xx<Math.min(W,x+step);xx++){ const i=(yy*W+xx)*4; img.data[i]=r; img.data[i+1]=g; img.data[i+2]=b; img.data[i+3]=a; } };
-  if(texDetail){ const img=ctx.createImageData(W,H); for(let y=0;y<H;y++) for(let x=0;x<W;x++) px(img,x,y,1); ctx.putImageData(img,0,0); if(post) post(ctx); return {cv,ctx}; }
-  { const img=ctx.createImageData(W,H); for(let y=0;y<H;y+=4) for(let x=0;x<W;x+=4) px(img,x,y,4); ctx.putImageData(img,0,0); if(post) post(ctx); }
-  let row=0; const img=ctx.createImageData(W,H);
-  texJobs.push(()=>{ const end=Math.min(H,row+24); for(;row<end;row++) for(let x=0;x<W;x++) px(img,x,row,1);
-    if(row<H) return false; ctx.putImageData(img,0,0); if(post) post(ctx); const t=texOf.get(cv); if(t) t.needsUpdate=true; return true; });
-  return {cv,ctx};
-}
-// after the page is up, finish the detailed textures a few rows at a time so the view never stutters
-{ const run=()=>{ if(!texJobs.length) return; if(texJobs[0]()) texJobs.shift(); setTimeout(run,16); };
-  const wait=setInterval(()=>{ if(window.SS&&SS.doc2){ clearInterval(wait); texDetail=true; setTimeout(run,3000); } },500); }
-function toTexture(cv){ const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; texOf.set(cv,t); return t; }
+  <!-- KIDS -->
+  <section id="kids" class="kids">
+    <span class="astro a-kids l" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi" data-fr="Prêt pour le décollage ? 🚀">Ready for launch? 🚀</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <span class="astro a-kids2 r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi" data-fr="J'adore Saturne ! 🪐">I love Saturn! 🪐</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <svg class="rocket" aria-hidden="true"><use href="#rocket"/></svg>
+    <div class="wrap section">
+      <div class="center">
+        <p class="label gold">🚀 FOR KIDS AND CLASSROOMS</p>
+        <h2>Become a space explorer.</h2>
+        <p class="muted" style="margin:12px auto 0;max-width:620px">How old would you be on Mars? Which dog flew to space first? Can you beat the space quiz? Find out, then show everyone.</p>
+      </div>
+      <div class="grid3" id="kidcards"></div>
+      <p class="center" style="margin-top:18px"><a data-goatcounter-click="lp-howto-video-kids" class="btn btn-line btn-sm" href="https://youtube.com/shorts/FMK2xKo26S4" target="_blank" rel="noopener">▶ How to play (45-second video)</a></p>
 
-// Rocky world: noise between dark/light, optional polar caps and craters
-function rockyTex({seed, dark, light, scale=1.6, caps=null, craters=0, paint=null}){
-  const D=hex(dark), L=hex(light);
-  const {cv}=makeTex(512,256,(cx,sx,v)=>{
-    const th=v*Math.PI, st=Math.sin(th);
-    const h=fbm3(cx*st*scale+seed, Math.cos(th)*scale+seed*0.7, sx*st*scale+seed*1.3);
-    let c=mix(D,L,Math.min(1,Math.max(0,(h-0.25)*1.8)));
-    if(caps){ const lat=Math.abs(v-0.5)*2; if(lat>caps+ (h-0.5)*0.15) c=hex('#f2f4f6'); }
-    return c;
-  }, ctx=>{   // craters and any extra painting go on top (redrawn after the detailed pass too)
-    for(let i=0;i<craters;i++){
-      const x=hash(i,seed)*512, y=30+hash(seed,i)*196, r=1.5+Math.pow(hash(i*3,seed+1),3)*14;
-      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
-      ctx.fillStyle='rgba(0,0,0,0.18)'; ctx.fill();
-      ctx.lineWidth=Math.max(0.6,r*0.18); ctx.strokeStyle='rgba(255,255,255,0.12)'; ctx.stroke();
-    }
-    if(paint) paint(ctx);
-  });
-  return toTexture(cv);
-}
+      <div class="parents">
+        <div>
+          <p class="label">FOR PARENTS AND TEACHERS</p>
+          <h2 style="font-size:clamp(24px,3vw,32px)">Screen time that teaches something.</h2>
+          <ul class="list muted">
+            <li><span class="tick">✓</span>No ads, no sign-up, nothing to install</li>
+            <li><span class="tick">✓</span>Real science: real planet maps, real star positions, real missions</li>
+            <li><span class="tick">✓</span>In English and French, great for language practice too</li>
+            <li><span class="tick">✓</span>Everything in this section is free (the treasure hunt has 3 free finds a week)</li>
+          </ul>
+        </div>
+        <div>
+          <p class="muted">Want more? <b style="color:var(--text)">Pro</b> unlocks the full weekly treasure hunt (20 finds, badges and explorer ranks, saved to a family account) plus favourite places and 4K space pictures for homework, posters or wallpapers. £4 a month, cancel anytime. Payment is made by an adult on Ko-fi.</p>
+          <a class="btn btn-gold" style="margin-top:16px" href="#pricing">See Free vs Pro ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-// Gas giant: latitude bands distorted by turbulence, optional storm spot
-function bandTex({seed, stops, turb=0.04, swirl=10, spot=null}){
-  const S=stops.map(hex);
-  const {cv}=makeTex(512,256,(cx,sx,v)=>{
-    const n=fbm(cx*2+seed, sx*2+seed+v*swirl,5);
-    let t=Math.min(0.999,Math.max(0,v+(n-0.5)*turb));
-    const f=t*(S.length-1), i=Math.floor(f);
-    let c=mix(S[i],S[i+1],f-i);
-    const fine=0.9+fbm(cx*8+seed,sx*8+v*40,3)*0.2;
-    c=[c[0]*fine,c[1]*fine,c[2]*fine];
-    if(spot){
-      const ang=Math.atan2(sx,cx)/(Math.PI*2)+0.5;
-      const dx=(ang-spot.u)/spot.w, dy=(v-spot.v)/spot.h, d=dx*dx+dy*dy;
-      if(d<1) c=mix(c,hex(spot.color),(1-d)*0.85);
-    }
-    return c;
-  });
-  return toTexture(cv);
-}
+  <!-- FREE VS PRO -->
+  <section id="pricing" class="wrap section">
+    <span class="astro a-price l" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi" data-fr="Apesanteur ! ✨">Zero gravity! ✨</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <div class="center">
+      <p class="label">FREE VS PRO</p>
+      <h2>Start free. Go Pro for weekly quests and badges.</h2>
+    </div>
+    <div class="plans">
+      <article class="card plan">
+        <p style="font-weight:700">FREE</p>
+        <p class="price">£0</p>
+        <p class="muted">For curious explorers.</p>
+        <ul class="list muted">
+          <li><span class="tick">✓</span>The whole explorer, every place to fly to</li>
+          <li><span class="tick">✓</span>Guided tour and 20-minute documentary</li>
+          <li><span class="tick">✓</span>Photo mode at screen size</li>
+          <li><span class="tick">✓</span>Space Quests: the first 3 finds every week</li>
+          <li><span class="tick">✓</span>Desktop and mobile, English and French</li>
+        </ul>
+        <a data-goatcounter-click="lp-explore-free-pricing" class="btn btn-line" href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore now ↗</a>
+      </article>
+      <article class="card plan pro">
+        <span class="badge">FOR TEACHERS + SPACE FANS</span>
+        <p style="font-weight:700;color:var(--gold)">PRO</p>
+        <p class="price">£4<small>/month</small></p>
+        <p class="muted">Everything in Free, plus:</p>
+        <ul class="list">
+          <li><span class="tick">✓</span>🗺️ Space Quests: a new hunt every Monday, 20 hidden treasures</li>
+          <li><span class="tick">✓</span>🏅 Badges and ranks, from Space Cadet to Cosmic Admiral</li>
+          <li><span class="tick">✓</span>👨‍👩‍👧 Family account: up to 4 explorers, progress on any device</li>
+          <li><span class="tick">✓</span>⭐ Saved views: keep your favourite spots and fly back in one tap</li>
+          <li><span class="tick">✓</span>🖼️ 4K pictures from Photo mode</li>
+          <li><span class="tick">✓</span>New Pro features first</li>
+        </ul>
+        <a data-goatcounter-click="lp-go-pro-pricing" class="btn btn-gold" href="https://ko-fi.com/midnightsatellite/tiers" target="_blank" rel="noopener">☕ Go Pro on Ko-fi</a>
+        <p class="muted center" style="margin-top:12px;font-size:14px">Paid on Ko-fi. Members get a new Pro code each month in a Ko-fi members' post.</p>
+      </article>
+    </div>
+  </section>
 
-function earthTex(){
-  const {cv}=makeTex(1024,512,(cx,sx,v)=>{
-    const lat=Math.abs(v-0.5)*2;
-    const h=fbm(cx*1.6+5+v*3.2, sx*1.6+5+v*2.1);
-    if (lat>0.88 || (lat>0.8 && h>0.5)) return [235,242,250];
-    if (h<0.5){ const d=h/0.5; return [8+d*20,30+d*60,70+d*90]; }
-    if (h<0.53) return [196,182,130];
-    if (h<0.66){ const d=(h-0.53)/0.13; return [50+d*40,110-d*20,50]; }
-    const d=Math.min(1,(h-0.66)/0.15); return [110+d*90,95+d*90,80+d*100];
-  });
-  return toTexture(cv);
-}
-// Clouds drawn on the GPU from 3D noise: no seams or pole pinching, stretched east-west,
-// denser at the equator and mid-latitude storm belts, clearer over the subtropics.
-const cloudUniforms={time:{value:0}};
-function cloudMaterial(){
-  return new THREE.ShaderMaterial({
-    transparent:true, depthWrite:false, uniforms:cloudUniforms,
-    vertexShader:`varying vec3 vP; varying vec3 vW; varying vec3 vN;
-      void main(){ vP=position; vW=(modelMatrix*vec4(position,1.)).xyz; vN=mat3(modelMatrix)*normal;
-        gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`,
-    fragmentShader:`uniform float time; varying vec3 vP; varying vec3 vW; varying vec3 vN;
-      float h(vec3 p){ p=fract(p*0.3183099+.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-      float n3(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
-        return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
-                   mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
-      float fbm(vec3 p){ float s=0.,a=.5; for(int i=0;i<6;i++){ s+=a*n3(p); p=p*2.03+vec3(1.7,9.2,3.1); a*=.5; } return s; }
-      float g(float l,float c,float w){ return exp(-pow((l-c)/w,2.)); }
-      void main(){
-        vec3 p=normalize(vP); float lat=abs(p.y);
-        vec3 q=vec3(p.x*2.6, p.y*5.5, p.z*2.6);
-        vec3 w=vec3(fbm(q+vec3(0.,0.,time*0.02)), fbm(q+vec3(5.2,1.3,2.8)), fbm(q+vec3(2.,7.,4.)));
-        float c=fbm(q*1.4+w*1.7+vec3(time*0.01,0.,0.));
-        float band=0.86+0.2*g(lat,.06,.08)-0.18*g(lat,.3,.1)+0.16*g(lat,.62,.14);
-        float a=smoothstep(0.43,0.6,c*band);
-        a*=0.6+0.4*smoothstep(0.35,0.6,fbm(q*6.+w));        // wispy edges
-        vec3 N=normalize(vN), L=normalize(-vW);
-        float ndl=dot(N,L);
-        vec3 col=vec3(1.)*max(ndl,0.)*1.25+vec3(0.015);
-        col*=mix(vec3(1.),vec3(1.,0.72,0.5),(1.-smoothstep(0.,0.3,ndl))*step(0.,ndl)*0.7);
-        gl_FragColor=vec4(col,a*0.92);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`
-  });
-}
+  <!-- HOW PRO WORKS -->
+  <section class="band">
+    <div class="wrap section">
+      <h2>How Pro works</h2>
+      <p class="muted" style="margin-top:10px">No app to install. The family account is optional and only needs a grown-up's email.</p>
+      <div class="grid3">
+        <div class="card"><span class="num">1</span><h3>Join Pro on Ko-fi</h3><p class="muted">Pick "Space Explorer Pro" under Memberships: £4 a month, cancel anytime.</p></div>
+        <div class="card"><span class="num">2</span><h3>Use this month's code</h3><p class="muted">It's in your Ko-fi welcome message, and each month a new one arrives in a members' post. Then log in under 🗺️ Quests to save badges on any device.</p></div>
+        <div class="card"><span class="num">3</span><h3>Hunt, collect, level up</h3><p class="muted">Find all 20 treasures to win the week's badge. Plus ⭐ My views and 4K pictures.</p></div>
+      </div>
+    </div>
+  </section>
 
-// Earth: NASA Blue Marble day map, city lights at night, ocean sun-glint, terrain relief
-function earthMaterial(){
-  const L=new THREE.TextureLoader();
-  const ld=(f,srgb)=>{ const t=L.load(f); if(srgb) t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t; };
-  return new THREE.ShaderMaterial({
-    uniforms:{
-      dayMap:{value:ld('tex/earth-day.jpg',true)},
-      nightMap:{value:ld('tex/earth-night.jpg',true)},
-      waterMap:{value:ld('tex/earth-water.png')},
-      bumpMap:{value:ld('tex/earth-bump.png')},
-      bumpTexel:{value:new THREE.Vector2(1/2048,1/1024)},
-      eclAxis:{value:new THREE.Vector3()}, eclOn:{value:0}, eclUmbra:{value:0.05}, eclPen:{value:0.55},
-    },
-    vertexShader:`varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying vec3 vE; varying vec3 vNo;
-      void main(){ vUv=uv; vW=(modelMatrix*vec4(position,1.)).xyz;
-        vec3 n=normalize(normal);
-        vec3 e=normalize(vec3(n.z,0.,-n.x)+vec3(1e-5));
-        mat3 m=mat3(modelMatrix);
-        vN=m*n; vE=m*e; vNo=m*cross(n,e);
-        gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`,
-    fragmentShader:`uniform sampler2D dayMap,nightMap,waterMap,bumpMap; uniform vec2 bumpTexel; uniform vec3 eclAxis; uniform float eclOn, eclUmbra, eclPen;
-      varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying vec3 vE; varying vec3 vNo;
-      void main(){
-        vec3 Ns=normalize(vN), east=normalize(vE), north=normalize(vNo);
-        float hl=texture2D(bumpMap,vUv-vec2(bumpTexel.x,0.)).r, hr=texture2D(bumpMap,vUv+vec2(bumpTexel.x,0.)).r;
-        float hd=texture2D(bumpMap,vUv-vec2(0.,bumpTexel.y)).r, hu=texture2D(bumpMap,vUv+vec2(0.,bumpTexel.y)).r;
-        vec3 N=normalize(Ns-3.0*((hr-hl)*east+(hu-hd)*north));
-        vec3 L=normalize(-vW), V=normalize(cameraPosition-vW);
-        float ndl=dot(N,L), ndlS=dot(Ns,L);
-        vec3 day=texture2D(dayMap,vUv).rgb, night=texture2D(nightMap,vUv).rgb;
-        float water=texture2D(waterMap,vUv).r;
-        float dayAmt=smoothstep(-0.08,0.22,ndlS);
-        // Moon's shadow during a solar eclipse: distance from the shadow axis (in Earth radii)
-        vec3 rel=vW-eclAxis; vec3 perp=rel-L*dot(rel,L);
-        float sh=mix(1., mix(0.03,1.,smoothstep(eclUmbra,eclPen,length(perp))), eclOn);
-        vec3 col=day*max(ndl,0.)*1.7*sh;
-        // warm sunset tint along the terminator
-        col*=mix(vec3(1.),vec3(1.,0.7,0.5),(1.-smoothstep(0.,0.3,ndlS))*dayAmt*0.7);
-        col+=night*vec3(1.,0.82,0.55)*2.4*(1.-dayAmt);
-        vec3 H=normalize(L+V);
-        col+=vec3(1.,0.93,0.8)*(pow(max(dot(Ns,H),0.),260.)*1.6+pow(max(dot(Ns,H),0.),40.)*0.08)*water*step(0.,ndlS)*sh;
-        float fres=pow(1.-max(dot(Ns,V),0.),3.);
-        col+=vec3(0.22,0.45,1.)*fres*0.7*smoothstep(-0.15,0.4,ndlS);
-        gl_FragColor=vec4(col,1.);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`
-  });
-}
-function sunTex(){
-  const {cv}=makeTex(512,256,(cx,sx,v)=>{
-    const h=fbm(cx*4+3+v*6, sx*4+3+v*5);
-    return mix(hex('#ff7a12'),hex('#fff2b0'),Math.min(1,Math.max(0,(h-0.3)*1.9)));
-  });
-  return toTexture(cv);
-}
+  <!-- FAQ -->
+  <section class="wrap section faq">
+    <p class="label gold">★ FAQ</p>
+    <h2>Good questions</h2>
+    <details><summary>Do I need to install anything?</summary><p>No. Space Explorer runs in your browser on desktop and mobile. If you like, you can add it to your phone’s Home Screen so it opens full screen like an app: see “Put it on your phone” above.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. The whole explorer is free, with no ads and no account. Pro adds the full weekly Space Quests with badges, saved views and 4K pictures.</p></details>
+    <details><summary>How do I get Pro after paying?</summary><p>Type the code from your Ko-fi welcome message in the ⭐ My views panel or under 🗺️ Quests → Profile. The code changes every month: members get the new one in a Ko-fi members' post, and the old one keeps working until the 7th.</p></details>
+    <details><summary>I changed phone or browser. How do I get Pro back?</summary><p>Log in to your family account under 🗺️ Quests and everything comes back: Pro, badges and progress. Or type this month's code once more.</p></details>
+    <details><summary>How do Space Quests work?</summary><p>Every Monday a new quest opens with 20 clues. Fly to the right planet, moon or galaxy, then turn around it to find the hidden ✨ treasure. Finish all 20 to win that week's badge. Missed a week? Older quests stay open to catch up. <a data-goatcounter-click="lp-howto-video" href="https://youtube.com/shorts/FMK2xKo26S4" target="_blank" rel="noopener" style="color:var(--gold)">▶ Watch the 45-second video</a></p></details>
+    <details><summary>Can I cancel?</summary><p>Yes, cancel anytime from your Ko-fi account.</p></details>
+    <details><summary>Is it safe for children?</summary><p>Yes. There are no ads, no chat and nothing to download. Pro family accounts use a grown-up's email and children's nicknames only, and nobody else can see them. Payments happen on Ko-fi and are made by an adult. <a href="https://midnightsatellite.github.io/space/privacy.html" target="_blank" rel="noopener" style="color:var(--gold)">Privacy</a></p></details>
+    <details><summary>Does it work on my phone?</summary><p>Yes. Drag with one finger to rotate and pinch to zoom.</p></details>
+    <details><summary>Can I support it without Pro?</summary><p>Yes. Join the £1 Space Crew on Ko-fi, buy a coffee, or watch and share the Midnight Satellite videos.</p></details>
+    <div class="card ready">
+      <span style="font-size:22px">⏱</span>
+      <p>Ready to fly? It takes less than a minute to start.</p>
+      <a data-goatcounter-click="lp-explore-free-faq" class="btn btn-white" href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free</a>
+    </div>
+  </section>
 
-// ---------- Atmosphere glow ----------
-function atmosphere(radius, color, strength=1.6){
-  const mat=new THREE.ShaderMaterial({
-    side:THREE.BackSide, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false,
-    uniforms:{ c:{value:new THREE.Color(color)}, center:{value:new THREE.Vector3()}, k:{value:strength} },
-    vertexShader:`varying vec3 vN; varying vec3 vW;
-      void main(){ vN=normalize(mat3(modelMatrix)*normal); vW=(modelMatrix*vec4(position,1.)).xyz;
-      gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`,
-    fragmentShader:`uniform vec3 c; uniform vec3 center; uniform float k; varying vec3 vN; varying vec3 vW;
-      void main(){ vec3 v=normalize(cameraPosition-vW);
-        float d=abs(dot(v,vN));
-        float rim=pow(smoothstep(0.0,0.5,d),2.0);
-        vec3 n=normalize(vW-center); vec3 toSun=normalize(-center);
-        float lit=clamp(dot(n,toSun)*0.7+0.45,0.04,1.0);
-        gl_FragColor=vec4(c*rim*lit*k, rim*lit); }`
-  });
-  const m=new THREE.Mesh(new THREE.SphereGeometry(radius*1.1,64,32),mat);
-  m.userData.isAtmo=true;
-  return m;
-}
+  <!-- CONTACT + FEEDBACK -->
+  <section id="contact" class="wrap section">
+    <span class="astro a-contact r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi" data-fr="Envoie-nous une idée ! 💡">Send us an idea! 💡</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
+    <div class="center">
+      <p class="label">💬 GET IN TOUCH</p>
+      <h2>Questions, ideas or feedback?</h2>
+      <p class="muted" style="margin:12px auto 0;max-width:560px">We read every message. Kids, please ask a grown-up before sending an email.</p>
+    </div>
+    <div class="contact">
+      <article class="card">
+        <div class="icon">✉️</div>
+        <h3>Contact us</h3>
+        <p class="muted">A question, or something not working, like your Pro code? Email us and we'll help.</p>
+        <p class="mail" style="margin-top:10px">midnightsatellite.hello@gmail.com</p>
+        <a data-goatcounter-click="lp-email-us" class="btn btn-gold" href="mailto:midnightsatellite.hello@gmail.com?subject=Space%20Explorer%20question">✉️ Email us</a>
+      </article>
+      <article class="card">
+        <div class="icon">💡</div>
+        <h3>Send feedback or ideas</h3>
+        <p class="muted">What did you like? What should we add next? A planet, a mission, a game, anything!</p>
+        <a data-goatcounter-click="lp-share-idea" class="btn btn-line" id="feedbackBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSes3_liYV5q7NGC6LEhhrW86TnQgJjpScfjkXiIEP8onDo22A/viewform" target="_blank" rel="noopener">💡 Share an idea ↗</a>
+        <p class="muted" style="margin-top:10px;font-size:13px">A short form, 1 minute. No sign-in needed.</p>
+      </article>
+    </div>
+  </section>
+</main>
 
-// ---------- Sun ----------
-const SUN_R=5;
-const sun=new THREE.Mesh(new THREE.SphereGeometry(SUN_R,64,32), new THREE.MeshBasicMaterial({map:loadTex('tex/sun.jpg'),color:new THREE.Color(1.6,1.35,1.0)}));
-scene.add(sun);
-function glowSprite(size, inner, outer, opacity){
-  const cv=document.createElement('canvas'); cv.width=cv.height=256;
-  const c=cv.getContext('2d'), g=c.createRadialGradient(128,128,0,128,128,128);
-  g.addColorStop(0,inner); g.addColorStop(0.25,inner); g.addColorStop(1,outer);
-  c.fillStyle=g; c.fillRect(0,0,256,256);
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity}));
-  s.scale.setScalar(size); return s;
-}
-sun.add(glowSprite(SUN_R*4.2,'rgba(255,200,90,0.9)','rgba(255,120,20,0)',0.9));
-sun.add(glowSprite(SUN_R*9,'rgba(255,170,60,0.35)','rgba(255,100,20,0)',0.6));
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p style="font-weight:700">Space Explorer by Midnight Satellite</p>
+      <p class="muted" style="margin-top:8px;max-width:560px">Planet maps: Solar System Scope (CC BY 4.0), Earth: NASA • Star positions: Hipparcos catalogue</p>
+      <p style="margin-top:10px;color:var(--faint)">Made for space fans, students and teachers.</p>
+      <p style="margin-top:6px;color:var(--faint);font-size:13px">Visits are counted anonymously, with no cookies.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free</a>
+      <a href="#kids">For kids and classrooms</a>
+      <a href="#contact">Contact and feedback</a>
+      <a data-goatcounter-click="lp-subscribe-footer" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe on YouTube</a>
+      <a href="#short">YouTube Short</a>
+      <a href="https://ko-fi.com/midnightsatellite/tiers" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </nav>
+  </div>
+</footer>
 
-// ---------- Planets ----------
-// r = display radius, d = orbit distance, p = relative orbit speed, spin = self rotation, tilt = axial tilt
-const PLANETS=[
-  {name:'Mercury', r:0.38, d:10, p:1.60, spin:0.10, tilt:0.0,  tex:()=>rockyTex({seed:11,dark:'#4d4a47',light:'#b3aea6',scale:2.2,craters:140})},
-  {name:'Venus',   r:0.95, d:14, p:1.25, spin:-0.03,tilt:3.09, tex:()=>bandTex({seed:7,stops:['#e9d3a0','#d9b77a','#f0dfb3','#cfa86a','#ead6a6'],turb:0.25,swirl:4}), atmo:'#ffd38a'},
-  {name:'Earth',   r:1.00, d:19, p:1.00, spin:0.25, tilt:0.41, tex:null, atmo:'#5a96ff', atmoK:1.3},
-  {name:'Mars',    r:0.55, d:25, p:0.80, spin:0.38, tilt:0.44, tex:()=>rockyTex({seed:31,dark:'#6e2a14',light:'#d9774a',scale:1.8,caps:0.88,craters:40}), atmo:'#ff9a6a', atmoK:0.6},
-  {name:'Jupiter', r:3.20, d:38, p:0.45, spin:0.90, tilt:0.05, tex:()=>bandTex({seed:41,stops:['#c9b391','#e8dcc0','#b5885a','#efe3c9','#a8744a','#e6d6b4','#c49a6c','#f1e6cf','#9e6b45','#e3d2b0','#b99a78'],turb:0.035,swirl:14,spot:{u:0.65,v:0.66,w:0.06,h:0.045,color:'#b4532a'}})},
-  {name:'Saturn',  r:2.70, d:52, p:0.34, spin:0.85, tilt:0.47, tex:()=>bandTex({seed:53,stops:['#cdb88f','#e8d7ad','#d6bf8e','#efe0b8','#c9ad7c','#e6d2a4','#d4bb8a'],turb:0.02,swirl:10}), rings:{inner:1.25,outer:2.3}},
-  {name:'Uranus',  r:1.60, d:66, p:0.24, spin:-0.5, tilt:1.71, tex:()=>bandTex({seed:61,stops:['#9fd8dc','#b5e4e6','#a6dbe0','#c0e8ea','#9ad3d8'],turb:0.02,swirl:6}), atmo:'#9fe6ff', atmoK:0.8, rings:{inner:1.5,outer:1.75,faint:true}},
-  {name:'Neptune', r:1.55, d:78, p:0.18, spin:0.55, tilt:0.49, tex:()=>bandTex({seed:71,stops:['#2b4fbf','#3d66d6','#2a4ab0','#4a74e0','#2846a8','#3a5fcc'],turb:0.06,swirl:9,spot:{u:0.3,v:0.62,w:0.05,h:0.035,color:'#1a2a6a'}}), atmo:'#5b86ff', atmoK:0.8},
-];
-
-// Photo-based maps (Solar System Scope, CC BY 4.0) for the real planets
-function loadTex(f){ const t=new THREE.TextureLoader().load(f); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t; }
-const FILES={Mercury:'tex/mercury.jpg',Venus:'tex/venus.jpg',Mars:'tex/mars.jpg',Jupiter:'tex/jupiter.jpg',Saturn:'tex/saturn.jpg',Uranus:'tex/uranus.jpg',Neptune:'tex/neptune.jpg'};
-
-const BASE_ORBIT=0.06; // rad/s for Earth at speed 1
-const bodies={};      // name -> {obj (follow target), radius}
-const atmos=[];
-const orbitLines=[];
-const labels=[];
-
-function addLabel(parent, text, yOffset, focusKey, cls=''){
-  const el=document.createElement('div'); el.className='lbl '+cls; el.textContent=text;
-  el.addEventListener('click',()=>{ focusSel.value=focusKey; flyTo(focusKey); });
-  const o=new CSS2DObject(el); o.position.set(0,yOffset,0); parent.add(o); labels.push(o); return o;
-}
-
-function ringMesh(r, inner, outer, faint){
-  const geo=new THREE.RingGeometry(r*inner, r*outer, 160, 1);
-  const pos=geo.attributes.position, uv=geo.attributes.uv, v=new THREE.Vector3();
-  for(let i=0;i<pos.count;i++){ v.fromBufferAttribute(pos,i); uv.setXY(i,(v.length()-r*inner)/(r*(outer-inner)),0.5); }
-  const cv=document.createElement('canvas'); cv.width=512; cv.height=4;
-  const c=cv.getContext('2d');
-  for(let x=0;x<512;x++){
-    const t=x/512;
-    let a = faint ? 0.25 : 0.55+0.4*Math.sin(t*60)*Math.sin(t*13)+ (hash(x,3)-0.5)*0.3;
-    if(!faint && t>0.58 && t<0.64) a=0.04;        // Cassini division
-    if(!faint && t<0.08) a*=t/0.08;
-    a=Math.max(0,Math.min(1,a));
-    const l=faint?190:200+hash(x,9)*40;
-    c.fillStyle=`rgba(${l},${l*0.92},${l*0.78},${a})`; c.fillRect(x,0,1,4);
-  }
-  const tex=faint?new THREE.CanvasTexture(cv):loadTex('tex/saturn-ring.png'); tex.colorSpace=THREE.SRGBColorSpace;
-  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false,roughness:1}));
-  m.rotation.x=-Math.PI/2;
-  return m;
-}
-
-function orbitLine(radius, color=0x7f95d6, opacity=0.22){
-  const pts=Array.from({length:360},(_,i)=>{const a=i/360*Math.PI*2; return new THREE.Vector3(Math.cos(a)*radius,0,Math.sin(a)*radius);});
-  const l=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color,transparent:true,opacity}));
-  orbitLines.push(l); return l;
-}
-
-const sim=[]; // per-frame updaters
-
-for(const P of PLANETS){
-  const pivot=new THREE.Group();            // rotates around the sun
-  pivot.rotation.y=hash(P.d,1)*Math.PI*2;
-  scene.add(pivot);
-  const pLine=orbitLine(P.d); scene.add(pLine); P.line=pLine;
-
-  const holder=new THREE.Group();           // sits on the orbit, holds the planet system
-  holder.position.x=P.d;
-  pivot.add(holder);
-
-  const tilted=new THREE.Group(); tilted.rotation.z=P.tilt; holder.add(tilted);
-  Object.assign(P,{pivot,holder,tilted});
-  const mat = P.name==='Earth' ? earthMaterial() : new THREE.MeshStandardMaterial({map:FILES[P.name]?loadTex(FILES[P.name]):P.tex(),roughness:1,metalness:0});
-  const mesh=new THREE.Mesh(new THREE.SphereGeometry(P.r,128,64), mat);
-  tilted.add(mesh);
-
-  if(P.atmo){ const a=atmosphere(P.r,P.atmo,P.atmoK??1.6); holder.add(a); atmos.push(a); }
-  if(P.rings) tilted.add(ringMesh(P.r,P.rings.inner,P.rings.outer,P.rings.faint));
-
-  addLabel(holder, P.name, P.r+ (P.rings?0.4:0.5), P.name);
-  bodies[P.name]={obj:holder, radius:P.r*(P.rings?P.rings.outer:1)};
-
-  const opt=document.createElement('option'); opt.value=opt.textContent=P.name;
-  document.getElementById('focus').appendChild(opt);
-
-  sim.push(dt=>{ pivot.rotation.y+=dt*BASE_ORBIT*P.p; mesh.rotation.y+=dt*P.spin; });
-
-  if(P.name==='Earth'){
-    // clouds
-    const clouds=new THREE.Mesh(new THREE.SphereGeometry(P.r*1.01,128,64),cloudMaterial());
-    tilted.add(clouds);
-    sim.push(dt=>{ clouds.rotation.y+=dt*P.spin*1.04; cloudUniforms.time.value+=dt; });
-
-    // moon
-    const moonPivot=new THREE.Group(); holder.add(moonPivot); moonPivot.rotation.x=0.09;
-    const moon=new THREE.Mesh(new THREE.SphereGeometry(0.27,48,24),new THREE.MeshStandardMaterial({map:loadTex('tex/moon.jpg'),roughness:1}));
-    moon.position.x=3; moonPivot.add(moon);
-    holder.add(orbitLine(3,0x9aa6c8,0.18));
-    addLabel(moon,'Moon',0.45,'Moon');
-    bodies['Moon']={obj:moon,radius:0.27};
-    sim.push(dt=>{ moonPivot.rotation.y+=dt*0.5; });
-
-    // satellite
-    const satOrbit=new THREE.Group(); satOrbit.rotation.set(0.5,0,-0.3); holder.add(satOrbit);
-    const sat=buildSatellite(); satOrbit.add(sat);
-    const SAT_R=1.75;
-    const satPath=orbitLine(SAT_R,0x7fa8ff,0.35); satOrbit.add(satPath);
-    addLabel(sat,'Comms satellite',0.3,'Satellite','craft');
-    bodies['Satellite']={obj:sat,radius:0.12};
-    let a=0; const center=new THREE.Vector3();
-    sim.push((dt,t)=>{
-      a+=dt*0.9; sat.position.set(Math.cos(a)*SAT_R,0,Math.sin(a)*SAT_R);
-      holder.getWorldPosition(center); sat.lookAt(center); sat.rotateX(-Math.PI/2);
-      const on=Math.sin(t*4)>0.7;
-      sat.userData.beacon.material.color.setHex(on?0xff3344:0x330a0e);
-    });
-  }
-}
-// ---------- Dwarf planets (NASA's five: Ceres, Pluto, Haumea, Makemake, Eris) ----------
-// Tilted, eccentric orbits; speed follows Kepler's law (faster near the Sun).
-function dwarfPlanet({name,a,e,inc,node,r,tilt=0.3,tex,stretch=null,spin=0.15,moon=null,ring=null,color=0xa58fd6}){
-  const plane=new THREE.Group(); plane.rotation.y=node; scene.add(plane);
-  const orbitPlane=new THREE.Group(); orbitPlane.rotation.x=inc; plane.add(orbitPlane);
-  const rAt=th=>a*(1-e*e)/(1+e*Math.cos(th));
-  const pts=Array.from({length:480},(_,i)=>{const th=i/480*Math.PI*2, rr=rAt(th); return new THREE.Vector3(Math.cos(th)*rr,0,Math.sin(th)*rr);});
-  const line=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color,transparent:true,opacity:0.25}));
-  orbitLines.push(line); orbitPlane.add(line);
-
-  const holder=new THREE.Group(); orbitPlane.add(holder);
-  const tilted=new THREE.Group(); tilted.rotation.z=tilt; holder.add(tilted);
-  const body=new THREE.Mesh(new THREE.SphereGeometry(r,64,32),new THREE.MeshStandardMaterial({map:tex,roughness:1}));
-  if(stretch) body.scale.set(...stretch);
-  tilted.add(body);
-  if(ring) tilted.add(ringMesh(r,ring.inner,ring.outer,true));
-
-  let moonPivot=null;
-  if(moon){
-    moonPivot=new THREE.Group(); holder.add(moonPivot);
-    const m=new THREE.Mesh(new THREE.SphereGeometry(moon.r,32,16),new THREE.MeshStandardMaterial({map:moon.tex,roughness:1}));
-    m.position.x=moon.d; moonPivot.add(m);
-    addLabel(m,moon.name,moon.r+0.18,name);
-  }
-  const big=r*(stretch?Math.max(...stretch):1);
-  addLabel(holder,name,big+0.4,name);
-  bodies[name]={obj:holder,radius:big};
-  const opt=document.createElement('option'); opt.value=name; opt.textContent=name+' (dwarf planet)';
-  document.getElementById('focus').appendChild(opt);
-
-  const k=0.14*Math.pow(88/a,1.5);
-  let th=hash(a,7)*Math.PI*2;
-  sim.push(dt=>{
-    th+=dt*BASE_ORBIT*k*Math.pow(1+e*Math.cos(th),2)/Math.pow(1-e*e,1.5);
-    const rr=rAt(th); holder.position.set(Math.cos(th)*rr,0,Math.sin(th)*rr);
-    body.rotation.y+=dt*spin; if(moonPivot) moonPivot.rotation.y+=dt*0.15;
-  });
-}
-
-// Ceres – largest object in the asteroid belt, with bright salt spots in Occator crater
-dwarfPlanet({name:'Ceres',a:31.5,e:0.08,inc:0.18,node:2.2,r:0.2,tilt:0.07,spin:0.5,color:0x9a8f80,
-  tex:rockyTex({seed:121,dark:'#3b3936',light:'#8c8781',scale:2.4,craters:160,paint:ctx=>{
-    ctx.fillStyle='rgba(255,255,255,0.95)';
-    for(const [x,y,rr] of [[300,100,3],[306,103,1.6],[296,104,1.2]]){ ctx.beginPath(); ctx.arc(x,y,rr,0,Math.PI*2); ctx.fill(); }
-  }})});
-
-// Pluto – the bright "heart" (Tombaugh Regio) and its big moon Charon; its orbit dips inside Neptune's
-dwarfPlanet({name:'Pluto',a:88,e:0.25,inc:0.30,node:0.9,r:0.34,tilt:2.1,
-  tex:rockyTex({seed:101,dark:'#5a3a28',light:'#d8bfa0',scale:2,craters:30,paint:ctx=>{
-    ctx.fillStyle='rgba(246,238,226,0.85)';
-    ctx.beginPath(); ctx.arc(240,132,20,0,Math.PI*2); ctx.arc(272,130,17,0,Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(220,138); ctx.lineTo(289,136); ctx.lineTo(258,178); ctx.closePath(); ctx.fill();
-  }}),
-  moon:{name:'Charon',r:0.17,d:1.0,tex:rockyTex({seed:111,dark:'#55524f',light:'#a9a49d',scale:2.4,craters:40})}});
-
-// Haumea – egg-shaped from its very fast spin (about 4 hours), has a ring and a dark red spot
-dwarfPlanet({name:'Haumea',a:96,e:0.19,inc:0.49,node:2.0,r:0.26,tilt:0.2,spin:2.4,stretch:[1.7,0.85,1.1],
-  tex:rockyTex({seed:131,dark:'#a7a29a',light:'#f1eee9',scale:1.6,craters:10,paint:ctx=>{
-    ctx.fillStyle='rgba(140,55,40,0.6)'; ctx.beginPath(); ctx.ellipse(160,120,22,14,0,0,Math.PI*2); ctx.fill();
-  }}),
-  ring:{inner:2.3,outer:2.5},
-  moon:{name:"Hi'iaka",r:0.08,d:1.4,tex:rockyTex({seed:141,dark:'#9c9890',light:'#e8e5e0',scale:2})}});
-
-// Makemake – reddish-brown, methane-ice surface
-dwarfPlanet({name:'Makemake',a:101,e:0.16,inc:0.51,node:3.6,r:0.28,tilt:0.3,spin:0.6,
-  tex:rockyTex({seed:151,dark:'#7a4a32',light:'#d2a582',scale:1.8,craters:15}),
-  moon:{name:'MK2',r:0.06,d:0.9,tex:rockyTex({seed:161,dark:'#2a2826',light:'#5a5652',scale:2})}});
-
-// Eris – about Pluto's size, very bright icy surface, far out on a steep, stretched orbit
-dwarfPlanet({name:'Eris',a:125,e:0.44,inc:0.77,node:0.6,r:0.33,tilt:0.4,spin:0.1,
-  tex:rockyTex({seed:171,dark:'#b9b5ae',light:'#f5f3ef',scale:1.6,craters:12}),
-  moon:{name:'Dysnomia',r:0.1,d:1.2,tex:rockyTex({seed:181,dark:'#3c3a37',light:'#6e6a64',scale:2})}});
-
-for(const extra of ['Moon','Satellite']){
-  const opt=document.createElement('option'); opt.value=opt.textContent=extra;
-  document.getElementById('focus').appendChild(opt);
-}
-{ // Sun in focus list + label
-  addLabel(sun,'Sun',SUN_R+1.2,'Sun'); bodies['Sun']={obj:sun,radius:SUN_R};
-  const opt=document.createElement('option'); opt.value=opt.textContent='Sun';
-  const sel=document.getElementById('focus'); sel.insertBefore(opt, sel.children[1]);
-}
-
-// ---------- Asteroid belt ----------
+<script>
 {
-  const n=3000, pos=new Float32Array(n*3);
-  for(let i=0;i<n;i++){
-    const a=Math.random()*Math.PI*2, r=29.5+Math.random()*4+ (Math.random()-0.5)*1.5;
-    pos.set([Math.cos(a)*r,(Math.random()-0.5)*0.8,Math.sin(a)*r],i*3);
-  }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  const belt=window.__belt=new THREE.Points(g,new THREE.PointsMaterial({color:0x9a8f80,size:0.12,sizeAttenuation:true}));
-  scene.add(belt);
-  sim.push(dt=>belt.rotation.y+=dt*BASE_ORBIT*0.6);
-}
+  // Logo: back to the very top (the bar is sticky, so a plain #top jump can look like nothing happened)
+  document.querySelector('.brand').addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', location.pathname);
+  });
 
-// ---------- Satellite model ----------
-function buildSatellite(){
-  const sat=new THREE.Group();
-  const gold=new THREE.MeshStandardMaterial({color:0xd8a640,metalness:0.9,roughness:0.35});
-  const steel=new THREE.MeshStandardMaterial({color:0xc8ccd6,metalness:0.8,roughness:0.3});
-  const dark=new THREE.MeshStandardMaterial({color:0x222630,metalness:0.5,roughness:0.6});
-  sat.add(new THREE.Mesh(new THREE.BoxGeometry(0.5,0.5,0.7),gold));
-  sat.add(new THREE.Mesh(new THREE.BoxGeometry(0.52,0.12,0.72),steel));
-  const cv=document.createElement('canvas'); cv.width=256; cv.height=128;
-  const c=cv.getContext('2d'); c.fillStyle='#0b1a4a'; c.fillRect(0,0,256,128);
-  for(let x=0;x<8;x++) for(let y=0;y<4;y++){
-    const g=c.createLinearGradient(0,0,32,32); g.addColorStop(0,'#2a4fb8'); g.addColorStop(1,'#13286e');
-    c.fillStyle=g; c.fillRect(x*32+2,y*32+2,28,28);
-  }
-  const pTex=new THREE.CanvasTexture(cv); pTex.colorSpace=THREE.SRGBColorSpace;
-  const panelMat=new THREE.MeshStandardMaterial({map:pTex,metalness:0.6,roughness:0.25,emissive:0x0a1440,emissiveIntensity:0.4});
-  for(const side of [-1,1]){
-    const arm=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,0.4,8),steel);
-    arm.rotation.z=Math.PI/2; arm.position.x=side*0.45; sat.add(arm);
-    const panel=new THREE.Mesh(new THREE.BoxGeometry(1.4,0.02,0.6),panelMat);
-    panel.position.x=side*1.35; sat.add(panel);
-    for(const z of [-0.31,0.31]){ const f=new THREE.Mesh(new THREE.BoxGeometry(1.44,0.03,0.04),steel); f.position.set(side*1.35,0,z); sat.add(f); }
-  }
-  const dish=new THREE.Mesh(new THREE.SphereGeometry(0.32,32,16,0,Math.PI*2,0,Math.PI/3.2),
-    new THREE.MeshStandardMaterial({color:0xeeeeee,metalness:0.3,roughness:0.4,side:THREE.DoubleSide}));
-  dish.rotation.x=Math.PI; dish.position.set(0,-0.55,0); sat.add(dish);
-  const feed=new THREE.Mesh(new THREE.CylinderGeometry(0.015,0.015,0.35,6),steel); feed.position.set(0,-0.45,0); sat.add(feed);
-  const mast=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.25,8),dark); mast.position.set(0,-0.32,0); sat.add(mast);
-  const ant=new THREE.Mesh(new THREE.CylinderGeometry(0.01,0.01,0.5,6),steel); ant.position.set(0.12,0.5,0.15); sat.add(ant);
-  const beacon=new THREE.Mesh(new THREE.SphereGeometry(0.04,12,8),new THREE.MeshBasicMaterial({color:0xff3344}));
-  beacon.position.set(0.12,0.76,0.15); sat.add(beacon);
-  sat.userData.beacon=beacon;
-  sat.scale.setScalar(0.2);
-  return sat;
-}
-
-// ---------- Camera fly-to & follow ----------
-const focusSel=document.getElementById('focus');
-let focusKey='overview', tween=null;
-const lastPos=new THREE.Vector3(), tmp=new THREE.Vector3();
-
-function bodyPos(key,out){ return (key==='overview'||key==='deep')?out.set(0,0,0):bodies[key].obj.getWorldPosition(out); }
-
-function flyTo(key,view){
-  focusKey=key;
-  const target=bodyPos(key,new THREE.Vector3());
-  let dir, dist;
-  if(key==='overview'){ dir=OVERVIEW_POS.clone().normalize(); dist=OVERVIEW_POS.length(); }
-  else if(key==='deep'){ dir=new THREE.Vector3(0.45,0.5,0.75).normalize(); dist=6200; }
-  else{
-    if(key==='Sun'){ dir=camera.position.clone().sub(target); dir.y=Math.max(dir.y,dir.length()*0.25); dir.normalize(); }
-    else{
-      // arrive on the sunlit side, slightly off-axis so the terminator shows some shape
-      const toSun=target.clone().negate().normalize();
-      const side=new THREE.Vector3(0,1,0).cross(toSun).normalize();
-      dir=toSun.multiplyScalar(0.8).addScaledVector(side,0.55).add(new THREE.Vector3(0,0.3,0)).normalize();
+  // Hero: a live mini solar system (sizes and distances not to scale)
+  {
+    const cv = document.getElementById('orrery'), ctx = cv.getContext('2d');
+    const tip = document.getElementById('orTip'), now = document.getElementById('orNow');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const S = 'https://midnightsatellite.github.io/space/?go=';
+    // name, orbit (0..1 of radius), size, days per year (real), colours [light, dark], extra
+    const P = [
+      ['Mercury', .2,  2.8, 88,    ['#d9cbb8', '#6e6358']],
+      ['Venus',   .29, 4.4, 225,   ['#f3d9a4', '#8a6a3a']],
+      ['Earth',   .38, 4.7, 365,   ['#7fc3ff', '#1d4f8f'], 'moon'],
+      ['Mars',    .47, 3.6, 687,   ['#ff9a6b', '#8a3518']],
+      ['Jupiter', .6,  10.5, 4333, ['#f1d3a8', '#8b6440']],
+      ['Saturn',  .74, 8.8, 10759, ['#f3dca0', '#8d7240'], 'rings'],
+      ['Uranus',  .85, 5.6, 30687, ['#b9f1f4', '#3d8f9c']],
+      ['Neptune', .97, 5.4, 60190, ['#8fb4ff', '#26419c']]
+    ];
+    // start each planet where it really is today (roughly), then speed time up
+    const J2000 = Date.UTC(2000, 0, 1.5), L0 = [252, 182, 100, 355, 34, 50, 314, 304];
+    const days0 = (Date.now() - J2000) / 864e5;
+    let W = 0, H = 0, R = 0, cx = 0, cy = 0, simDays = 0, last = 0, hover = -1, pos = [];
+    const TILT = .56, SPEED = 40; // days of planet time per second of screen time
+    function size() {
+      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      cx = W / 2; cy = H / 2; R = Math.min(W / 2 - 14, (H / 2 - 14) / TILT);
     }
-    const B=bodies[key]; dist=B.view??(key==='Satellite'?0.7:Math.max(B.radius*4.2,1.4));
-    if(B.dir) dir=B.dir(target);
-    else if(B.selfLit){ // stars, nebulae, galaxies: arrive from the Earth side so they look as they do in our sky
-      dir=target.clone().negate().normalize().add(new THREE.Vector3(0,0.25,0)).normalize();
+    function ball(x, y, r, c, glow) {
+      const g = ctx.createRadialGradient(x - r * .4, y - r * .4, r * .1, x, y, r);
+      g.addColorStop(0, c[0]); g.addColorStop(1, c[1]);
+      if (glow) { ctx.shadowColor = c[0]; ctx.shadowBlur = glow; }
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
     }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const k = Math.max(.8, Math.min(1.6, W / 330)); // planet size scale
+      // orbits
+      ctx.lineWidth = 1;
+      P.forEach((p, i) => { ctx.strokeStyle = i === hover ? 'rgba(255,214,107,.55)' : 'rgba(150,170,255,.16)';
+        ctx.beginPath(); ctx.ellipse(cx, cy, p[1] * R, p[1] * R * TILT, 0, 0, 7); ctx.stroke(); });
+      pos = P.map((p, i) => {
+        const a = (L0[i] + 360 * (days0 + simDays) / p[3]) * Math.PI / 180;
+        return { i, x: cx + Math.cos(a) * p[1] * R, y: cy + Math.sin(a) * p[1] * R * TILT, r: p[2] * k, a };
+      });
+      const sun = () => { const sr = 15 * k; const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, sr * 3.2);
+        g.addColorStop(0, 'rgba(255,214,107,.55)'); g.addColorStop(1, 'rgba(255,214,107,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, sr * 3.2, 0, 7); ctx.fill();
+        ball(cx, cy, sr, ['#fff6d0', '#ffb43a'], 30); };
+      // far side first, then the Sun, then the near side
+      const order = pos.slice().sort((a, b) => a.y - b.y);
+      let sunDone = false;
+      order.forEach(q => {
+        if (!sunDone && q.y > cy) { sun(); sunDone = true; }
+        const p = P[q.i];
+        if (p[5] === 'rings') { // back half of the rings
+          ctx.strokeStyle = 'rgba(255,220,150,.75)'; ctx.lineWidth = q.r * .32;
+          ctx.beginPath(); ctx.ellipse(q.x, q.y, q.r * 2.1, q.r * .7, -.35, Math.PI, 2 * Math.PI); ctx.stroke(); }
+        ball(q.x, q.y, q.r, p[4], q.i === hover ? 18 : 0);
+        if (p[5] === 'rings') { ctx.beginPath(); ctx.ellipse(q.x, q.y, q.r * 2.1, q.r * .7, -.35, 0, Math.PI); ctx.stroke(); }
+        if (p[5] === 'moon') { const m = (days0 + simDays) / 27.3 * 2 * Math.PI;
+          ball(q.x + Math.cos(m) * q.r * 2.2, q.y + Math.sin(m) * q.r * 2.2 * .5, q.r * .3, ['#eeeeee', '#777777']); }
+      });
+      if (!sunDone) sun();
+      if (hover >= 0) { const q = pos[hover]; tip.style.left = q.x + 'px'; tip.style.top = (q.y - q.r) + 'px'; }
+    }
+    function frame(t) {
+      if (last) simDays += Math.min(t - last, 100) / 1000 * SPEED;
+      last = t; draw();
+      if (running) requestAnimationFrame(frame);
+    }
+    let running = false;
+    const start = () => { if (still || running) return; running = true; last = 0; requestAnimationFrame(frame); };
+    const stop = () => { running = false; };
+    function pick(e) {
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      let best = -1, bd = 1e9;
+      pos.forEach(q => { const d = Math.hypot(q.x - x, q.y - y); if (d < Math.max(q.r + 10, 18) && d < bd) { bd = d; best = q.i; } });
+      return best;
+    }
+    cv.addEventListener('pointermove', e => {
+      const h = pick(e); if (h === hover) return; hover = h;
+      tip.classList.toggle('on', h >= 0); if (h >= 0) { tip.textContent = P[h][0] + ' · fly there →'; now.textContent = P[h][0]; }
+      if (!running) draw();
+    });
+    cv.addEventListener('pointerleave', () => { hover = -1; tip.classList.remove('on'); now.textContent = 'The planets are moving'; if (!running) draw(); });
+    cv.addEventListener('click', e => {
+      const h = pick(e);
+      window.open(S + (h >= 0 ? P[h][0] : 'Saturn'), '_blank', 'noopener');
+    });
+    new ResizeObserver(() => { size(); draw(); }).observe(cv);
+    new IntersectionObserver(es => es[0].isIntersecting ? start() : stop()).observe(cv);
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    size(); draw();
   }
-  if(view&&view.dir&&view.dist>0){ dir=new THREE.Vector3().fromArray(view.dir).normalize(); dist=view.dist; }   // a saved view (Pro)
-  const travel=camera.position.distanceTo(target.clone().addScaledVector(dir,dist));
-  if(window.SS&&SS.onFocus) SS.onFocus(key);
-  tween={t:0,dur:1.8+0.7*Math.log10(1+travel),fromCam:camera.position.clone(),fromTgt:controls.target.clone(),dir,dist};
-}
-focusSel.onchange=e=>flyTo(e.target.value);
-const ease=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
-// ---------- UI ----------
-const $=id=>document.getElementById(id);
-$('auto').onchange=e=>controls.autoRotate=e.target.checked;
-$('labels').onchange=e=>labels.forEach(l=>l.visible=e.target.checked);
-$('paths').onchange=e=>orbitLines.forEach(l=>l.visible=e.target.checked);
-
-// ---------- Animate ----------
-const clock=new THREE.Clock();
-let elapsed=0;
-function tick(){
-  const dt=window.FIXED_DT??Math.min(clock.getDelta(),0.05); elapsed+=dt; const t=elapsed;
-  SS.frameDt=dt;
-  const speed=SS.timeMult??Math.min(5,parseFloat($('speed').value)/3.5);
-  for(const f of sim) f(dt*speed,t);
-  sun.rotation.y+=dt*0.02;
-
-  for(const a of atmos) a.parent.getWorldPosition(a.material.uniforms.center.value);
-
-  if(SS.cameraOverride){ SS.cameraOverride(dt,t); renderer.render(scene,camera); labelRenderer.render(scene,camera); if(!window.FIXED_DT) requestAnimationFrame(tick); return; }
-  const target=bodyPos(focusKey,tmp);
-  if(tween){
-    tween.t+=dt/tween.dur; const k=ease(Math.min(1,tween.t));
-    const endCam=target.clone().addScaledVector(tween.dir,tween.dist);
-    camera.position.lerpVectors(tween.fromCam,endCam,k);
-    controls.target.lerpVectors(tween.fromTgt,target,k);
-    if(tween.t>=1) tween=null;
-  } else if(focusKey!=='overview'&&focusKey!=='deep'){
-    camera.position.add(tmp.clone().sub(lastPos));
-    controls.target.copy(target);
+  // Whole-page sky: twinkling stars in 3 layers that drift with scrolling, plus shooting stars
+  {
+    const sky = document.getElementById('sky'), c = sky.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, stars = [], shoot = null, nextShoot = 2500, on = true, lastT = 0;
+    const COLORS = ['#ffffff', '#ffffff', '#ffe9b0', '#cfe0ff', '#bfe8ff'];
+    function build() {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight; sky.width = w * d; sky.height = h * d; c.setTransform(d, 0, 0, d, 0, 0);
+      const n = Math.round(w * h / 4200);
+      stars = Array.from({ length: n }, (_, i) => ({
+        x: Math.random() * w, y: Math.random() * h * 3, z: [0.15, 0.35, 0.6][i % 3],
+        r: [0.6, 1, 1.5][i % 3] * (Math.random() * .6 + .7), p: Math.random() * 6.3, s: Math.random() * 1.5 + .5,
+        col: COLORS[i % COLORS.length]
+      }));
+    }
+    function draw(t) {
+      c.clearRect(0, 0, w, h);
+      const sy = scrollY;
+      for (const st of stars) {
+        const y = ((st.y - sy * st.z) % (h * 3) + h * 3) % (h * 3);
+        if (y > h) continue;
+        const a = still ? .7 : .45 + .45 * Math.sin(st.p + t / 1000 * st.s);
+        c.globalAlpha = a; c.fillStyle = st.col; c.beginPath(); c.arc(st.x, y, st.r, 0, 7); c.fill();
+      }
+      c.globalAlpha = 1;
+      if (shoot) {
+        const k = (t - shoot.t0) / 900;
+        if (k > 1) shoot = null; else {
+          const x = shoot.x + shoot.dx * k, y = shoot.y + shoot.dy * k;
+          const g = c.createLinearGradient(x, y, x - shoot.dx * .25, y - shoot.dy * .25);
+          g.addColorStop(0, 'rgba(255,255,255,' + (1 - k) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+          c.strokeStyle = g; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.lineTo(x - shoot.dx * .25, y - shoot.dy * .25); c.stroke();
+        }
+      }
+    }
+    function loop(t) {
+      if (!on) return;
+      if (!still && !shoot && t > nextShoot) {
+        shoot = { t0: t, x: Math.random() * w * .7 + w * .2, y: Math.random() * h * .4, dx: -(260 + Math.random() * 200), dy: 140 + Math.random() * 80 };
+        nextShoot = t + 4000 + Math.random() * 6000;
+      }
+      draw(t); lastT = t;
+      if (!still) requestAnimationFrame(loop);
+    }
+    build(); draw(0);
+    addEventListener('resize', () => { build(); draw(lastT); });
+    if (still) addEventListener('scroll', () => draw(0), { passive: true });
+    else requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange', () => { on = !document.hidden; if (on && !still) requestAnimationFrame(loop); });
   }
-  lastPos.copy(target);
 
-  controls.update();
-  renderer.render(scene,camera);
-  labelRenderer.render(scene,camera);
-  if(!window.FIXED_DT) requestAnimationFrame(tick);
+  // Astronauts speak French when the visitor uses French: same choice as the 3D explorer (EN/FR button), else ?lang=fr, else the browser language
+  let lpFr = false;
+  try { lpFr = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('ss_lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en')) === 'fr'; } catch (e) { }
+  if (lpFr) document.querySelectorAll('.astro').forEach(a => {
+    const hi = a.querySelector('.hi[data-fr]');
+    if (hi) hi.textContent = hi.dataset.fr;
+    a.setAttribute('aria-label', 'Astronaute. Touche pour dire bonjour');
+  });
+
+  // Astronauts: tap or press Enter to make them wave hello
+  document.querySelectorAll('.astro').forEach(a => {
+    const wave = () => { a.classList.remove('wave'); void a.offsetWidth; a.classList.add('wave'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('wave'), 2200); };
+    a.addEventListener('click', wave);
+    a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wave(); } });
+  });
+
+  // Rocket: flies across the kids section when it comes into view
+  {
+    const r = document.querySelector('.rocket');
+    if (r) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { r.classList.add('go'); ob.disconnect(); } }, { threshold: .4 }).observe(r.parentElement);
+  }
+
+  // Stars – scattered the same way every time
+  document.querySelectorAll('.stars').forEach(box => {
+    let html = '';
+    for (let i = 0; i < 72; i++) {
+      const size = i % 7 === 0 ? 3 : i % 3 === 0 ? 2 : 1;
+      html += `<i class="${i % 3 === 0 ? 'tw' : ''}" style="left:${(i*37.7+11)%100}%;top:${(i*23.3+7)%100}%;width:${size}px;height:${size}px;opacity:${0.28+((i*13)%50)/100};--d:${3+(i%5)}s;--dl:-${(i*0.7)%5}s"></i>`;
+    }
+    box.innerHTML = html;
+  });
+
+  // Features – edit the list here
+  const features = [
+    ['▶️','Guided tour','Sit back and let it fly you around the solar system.'],
+    ['🎬','20-minute documentary','Press play and watch a 20-minute trip through space.'],
+    ['✨','Constellations and star signs','Turn on the lines and names of the constellations.'],
+    ['🔴','The ISS, live','See where the space station is right now.'],
+    ['⚖️','Compare sizes','Put planets and stars side by side.'],
+    ['📸','Photo mode','Hide the buttons and frame your own shot.'],
+    ['⏩','Time travel','Speed up time, rewind, or jump to eclipses and meteor showers.'],
+    ['🌌','Beyond the planets','Moons, comets, nebulae, black holes and galaxies.'],
+    ['🇫🇷','English and French','Switch language with one tap.']
+  ];
+  // Kids cards – edit the list here
+  const S = 'https://midnightsatellite.github.io/space/';
+  const kids = [
+    ['🗺️','Space treasure hunt','Every week, 20 treasures hide around space. Read the clue, fly there and look around to find them. Try the first 3 free each week!','Start the hunt', S + '?open=quests'],
+    ['❓','Space quiz','Test yourself on planets, rockets and astronauts. Can you get every answer right?','Try the quiz', S + '?quiz=easy'],
+    ['🎂','Your age on other planets','On Mars you would be much younger! See your age and weight on every planet.','Find your space age', S + '?age=1'],
+    ['🐾','Animals in space','Meet the dogs, monkeys, a cat, tortoises and tiny water bears that flew before people.','Meet the animals', S + '?go=AN_All'],
+    ['💌','Space postcard','Fly to Saturn, turn it the way you like, then save your own space postcard to share.','Make a postcard', S + '?go=Saturn&open=postcard'],
+    ['⚖️','How big is it?','Put Earth next to Jupiter or the Sun and see how tiny we really are.','Compare sizes', S + '?open=compare']
+  ];
+  document.getElementById('kidcards').innerHTML = kids.map(k =>
+    `<a class="card kid-card" data-goatcounter-click="lp-kids-${k[3].toLowerCase().replace(/[^a-z]+/g, '-')}" href="${k[4]}" target="_blank" rel="noopener"><div class="big">${k[0]}</div><h3>${k[1]}</h3><p class="muted">${k[2]}</p><span class="try">${k[3]} →</span></a>`).join('');
+
+  document.getElementById('features').innerHTML = features.map(f =>
+    `<article class="card"><div class="icon">${f[0]}</div><h3>${f[1]}</h3><p class="muted">${f[2]}</p></article>`).join('');
 }
-window.renderStep=n=>{ for(let i=0;i<n;i++) tick(); };
-lastPos.set(0,0,0);
-{ const fx=new URLSearchParams(location.search).get('fixed'); window.FIXED_DT = fx ? 1/(parseFloat(fx)>1?parseFloat(fx):30) : undefined; }
-window.SS={scene,camera,controls,bodies,sim,labels,orbitLines,addLabel,flyTo,focusSel,loadTex,rockyTex,buildSatellite,ringMesh,glowSprite,hash,BASE_ORBIT,PLANETS,sun,renderer,atmos,OVERVIEW_POS,getFocus:()=>focusKey,cancelTween:()=>{tween=null;}};
-tick();
-
-addEventListener('resize',()=>{
-  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight); labelRenderer.setSize(innerWidth,innerHeight);
-});
 </script>
-<script type="module" src="cosmos.js?v=90"></script>
-<script type="module">{ const t = setInterval(() => { if (window.SS && SS.doc2 && SS.setLang) { clearInterval(t); import('./pro.js?v=105').catch(()=>{}).then(()=>import('./quests.js?v=106')).catch(()=>{}).finally(()=>import('./mobile.js?v=103')); } }, 300); }</script>
 </body>
 </html>
