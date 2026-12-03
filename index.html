@@ -243,6 +243,34 @@ details p{padding:0 20px 20px;color:var(--muted)}
 footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px solid var(--line);padding:40px 0;font-size:14px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
 .foot nav{display:grid;gap:8px;padding:0;font-weight:600}
+
+/* ---- Red alert + latest Shorts ---- */
+#alert{display:none;position:relative;z-index:5;margin:0 auto;max-width:1150px;padding:10px 20px}
+#alert.on{display:block;animation:alIn .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes alIn{from{transform:translateY(-30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+#alert .box{position:relative;display:flex;align-items:center;gap:16px;padding:12px 16px;border-radius:22px;color:#fff;
+ background:repeating-linear-gradient(-45deg,#b3001b 0 22px,#e0122f 22px 44px);background-size:62px 62px;animation:stripes 1.2s linear infinite;
+ border:3px solid #ffd54a;box-shadow:0 0 0 4px rgba(255,213,74,.25),0 10px 30px rgba(224,18,47,.45)}
+@keyframes stripes{to{background-position:62px 0}}
+#alert .siren{font-size:40px;animation:siren .5s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px #ff3b3b)}
+@keyframes siren{from{transform:rotate(-14deg) scale(1)}to{transform:rotate(14deg) scale(1.15)}}
+#alert .txt{flex:1;min-width:0}
+#alert .big{font-weight:900;letter-spacing:.06em;font-size:clamp(15px,2.2vw,21px);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#alert .ttl{font-weight:600;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#alert img{width:54px;height:96px;object-fit:cover;border-radius:10px;border:2px solid #ffd54a;flex:none}
+#alert .go{flex:none;background:#ffd54a;color:#2a0b12;font-weight:900;border-radius:99px;padding:11px 18px;text-decoration:none;box-shadow:0 4px 0 #b88a00}
+#alert .x{flex:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:4px 8px}
+#alert .sm{display:none}
+@media (max-width:620px){#alert img{display:none}#alert .box{gap:10px;padding:10px 12px}#alert .siren{font-size:30px}#alert .go{padding:9px 13px}#alert .lg{display:none}#alert .sm{display:inline}#alert .big{font-size:14px;letter-spacing:.02em}#alert .go{font-size:14px;padding:8px 12px}#alert .siren{font-size:26px}}
+#shorts .row{display:flex;gap:16px;overflow-x:auto;padding:10px 2px 18px;scroll-snap-type:x mandatory}
+#shorts .sc{flex:none;width:180px;scroll-snap-align:start;text-decoration:none;color:var(--text)}
+#shorts .th{position:relative;width:180px;height:320px;border-radius:20px;overflow:hidden;border:3px solid var(--line);background:#000;transition:transform .2s,border-color .2s}
+#shorts .sc:hover .th{transform:translateY(-4px) rotate(-1deg);border-color:#ffd54a}
+#shorts .th img{width:100%;height:100%;object-fit:cover}
+#shorts .th .pl{position:absolute;inset:auto 0 12px;margin:auto;width:52px;height:52px;border-radius:50%;background:#e62117;display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#shorts .new{position:absolute;top:10px;left:10px;background:#ffd54a;color:#2a0b12;font-weight:900;font-size:13px;padding:4px 10px;border-radius:99px;animation:siren .6s ease-in-out infinite alternate}
+#shorts .t{margin-top:8px;font-weight:700;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (prefers-reduced-motion:reduce){#alert .box,#alert .siren,#shorts .new{animation:none}}
 </style>
 <!-- Visitor counts: GoatCounter (no cookies, no personal data) -->
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -298,6 +326,13 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 </header>
 
 <main id="top">
+  <div id="alert" role="status" aria-live="polite"><div class="box">
+    <span class="siren" aria-hidden="true">🚨</span>
+    <img id="alImg" alt="">
+    <div class="txt"><div class="big"><span class="lg" id="alBig">RED ALERT! A NEW SPACE SHORT JUST LANDED! 🚀</span><span class="sm" id="alSm">RED ALERT! NEW SHORT! 🚀</span></div><div class="ttl" id="alTtl"></div></div>
+    <a class="go" id="alGo" href="#" target="_blank" rel="noopener" data-goatcounter-click="lp-alert-watch">▶ Watch</a>
+    <button class="x" id="alX" aria-label="Close">✕</button>
+  </div></div>
 
   <!-- HERO -->
   <section class="hero">
@@ -379,6 +414,35 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
   </section>
 
   <!-- WHAT'S INSIDE -->
+  <section id="shorts" class="wrap section" style="display:none">
+    <p class="label" id="shLabel">NEW ON THE CHANNEL</p>
+    <h2 id="shH">Latest space Shorts 🚀</h2>
+    <p class="muted" id="shP" style="margin-top:10px">Quick space trips in under a minute. A new one lands every week!</p>
+    <div class="row" id="shRow"></div>
+  </section>
+  <script>
+  (()=>{ let fr=false; try{ fr=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('ss_lang')||((navigator.language||'').startsWith('fr')?'fr':'en'))==='fr'; }catch(e){}
+    const T=fr?{sm:'ALERTE ROUGE ! NOUVEAU SHORT ! 🚀',big:'ALERTE ROUGE ! UN NOUVEAU SHORT SPATIAL VIENT D\u2019ATTERRIR ! 🚀',go:'▶ Regarder',lab:'NOUVEAU SUR LA CHAÎNE',h:'Les derniers Shorts spatiaux 🚀',p:'De petits voyages dans l\u2019espace en moins d\u2019une minute. Un nouveau chaque semaine !',nw:'NOUVEAU',cl:'Fermer'}
+                :{sm:'RED ALERT! NEW SHORT! 🚀',big:'RED ALERT! A NEW SPACE SHORT JUST LANDED! 🚀',go:'▶ Watch',lab:'NEW ON THE CHANNEL',h:'Latest space Shorts 🚀',p:'Quick space trips in under a minute. A new one lands every week!',nw:'NEW',cl:'Close'};
+    const $=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    fetch('shorts.json?t='+Math.floor(Date.now()/600000)).then(r=>r.json()).then(j=>{
+      const it=(j.items||[]).filter(x=>/^[\w-]{6,20}$/.test(x.id)); if(!it.length) return;
+      const now=Date.now(), fresh=x=>now-Date.parse(x.published)<7*864e5, url=x=>'https://youtube.com/shorts/'+x.id, th=x=>'https://i.ytimg.com/vi/'+x.id+'/hqdefault.jpg';
+      // latest row
+      $('shLabel').textContent=T.lab; $('shH').textContent=T.h; $('shP').textContent=T.p;
+      $('shRow').innerHTML=it.slice(0,8).map((x,i)=>`<a class="sc" href="${url(x)}" target="_blank" rel="noopener" data-goatcounter-click="lp-short-card-${i+1}"><div class="th"><img loading="lazy" src="${th(x)}" alt="">${(i===0||fresh(x))?`<span class="new">${T.nw}</span>`:''}<span class="pl">▶</span></div><div class="t">${esc(x.title)}</div></a>`).join('');
+      $('shorts').style.display='';
+      // red alert for the newest one, until watched or closed
+      const top=it[0]; let seen=''; try{seen=localStorage.getItem('ms_short_seen')||'';}catch(e){}
+      if(seen!==top.id && now-Date.parse(top.published)<14*864e5){
+        $('alBig').textContent=T.big; $('alSm').textContent=T.sm; $('alTtl').textContent=top.title; $('alImg').src=th(top); $('alGo').href=url(top); $('alGo').textContent=T.go; $('alX').setAttribute('aria-label',T.cl);
+        const done=()=>{try{localStorage.setItem('ms_short_seen',top.id);}catch(e){} $('alert').classList.remove('on');};
+        $('alGo').addEventListener('click',done); $('alX').addEventListener('click',done); $('alert').classList.add('on');
+      }
+    }).catch(()=>{});
+  })();
+  </script>
+
   <section id="inside" class="wrap section">
     <div class="center">
       <p class="label">WHAT'S INSIDE</p>
