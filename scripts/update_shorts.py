@@ -12,7 +12,10 @@ items = []
 for en in root.findall('a:entry', NS):
     vid = en.findtext('yt:videoId', namespaces=NS); title = en.findtext('a:title', namespaces=NS) or ''
     pub = en.findtext('a:published', namespaces=NS) or ''
-    if vid: items.append({'id': vid, 'title': title.strip(), 'published': pub})
+    # only Shorts: their titles carry #shorts (long videos in the playlist are skipped)
+    if vid and '#shorts' in title.lower():
+        clean = ' '.join(w for w in title.split() if w.lower() != '#shorts').strip()
+        items.append({'id': vid, 'title': clean, 'published': pub})
 items.sort(key=lambda x: x['published'], reverse=True)
 if not items:
     print('playlist empty, keeping old list'); sys.exit(0)
