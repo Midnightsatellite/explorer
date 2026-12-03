@@ -1,0 +1,20 @@
+name: Update Space Shorts
+on:
+  schedule:
+    - cron: '17 * * * *'   # every hour
+  workflow_dispatch:       # "Run workflow" button for an instant update
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the Space Shorts playlist
+        run: python3 scripts/update_shorts.py
+      - name: Save if something changed
+        run: |
+          git config user.name "space-shorts-bot"
+          git config user.email "space-shorts-bot@users.noreply.github.com"
+          git add shorts.json
+          git diff --cached --quiet || (git commit -m "New Space Shorts" && git push)
