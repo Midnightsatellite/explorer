@@ -151,6 +151,12 @@ td:last-child{color:var(--gold);font-weight:600}
 
 /* Kids */
 .kids{position:relative;overflow:clip;background:linear-gradient(180deg,rgba(11,18,64,.82),rgba(18,12,53,.82));border-block:1px solid var(--line)}
+.kc3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:30px}
+.kc3 .card{display:flex;flex-direction:column}
+.kc3 .card.star{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(255,214,107,.12),0 14px 40px rgba(255,214,107,.12)}
+.kc3 .free{display:inline-block;align-self:flex-start;margin-top:10px;padding:3px 10px;border-radius:999px;background:rgba(255,214,107,.16);color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.04em}
+.playfree{min-height:62px;padding:16px 38px;font-size:20px;font-weight:800}
+.more-h{margin:34px 0 0;font-size:15px;color:var(--muted);text-align:center;font-weight:700;letter-spacing:.06em}
 #kidcards{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .kid-card{position:relative;overflow:hidden}
 .kid-card .big{font-size:38px;line-height:1}
@@ -458,10 +464,17 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
     <svg class="rocket" aria-hidden="true"><use href="#rocket"/></svg>
     <div class="wrap section">
       <div class="center">
-        <p class="label gold">🚀 FOR KIDS AND CLASSROOMS</p>
-        <h2>Become a space explorer.</h2>
-        <p class="muted" style="margin:12px auto 0;max-width:620px">How old would you be on Mars? Which dog flew to space first? Can you beat the space quiz? Find out, then show everyone.</p>
+        <p class="label gold" data-fr="🚀 POUR LES ENFANTS ET LES CLASSES">🚀 FOR KIDS AND CLASSROOMS</p>
+        <h2 data-fr="Deviens explorateur de l'espace.">Become a space explorer.</h2>
+        <p class="muted" style="margin:12px auto 0;max-width:620px" data-fr="Apprendre les planètes, chasser des trésors, gagner des tampons : tout se passe sur la vraie carte 3D de l'espace, gratuitement.">Learn the planets, hunt for treasures and win stamps, all on a real 3D map of space, for free.</p>
       </div>
+      <div class="kc3">
+        <a class="card kid-card star" data-goatcounter-click="lp-kids-passport" href="https://midnightsatellite.github.io/space/?open=passport" target="_blank" rel="noopener"><div class="big">🛂</div><h3 data-fr="Passeport des planètes">Planet Passport</h3><p class="muted" data-fr="Vole jusqu'à chaque planète, écoute 4 infos amusantes, réponds à 3 questions et gagne son tampon. Les 8 tampons = passeport complet !">Fly to each planet, hear 4 fun facts, answer 3 questions and win its stamp. Collect all 8 to complete your passport!</p><span class="free" data-fr="GRATUIT · SANS COMPTE">FREE · NO LOGIN</span><span class="try" data-fr="Ouvrir mon passeport →">Open my passport →</span></a>
+        <a class="card kid-card" data-goatcounter-click="lp-kids-quests" href="https://midnightsatellite.github.io/space/?open=quests" target="_blank" rel="noopener"><div class="big">🗺️</div><h3 data-fr="Quêtes spatiales">Space Quests</h3><p class="muted" data-fr="Chaque lundi, une nouvelle chasse au trésor : 20 indices, 20 trésors cachés dans l'espace. Les 3 premiers sont gratuits chaque semaine.">A new treasure hunt every Monday: 20 clues, 20 treasures hidden around space. The first 3 are free every week.</p><span class="free" data-fr="NOUVELLE CHAQUE LUNDI">NEW EVERY MONDAY</span><span class="try" data-fr="Commencer la chasse →">Start the hunt →</span></a>
+        <div class="card kid-card"><div class="big">🎓</div><h3 data-fr="En classe">In class</h3><p class="muted" data-fr="Parfait au vidéoprojecteur : toute la classe répond ensemble. En anglais et en français, sans rien installer ni créer de compte.">Perfect on a projector: the whole class answers together. In English and French, with nothing to install and no accounts.</p><span class="free" data-fr="ANGLAIS · FRANÇAIS">ENGLISH · FRANÇAIS</span></div>
+      </div>
+      <p class="center" style="margin-top:28px"><a class="btn btn-gold playfree" data-goatcounter-click="lp-kids-play-free" href="https://midnightsatellite.github.io/space/?open=passport" target="_blank" rel="noopener" data-fr="🚀 Jouer gratuitement">🚀 Play free</a></p>
+      <p class="more-h" data-fr="ENCORE PLUS À ESSAYER">MORE TO TRY</p>
       <div class="grid3" id="kidcards"></div>
       <p class="center" style="margin-top:18px"><a data-goatcounter-click="lp-howto-video-kids" class="btn btn-line btn-sm" href="https://youtube.com/shorts/FMK2xKo26S4" target="_blank" rel="noopener">▶ How to play (45-second video)</a></p>
 
@@ -806,13 +819,13 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
   // Kids cards – edit the list here
   const S = 'https://midnightsatellite.github.io/space/';
   const kids = [
-    ['🗺️','Space treasure hunt','Every week, 20 treasures hide around space. Read the clue, fly there and look around to find them. Try the first 3 free each week!','Start the hunt', S + '?open=quests'],
     ['❓','Space quiz','Test yourself on planets, rockets and astronauts. Can you get every answer right?','Try the quiz', S + '?quiz=easy'],
     ['🎂','Your age on other planets','On Mars you would be much younger! See your age and weight on every planet.','Find your space age', S + '?age=1'],
     ['🐾','Animals in space','Meet the dogs, monkeys, a cat, tortoises and tiny water bears that flew before people.','Meet the animals', S + '?go=AN_All'],
     ['💌','Space postcard','Fly to Saturn, turn it the way you like, then save your own space postcard to share.','Make a postcard', S + '?go=Saturn&open=postcard'],
     ['⚖️','How big is it?','Put Earth next to Jupiter or the Sun and see how tiny we really are.','Compare sizes', S + '?open=compare']
   ];
+  try { if ((new URLSearchParams(location.search).get('lang') || localStorage.getItem('ss_lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en')) === 'fr') document.querySelectorAll('#kids .kc3 [data-fr], #kids .playfree, #kids .more-h, #kids p.muted[data-fr], #kids .label[data-fr], #kids h2[data-fr]').forEach(e => e.textContent = e.dataset.fr); } catch (e) { }
   document.getElementById('kidcards').innerHTML = kids.map(k =>
     `<a class="card kid-card" data-goatcounter-click="lp-kids-${k[3].toLowerCase().replace(/[^a-z]+/g, '-')}" href="${k[4]}" target="_blank" rel="noopener"><div class="big">${k[0]}</div><h3>${k[1]}</h3><p class="muted">${k[2]}</p><span class="try">${k[3]} →</span></a>`).join('');
 
