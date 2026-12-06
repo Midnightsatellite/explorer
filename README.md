@@ -4,4 +4,4 @@ Fly through planets, moons, stars and galaxies in 3D, right in your browser. Fre
 
 👉 **Explore now:** https://midnightsatellite.github.io/explorer/
 
-📺 One-minute space facts on YouTube: [@MidnightSatellite](https://www.youtube.com/@MidnightSatellite)# explorer
+📺 One-minute space facts on YouTube: [@MidnightSatellite](https://www.youtube.com/@MidnightSatellite)
