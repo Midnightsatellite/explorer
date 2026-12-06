@@ -70,6 +70,13 @@ h2{font-size:clamp(28px,4vw,40px);margin-top:10px}
 header{position:sticky;top:0;z-index:10;background:rgba(5,8,22,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
 nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.1em;font-size:15px}
+.btn-kid{color:var(--gold);border:1px solid rgba(255,214,107,.7);background:rgba(255,214,107,.08)}
+.btn-kid:hover{background:rgba(255,214,107,.16)}
+.btn-sch{color:var(--teal);border:1px solid rgba(111,230,216,.7);background:rgba(111,230,216,.08)}
+.btn-sch:hover{background:rgba(111,230,216,.16)}
+.seg{display:none}
+@media(min-width:1240px){.brand .full{display:none}}
+@media(max-width:1239px){header .btns .btn-kid,header .btns .btn-sch{display:none}.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 0 12px}.seg .btn{width:100%;white-space:normal;text-align:center;line-height:1.2}}
 @media(max-width:600px){.brand .full{display:none}header .btn-line{display:none}}
 .logo{width:36px;height:36px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--gold-ink);font-size:18px}
 
@@ -322,12 +329,18 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
     <nav>
       <a href="#top" class="brand"><span class="logo">🪐</span><span>MIDNIGHT SATELLITE<span class="full"> <span style="color:var(--gold)">•</span> SPACE EXPLORER</span></span></a>
       <div class="btns">
+        <a data-goatcounter-click="lp-seg-kids" class="btn btn-kid btn-sm" href="https://midnightsatellite.github.io/space/?open=passport" target="_blank" rel="noopener" title="Planet Passport: free playground for kids" data-fr="🛂 Passeport enfants">🛂 Kids Passport</a>
+        <a data-goatcounter-click="lp-seg-schools" class="btn btn-sch btn-sm" href="https://midnightsatellite.github.io/school/?ref=explorer" target="_blank" rel="noopener" title="Space Explorer for Schools: lesson packs and class accounts" data-fr="🏫 Écoles">🏫 Schools</a>
         <a data-goatcounter-click="lp-explore-free-top" class="btn btn-line btn-sm" href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free</a>
         <a data-goatcounter-click="lp-subscribe-top" class="btn btn-yt btn-sm" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe free on YouTube">🔔<span class="full"> Subscribe</span></a>
         <a data-goatcounter-click="lp-quests-top" class="btn btn-quest btn-sm" href="https://midnightsatellite.github.io/space/?open=quests" target="_blank" rel="noopener" title="Space Quests: weekly treasure hunt, badges and log in">🗺️ Quests<span class="full"> · Log in</span></a>
         <a data-goatcounter-click="lp-go-pro-top" class="btn btn-gold btn-sm" href="https://ko-fi.com/midnightsatellite/tiers" target="_blank" rel="noopener">☕ Go Pro</a>
       </div>
     </nav>
+    <div class="seg" role="navigation" aria-label="Kids and schools">
+      <a data-goatcounter-click="lp-seg-kids-m" class="btn btn-kid btn-sm" href="https://midnightsatellite.github.io/space/?open=passport" target="_blank" rel="noopener" data-fr="🛂 Passeport enfants · gratuit">🛂 Kids Passport · free</a>
+      <a data-goatcounter-click="lp-seg-schools-m" class="btn btn-sch btn-sm" href="https://midnightsatellite.github.io/school/?ref=explorer" target="_blank" rel="noopener" data-fr="🏫 Pour les écoles">🏫 For schools</a>
+    </div>
   </div>
 </header>
 
@@ -471,7 +484,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
       <div class="kc3">
         <a class="card kid-card star" data-goatcounter-click="lp-kids-passport" href="https://midnightsatellite.github.io/space/?open=passport" target="_blank" rel="noopener"><div class="big">🛂</div><h3 data-fr="Passeport des planètes">Planet Passport</h3><p class="muted" data-fr="Vole jusqu'à chaque planète, écoute 4 infos amusantes, réponds à 3 questions et gagne son tampon. Les 8 tampons = passeport complet !">Fly to each planet, hear 4 fun facts, answer 3 questions and win its stamp. Collect all 8 to complete your passport!</p><span class="free" data-fr="GRATUIT · SANS COMPTE">FREE · NO LOGIN</span><span class="try" data-fr="Ouvrir mon passeport →">Open my passport →</span></a>
         <a class="card kid-card" data-goatcounter-click="lp-kids-quests" href="https://midnightsatellite.github.io/space/?open=quests" target="_blank" rel="noopener"><div class="big">🗺️</div><h3 data-fr="Quêtes spatiales">Space Quests</h3><p class="muted" data-fr="Chaque lundi, une nouvelle chasse au trésor : 20 indices, 20 trésors cachés dans l'espace. Les 3 premiers sont gratuits chaque semaine.">A new treasure hunt every Monday: 20 clues, 20 treasures hidden around space. The first 3 are free every week.</p><span class="free" data-fr="NOUVELLE CHAQUE LUNDI">NEW EVERY MONDAY</span><span class="try" data-fr="Commencer la chasse →">Start the hunt →</span></a>
-        <div class="card kid-card"><div class="big">🎓</div><h3 data-fr="En classe">In class</h3><p class="muted" data-fr="Parfait au vidéoprojecteur : toute la classe répond ensemble. En anglais et en français, sans rien installer ni créer de compte.">Perfect on a projector: the whole class answers together. In English and French, with nothing to install and no accounts.</p><span class="free" data-fr="ANGLAIS · FRANÇAIS">ENGLISH · FRANÇAIS</span></div>
+        <a class="card kid-card" data-goatcounter-click="lp-kids-schools" href="https://midnightsatellite.github.io/school/?ref=explorer-kids" target="_blank" rel="noopener"><div class="big">🎓</div><h3 data-fr="En classe">In class</h3><p class="muted" data-fr="Parfait au vidéoprojecteur : toute la classe répond ensemble. En anglais et en français, sans rien installer ni créer de compte.">Perfect on a projector: the whole class answers together. In English and French, with nothing to install and no accounts.</p><span class="free" data-fr="ANGLAIS · FRANÇAIS">ENGLISH · FRANÇAIS</span><span class="try" data-fr="Voir l'offre pour les écoles →">See Space Explorer for Schools →</span></a>
       </div>
       <p class="center" style="margin-top:28px"><a class="btn btn-gold playfree" data-goatcounter-click="lp-kids-play-free" href="https://midnightsatellite.github.io/space/?open=passport" target="_blank" rel="noopener" data-fr="🚀 Jouer gratuitement">🚀 Play free</a></p>
       <p class="more-h" data-fr="ENCORE PLUS À ESSAYER">MORE TO TRY</p>
@@ -600,14 +613,16 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 <footer>
   <div class="wrap foot">
     <div>
-      <p style="font-weight:700">Space Explorer by Midnight Satellite</p>
+      <p style="font-weight:700">Space Explorer by Midnight Satellite™</p>
       <p class="muted" style="margin-top:8px;max-width:560px">Planet maps: Solar System Scope (CC BY 4.0), Earth: NASA • Star positions: Hipparcos catalogue</p>
       <p style="margin-top:10px;color:var(--faint)">Made for space fans, students and teachers.</p>
       <p style="margin-top:6px;color:var(--faint);font-size:13px">Visits are counted anonymously, with no cookies.</p>
+      <p style="margin-top:6px;color:var(--faint);font-size:13px">Midnight Satellite™ is a trade mark, UK application UK00004485517. © 2026 Christophe Lereverend (Midnight Satellite).</p>
     </div>
     <nav aria-label="Footer">
       <a href="https://midnightsatellite.github.io/space/" target="_blank" rel="noopener">Explore Free</a>
       <a href="#kids">For kids and classrooms</a>
+      <a data-goatcounter-click="lp-schools-footer" href="https://midnightsatellite.github.io/school/?ref=explorer-footer" target="_blank" rel="noopener">🏫 For schools</a>
       <a href="#contact">Contact and feedback</a>
       <a data-goatcounter-click="lp-subscribe-footer" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe on YouTube</a>
       <a href="#short">YouTube Short</a>
@@ -832,6 +847,9 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
   document.getElementById('features').innerHTML = features.map(f =>
     `<article class="card"><div class="icon">${f[0]}</div><h3>${f[1]}</h3><p class="muted">${f[2]}</p></article>`).join('');
 }
+</script>
+<script>
+  try { if ((new URLSearchParams(location.search).get('lang') || localStorage.getItem('ss_lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en')) === 'fr') document.querySelectorAll('.seg [data-fr], .seg[data-fr], .seg .btn[data-fr], header .btn-kid[data-fr], header .btn-sch[data-fr]').forEach(e => e.textContent = e.dataset.fr); } catch (e) { }
 </script>
 </body>
 </html>
