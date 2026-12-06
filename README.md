@@ -1,37 +1,32 @@
-# Space Explorer for Schools
+# 🪐 Space Explorer – Interactive 3D Solar System & Galaxy Map
 
-3D space lessons for the classroom, by **Midnight Satellite™**.
+Fly through planets, moons, stars and galaxies in 3D, right in your browser. Free for kids and families, with weekly space quests and fun facts. Available in English and French.
 
-**Live site:** https://midnightsatellite.github.io/school/
+👉 **Explore now:** https://midnightsatellite.github.io/explorer/
 
-## What it is
+📺 One-minute space facts on YouTube: [@MidnightSatellite](https://www.youtube.com/@MidnightSatellite)
 
-Space Explorer for Schools brings the Midnight Satellite 3D space explorer into the classroom. Teachers open it on the whiteboard, lead a planet-by-planet tour, and pupils collect a Planet Passport stamp for every planet they explore.
+## What you can do
 
-- **Classroom mode:** the 3D explorer full screen, with big touch-friendly buttons
-- **Lesson packs:** The Solar System, Moon phases, Day and night, Stars and galaxies, each with a lesson plan, slides, a pupil worksheet and a quiz, in English and French
-- **Planet Passport:** quizzes, stamps, badges and weekly space quests for pupils
-- **Class accounts:** nickname and class code only, no pupil emails
-- **Bespoke work:** custom resources, school branding and tailored features on request
+- 🚀 **Fly anywhere:** tap a planet, moon, star or galaxy to fly there
+- 🛂 **Planet Passport:** learn about each planet, take a quick quiz and collect a stamp
+- 🗺️ **Weekly Space Quests:** find hidden treasures on the map each week and win badges
+- 🇬🇧🇫🇷 **English and French:** switch language in one tap
+- 📱 **No install:** works on phones, tablets and computers
 
-Ages 7 to 14. Works in the browser on Chromebooks, tablets and interactive whiteboards, with nothing to install.
+## For schools
 
-## Related sites
+Teaching space in class? **Space Explorer for Schools** has classroom mode, ready lesson packs and class accounts for ages 7 to 14.
 
-- 3D Space Explorer: https://midnightsatellite.github.io/space/
-- Space Explorer for families: https://midnightsatellite.github.io/explorer/
-- YouTube: https://www.youtube.com/@MidnightSatellite
+🏫 https://midnightsatellite.github.io/school/
 
-## Contact
+## Related
 
-midnightsatellite.hello@gmail.com
+- 3D Space Explorer app: https://midnightsatellite.github.io/space/
+- Contact and ideas: midnightsatellite.hello@gmail.com
 
-## Trade mark
+## Trade mark and copyright
 
 Midnight Satellite™ is a trade mark (UK application UK00004485517). Please do not use the name or logo without permission.
-
-## Repository
-
-The whole site is one file, `index.html`, published with GitHub Pages from the `main` branch, root folder.
 
 © 2026 Christophe Lereverend (Midnight Satellite). All rights reserved.
