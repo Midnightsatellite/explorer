@@ -27,6 +27,6 @@ Teaching space in class? **Space Explorer for Schools** has classroom mode, read
 
 ## Trade mark and copyright
 
-Midnight Satellite™ is a trade mark (UK application UK00004485517). Please do not use the name or logo without permission.
+Please do not use the Midnight Satellite™ name or logo without permission.
 
-© 2026 Christophe Lereverend (Midnight Satellite). All rights reserved.
+© 2026 Midnight Satellite. All rights reserved.
