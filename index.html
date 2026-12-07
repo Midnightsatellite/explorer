@@ -127,7 +127,9 @@ h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin-top:20px}
 .short-pic{position:relative;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#090f2e;padding:24px;text-align:center}
 .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#ff3b3b;display:grid;place-items:center;font-size:28px;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .short-text{padding:32px}
-.short-vid{padding:0;background:#000;min-height:0;aspect-ratio:9/16;max-height:640px;justify-self:center;width:100%}
+.short-vid{padding:0;background:#000;min-height:0;aspect-ratio:9/16;max-height:640px;justify-self:center;width:min(100%,360px);container-type:inline-size}
+.vid-chip{position:absolute;left:50%;top:8.3%;transform:translateX(-50%);height:4.4%;min-width:58%;padding:0 4cqw;display:flex;align-items:center;justify-content:center;gap:2.2cqw;white-space:nowrap;border-radius:99px;background:#0b0d22;border:1px solid rgba(255,255,255,.22);color:#fff;font:700 3.6cqw/1 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.02em;pointer-events:none}
+.vid-chip i{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#e0413a;flex:none}
 .short-vid video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .short-vid.playing .play{opacity:0;transition:opacity .4s}.short-vid:hover .play{opacity:1}
 ul.list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
@@ -387,6 +389,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
         <video id="tourVid" muted loop playsinline preload="none" poster="galaxy-tour-en.jpg" aria-label="30-second tour of the universe, filmed in Space Explorer">
           <source src="galaxy-tour-en.mp4" type="video/mp4">
         </video>
+        <span class="vid-chip" aria-hidden="true"><i></i><span id="vidChip">LIVE IN SPACE EXPLORER</span></span>
         <span class="play" aria-hidden="true">▶</span>
       </a>
       <div class="short-text">
@@ -405,7 +408,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
   (()=>{ let fr=false; try { fr=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('ss_lang')||((navigator.language||'').startsWith('fr')?'fr':'en'))==='fr'; } catch(e){}
     const v=document.getElementById('tourVid'); if(!v) return;
     if(fr){ const u='https://youtube.com/shorts/OZTn-Yl4NdA'; document.getElementById('tourLink').href=u; document.getElementById('tourBtn').href=u;
-      v.poster='galaxy-tour-fr.jpg'; v.querySelector('source').src='galaxy-tour-fr.mp4';
+      v.poster='galaxy-tour-fr.jpg'; v.querySelector('source').src='galaxy-tour-fr.mp4'; document.getElementById('vidChip').textContent='EN DIRECT DANS SPACE EXPLORER';
       document.querySelectorAll('#short [data-fr]').forEach(e=>e.textContent=e.dataset.fr); }
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     if('IntersectionObserver' in window && !reduce){ new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(v.preload==='none'){v.preload='auto';v.load();} v.play().catch(()=>{}); v.parentElement.classList.add('playing'); } else v.pause(); }),{threshold:.35}).observe(v); }
