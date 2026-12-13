@@ -2,7 +2,7 @@
 
 Fly through planets, moons, stars and galaxies in 3D, right in your browser. Free for kids and families, with weekly space quests and fun facts. Available in English and French.
 
-👉 **Explore now:** https://midnightsatellite.github.io/explorer/
+👉 **Explore now:** https://midnightsatellite.space/explorer/
 
 📺 One-minute space facts on YouTube: [@MidnightSatellite](https://www.youtube.com/@MidnightSatellite)
 
@@ -18,11 +18,11 @@ Fly through planets, moons, stars and galaxies in 3D, right in your browser. Fre
 
 Teaching space in class? **Space Explorer for Schools** has classroom mode, ready lesson packs and class accounts for ages 7 to 14.
 
-🏫 https://midnightsatellite.github.io/school/
+🏫 https://midnightsatellite.space/school/
 
 ## Related
 
-- 3D Space Explorer app: https://midnightsatellite.github.io/space/
+- 3D Space Explorer app: https://midnightsatellite.space/space/
 - Contact and ideas: midnightsatellite.hello@gmail.com
 
 ## Trade mark and copyright
