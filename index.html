@@ -6,6 +6,13 @@
 <title>Space Explorer – Midnight Satellite</title>
 <meta name="description" content="Fly to Saturn yourself in 3D. A free solar system explorer in your browser, by Midnight Satellite.">
 <link rel="canonical" href="https://midnightsatellite.space/explorer/">
+<link rel="alternate" hreflang="en" href="https://midnightsatellite.space/explorer/">
+<link rel="alternate" hreflang="fr" href="https://midnightsatellite.space/explorateur/">
+<link rel="alternate" hreflang="x-default" href="https://midnightsatellite.space/explorer/">
+<script>/* French visitors go to /explorateur/ (the French twin of this page): ?lang=fr, the app's saved language, or a French browser */
+try { const q = new URLSearchParams(location.search).get('lang'), s = localStorage.getItem('ss_lang');
+  if (document.documentElement.lang === 'en' && location.protocol === 'https:' && (q === 'fr' || (!q && (s === 'fr' || (!s && (navigator.language || '').startsWith('fr'))))))
+    location.replace('/explorateur/' + location.search + location.hash); } catch (e) { }</script>
 <meta property="og:title" content="Space Explorer – Fly to Saturn in 3D">
 <meta property="og:description" content="A free 3D solar system explorer in your browser, with space quests for kids. By Midnight Satellite.">
 <meta property="og:type" content="website">
@@ -353,6 +360,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
         <a data-goatcounter-click="lp-subscribe-top" class="btn btn-yt btn-sm" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe free on YouTube">🔔<span class="full"> Subscribe</span></a>
         <a data-goatcounter-click="lp-quests-top" class="btn btn-quest btn-sm" href="https://midnightsatellite.space/space/?open=quests" target="_blank" rel="noopener" title="Space Quests: weekly treasure hunt, badges and log in">🗺️ Quests<span class="full"> · Log in</span></a>
         <a data-goatcounter-click="lp-go-pro-top" class="btn btn-gold btn-sm" href="https://ko-fi.com/midnightsatellite/tiers" target="_blank" rel="noopener">☕ Go Pro</a>
+        <a data-goatcounter-click="lp-lang-switch" class="btn btn-line btn-sm" href="/explorateur/" hreflang="fr" lang="fr" title="Version française" onclick="try{localStorage.setItem('ss_lang',this.hreflang)}catch(e){}">FR</a>
       </div>
     </nav>
     <div class="seg" role="navigation" aria-label="Kids and schools">
@@ -737,6 +745,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
       <a data-goatcounter-click="lp-subscribe-footer" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe on YouTube</a>
       <a href="#short">YouTube Short</a>
       <a href="https://ko-fi.com/midnightsatellite/tiers" target="_blank" rel="noopener">Support on Ko-fi</a>
+      <a data-goatcounter-click="lp-lang-footer" href="/explorateur/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('ss_lang',this.hreflang)}catch(e){}">🇫🇷 Version française</a>
     </nav>
   </div>
 </footer>
