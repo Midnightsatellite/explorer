@@ -328,6 +328,15 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 #rocketGame .rgCard li{display:flex;justify-content:space-between;padding:3px 8px;border-radius:8px}
 #rocketGame .rgCard li.me{background:rgba(255,214,107,.2)}
 #rocketGame .rgCard small{display:block;color:#aab3e0;font-size:11px;margin-top:6px}
+@keyframes gcPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,107,.55)}50%{box-shadow:0 0 0 10px rgba(255,214,107,0)}}
+#rocketGame.flash{box-shadow:0 0 0 3px #ffd66b,0 0 30px rgba(255,214,107,.6);transition:box-shadow .3s}
+.gamecall{display:flex;align-items:center;gap:6px;margin-top:18px;padding:0;background:none;border:0;cursor:pointer;color:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.gamecall svg{width:54px;height:auto;flex:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.gamecall .gcBub{position:relative;background:#ffd66b;color:#1a1530;font:700 14px/1.25 'Space Grotesk',sans-serif;padding:9px 13px;border-radius:14px;margin-left:8px}
+.gamecall .gcBub::before{content:'';position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#ffd66b}
+.gamecall:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:14px}
+@media (prefers-reduced-motion:no-preference){.gamecall svg{animation:gcBob 2.4s ease-in-out infinite}.gamecall .gcBub{animation:gcPulse 2.2s ease-in-out infinite}}
+@keyframes gcBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
 </style>
 <!-- Visitor counts: GoatCounter (no cookies, no personal data) -->
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -412,6 +421,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
         <p class="muted" style="margin-top:16px;font-size:14px">Everything is free: Space Quests, badges, saved views and 4K pictures included</p>
         <p style="margin-top:18px"><a class="link-gold" href="#short">▶ Watch the 30-second galaxy tour</a></p>
         <p style="margin-top:10px"><a data-goatcounter-click="lp-subscribe-hero" class="link-gold" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe free on YouTube for new space videos</a></p>
+        <button type="button" class="gamecall" aria-label="Go to the free space game" data-goatcounter-click="lp-gamecall"><svg aria-hidden="true"><use href="#astronaut"/></svg><span class="gcBub">🎮 Psst! A free space game is waiting below 👇</span></button>
       </div>
       <div class="hero-pic">
         <div class="orrery" id="orWrap">
@@ -925,6 +935,13 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
     const hi = a.querySelector('.hi[data-fr]');
     if (hi) hi.textContent = hi.dataset.fr;
     a.setAttribute('aria-label', 'Astronaute. Touche pour dire bonjour');
+  });
+
+  // The top astronaut points to the space battle game further down: tap to fly there
+  document.querySelectorAll('.gamecall').forEach(a => {
+    const go = () => { const g = document.getElementById('rocketGame'); if (!g) return; g.scrollIntoView({ behavior: 'smooth', block: 'center' }); g.classList.add('flash'); setTimeout(() => g.classList.remove('flash'), 2500); };
+    a.addEventListener('click', go);
+    a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(); });
   });
 
   // Astronauts: tap or press Enter to make them wave hello
