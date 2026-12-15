@@ -312,6 +312,10 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 #tipPanel{max-width:380px;margin:14px auto 0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(255,214,107,.5)}
 #tipPanel iframe{display:block;border:0;width:100%;height:600px;background:#fff}
 #tipPanel .tipAlt{display:block;text-align:center;padding:8px;font-size:13px;color:#555;background:#f4f4f6;text-decoration:none}
+#rocketGame{flex:1 1 auto;min-height:230px;margin:0 0 24px;position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(124,150,255,.35);background:radial-gradient(ellipse at 30% 20%,#1c2a6b 0%,#0b1030 55%,#05071a 100%);cursor:crosshair}
+#rocketGame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#rocketGame .rgTop{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;gap:8px;font:600 13px 'Space Grotesk',sans-serif;color:#ffe08a;pointer-events:none;text-shadow:0 1px 3px #000}
+#rocketGame .rgHint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12px;color:#aab3e0;pointer-events:none}
 </style>
 <!-- Visitor counts: GoatCounter (no cookies, no personal data) -->
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -557,6 +561,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
           <li><span class="tick">✓</span>⭐ Saved views and 🖼️ 4K pictures from Photo mode</li>
           <li><span class="tick">✓</span>Desktop and mobile, English and French</li>
         </ul>
+        <div id="rocketGame" role="img" aria-label="Mini-game: a rocket catching stars"><canvas></canvas><div class="rgTop"><span>🚀 Mini-game: steer the rocket and catch the stars!</span><span id="rgScore">⭐ 0</span></div><div class="rgHint">Tap or move your mouse to fly</div></div>
         <a data-goatcounter-click="lp-explore-free-pricing" class="btn btn-line" href="https://midnightsatellite.space/space/" target="_blank" rel="noopener">Explore now ↗</a>
       </article>
       <article class="card plan pro">
@@ -974,6 +979,45 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
     a.addEventListener('click',e=>{ e.preventDefault(); open(!a.classList.contains('tipOpen')); });
   });
   if(location.hash==='#support') open(true);
+})();
+</script>
+<script>
+// 🚀 Little rocket game in the free card: fly to where you tap or point, catch stars.
+(()=>{ const box=document.getElementById('rocketGame'); if(!box) return;
+  const cv=box.querySelector('canvas'), ctx=cv.getContext('2d'), sc=document.getElementById('rgScore');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,dpr=1,run=false,score=0,t=0;
+  const R={x:80,y:120,a:0,tx:null,ty:null}, stars=[], bg=[], fx=[];
+  const planets=[{c:'#e8a35c',r:26,ring:true},{c:'#5aa8ff',r:16},{c:'#d9574a',r:11}];
+  function size(){ const b=box.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=b.width; H=b.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    bg.length=0; for(let i=0;i<Math.round(W*H/900);i++) bg.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.4+.3,v:Math.random()*.3+.05});
+    planets.forEach((p,i)=>{ p.x=W*(.78-i*.27)+(i==2?W*.3:0); p.y=H*(.28+i*.22); });
+    while(stars.length<5) addStar(); }
+  function addStar(){ stars.push({x:30+Math.random()*(W-60),y:40+Math.random()*(H-80),p:Math.random()*6}); }
+  function aim(e){ const b=box.getBoundingClientRect(); R.tx=e.clientX-b.left; R.ty=e.clientY-b.top; }
+  box.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') aim(e); });
+  box.addEventListener('pointerdown',aim);
+  function star5(x,y,r,col){ ctx.beginPath(); for(let i=0;i<10;i++){ const q=i*Math.PI/5-Math.PI/2, rr=i%2?r*.45:r; ctx.lineTo(x+Math.cos(q)*rr,y+Math.sin(q)*rr);} ctx.closePath(); ctx.fillStyle=col; ctx.fill(); }
+  function rocket(){ ctx.save(); ctx.translate(R.x,R.y); ctx.rotate(R.a);
+    const f=6+Math.sin(t*.6)*3; ctx.fillStyle='#ffb347'; ctx.beginPath(); ctx.moveTo(-14,-5); ctx.lineTo(-14-f-6,0); ctx.lineTo(-14,5); ctx.fill();
+    ctx.fillStyle='#ffe08a'; ctx.beginPath(); ctx.moveTo(-14,-3); ctx.lineTo(-14-f,0); ctx.lineTo(-14,3); ctx.fill();
+    ctx.fillStyle='#d9574a'; ctx.beginPath(); ctx.moveTo(-10,-6); ctx.lineTo(-16,-12); ctx.lineTo(-4,-6); ctx.fill(); ctx.beginPath(); ctx.moveTo(-10,6); ctx.lineTo(-16,12); ctx.lineTo(-4,6); ctx.fill();
+    ctx.fillStyle='#f3f5ff'; ctx.beginPath(); ctx.moveTo(18,0); ctx.quadraticCurveTo(8,-9,-12,-7); ctx.lineTo(-12,7); ctx.quadraticCurveTo(8,9,18,0); ctx.fill();
+    ctx.fillStyle='#5aa8ff'; ctx.beginPath(); ctx.arc(4,0,3.6,0,7); ctx.fill(); ctx.restore(); }
+  function frame(){ t++; ctx.clearRect(0,0,W,H);
+    bg.forEach(s=>{ s.x-=s.v; if(s.x<0) s.x=W; ctx.globalAlpha=.4+.6*Math.abs(Math.sin((t+s.x)*.02)); ctx.fillStyle='#fff'; ctx.fillRect(s.x,s.y,s.s,s.s); }); ctx.globalAlpha=1;
+    planets.forEach(p=>{ const g=ctx.createRadialGradient(p.x-p.r*.4,p.y-p.r*.4,p.r*.2,p.x,p.y,p.r); g.addColorStop(0,'#fff8'); g.addColorStop(.25,p.c); g.addColorStop(1,'#0008'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y+Math.sin(t*.01+p.r)*3,p.r,0,7); ctx.fill();
+      if(p.ring){ ctx.strokeStyle='#f6d49a99'; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(p.x,p.y+Math.sin(t*.01+p.r)*3,p.r*1.8,p.r*.5,-.3,0,7); ctx.stroke(); } });
+    // fly: autopilot wanders when nobody steers
+    let tx=R.tx, ty=R.ty; if(tx==null){ const s=stars[0]; tx=s?s.x:W/2; ty=s?s.y:H/2; }
+    const dx=tx-R.x, dy=ty-R.y, d=Math.hypot(dx,dy);
+    if(d>4){ const want=Math.atan2(dy,dx); let da=want-R.a; da=Math.atan2(Math.sin(da),Math.cos(da)); R.a+=da*.12; const v=Math.min(3.2,d*.05); R.x+=Math.cos(R.a)*v; R.y+=Math.sin(R.a)*v; }
+    for(let i=stars.length-1;i>=0;i--){ const s=stars[i]; s.p+=.08; star5(s.x,s.y+Math.sin(s.p)*3,7+Math.sin(s.p*1.3),'#ffd54f');
+      if(Math.hypot(s.x-R.x,s.y-R.y)<18){ stars.splice(i,1); score++; sc.textContent='⭐ '+score; for(let k=0;k<12;k++) fx.push({x:s.x,y:s.y,vx:Math.cos(k)*2.2,vy:Math.sin(k)*2.2,l:24}); if(R.tx!=null&&Math.hypot(R.tx-R.x,R.ty-R.y)<20){R.tx=null;} addStar(); } }
+    fx.forEach(f=>{ f.x+=f.vx; f.y+=f.vy; f.l--; ctx.globalAlpha=f.l/24; ctx.fillStyle='#ffe08a'; ctx.fillRect(f.x,f.y,2.5,2.5); }); ctx.globalAlpha=1; for(let i=fx.length-1;i>=0;i--) if(fx[i].l<=0) fx.splice(i,1);
+    rocket(); if(run&&!calm) requestAnimationFrame(frame); }
+  size(); addEventListener('resize',size); frame();
+  new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!run){ run=true; if(!calm) requestAnimationFrame(frame); } else if(!v) run=false; }).observe(box);
 })();
 </script>
 </body>
