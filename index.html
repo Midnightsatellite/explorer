@@ -348,7 +348,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 .learn .lv{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#f7f0e3;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .learn .lv video{width:100%;height:100%;object-fit:cover;display:block}
 .learn .snd{position:absolute;left:12px;top:12px;border:0;border-radius:999px;background:#14122b;color:#fff;font:700 14px system-ui,sans-serif;min-height:40px;padding:0 14px;cursor:pointer}
-.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}.lgrid .lc:nth-child(5){grid-column:1/-1}.lgrid{gap:12px;margin-top:18px}
 .lc{display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;background:#f7f0e3;color:#1b1838;text-decoration:none;transition:transform .15s}
 .lc:hover{transform:translateY(-3px)}
 .lc img{width:72px;height:72px;border-radius:14px;flex:none;box-shadow:0 0 0 3px #fff}
@@ -542,7 +542,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
       <div class="lv"><video id="hswVid" muted loop playsinline preload="none" poster="https://midnightsatellite.space/explorer/how-space-works-en.jpg" aria-label="40-second film of the How space works lessons"><source src="https://midnightsatellite.space/explorer/how-space-works-en.mp4" type="video/mp4"></video><button class="snd" id="hswSnd" type="button" data-fr="🔊 Avec le son">🔊 Sound on</button></div>
       <div>
         <p class="label gold" data-fr="🧪 COMMENT MARCHE L'ESPACE">🧪 HOW SPACE WORKS</p>
-        <h2 data-fr="Un cours de sciences de l'espace en 4 leçons, à piloter soi-même.">A space science class in 4 lessons you drive yourself.</h2>
+        <h2 data-fr="Un cours de sciences de l'espace en 5 leçons, à piloter soi-même.">A space science class in 5 lessons you drive yourself.</h2>
         <p class="muted" style="margin-top:12px" data-fr="Faites glisser l'année, le mois, la vie d'une étoile ou un rayon de lumière. Chaque leçon a une vidéo de la NASA, de vraies images, une expérience à faire chez soi et un petit quiz. Pour les enfants, les classes et les curieux.">Drag through the year, the month, a star's life or a ray of light. Every lesson has a NASA video, real pictures, a try-at-home experiment and a quick quiz. For kids, classes and the curious.</p>
         <div class="livebar"><span><i></i><b id="lbMoon"></b></span><span id="lbDay"></span></div>
         <div class="lgrid">
@@ -550,6 +550,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
           <a class="lc" data-goatcounter-click="lp-learn-moon" href="https://midnightsatellite.space/space/explain.html#moon" target="_blank" rel="noopener"><img src="https://midnightsatellite.space/explorer/learn-moon.jpg" alt="" loading="lazy"><div><b data-fr="Phases de la Lune">Moon phases</b><span data-fr="Ce soir, en direct, et pourquoi elle change.">Tonight's Moon, live, and why it changes.</span></div></a>
           <a class="lc" data-goatcounter-click="lp-learn-stars" href="https://midnightsatellite.space/space/explain.html#stars" target="_blank" rel="noopener"><img src="https://midnightsatellite.space/explorer/learn-star.jpg" alt="" loading="lazy"><div><b data-fr="La vie d'une étoile">Life of a star</b><span data-fr="Naine blanche tranquille… ou supernova ?">A quiet white dwarf… or a supernova?</span></div></a>
           <a class="lc" data-goatcounter-click="lp-learn-hole" href="https://midnightsatellite.space/space/explain.html#hole" target="_blank" rel="noopener"><img src="https://midnightsatellite.space/explorer/learn-hole.jpg" alt="" loading="lazy"><div><b data-fr="Trous noirs">Black holes</b><span data-fr="Visez un rayon de lumière. Trop près ?">Aim a ray of light. Too close?</span></div></a>
+                  <a class="lc" data-goatcounter-click="lp-learn-inside" href="https://midnightsatellite.space/space/explain.html#inside" target="_blank" rel="noopener"><img src="https://midnightsatellite.space/explorer/learn-inside.jpg" alt="" loading="lazy"><div><b data-fr="L'intérieur des planètes">What's inside the planets</b><span data-fr="Creusez jusqu'au centre de 8 mondes.">Dig down to the centre of 8 worlds.</span></div></a>
         </div>
         <div class="btns" style="margin-top:18px"><a class="btn btn-gold" data-goatcounter-click="lp-learn-start" id="lbGo" href="https://midnightsatellite.space/space/explain.html" target="_blank" rel="noopener" data-fr="🧪 Commencer les leçons">🧪 Start the lessons</a></div>
         <p class="muted" style="font-size:12px;margin-top:10px" data-fr="Photos : NASA, ESA/Hubble, Event Horizon Telescope.">Photos: NASA, ESA/Hubble, Event Horizon Telescope.</p>
