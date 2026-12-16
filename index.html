@@ -339,6 +339,19 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 @keyframes gcBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
 .gameLinks{margin-top:10px;line-height:2}
 #rocketGame .rgMore{position:absolute;right:10px;top:64px;z-index:1;font:700 12px 'Space Grotesk',sans-serif;color:#1a1530;background:#ffd66b;padding:6px 10px;border-radius:999px;text-decoration:none}
+.btn-games{background:linear-gradient(120deg,#8a5cff,#3a7bd5);color:#fff;border:0;box-shadow:0 0 18px rgba(138,92,255,.45)}
+.gzone h2{margin-bottom:6px}
+.gzgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.gzc{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;text-decoration:none;color:#fff;background:radial-gradient(ellipse at 20% 0%,rgba(138,92,255,.45),rgba(20,26,80,.85) 70%);border:1px solid rgba(255,214,107,.35);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
+.gzc:hover{transform:translateY(-3px)}
+.gzc .e{font-size:46px;line-height:1}
+.gzc b{font-size:21px}
+.gzc .d{color:#c9d0f5;font-size:14px;line-height:1.4;flex:1}
+.gzc .go{align-self:flex-start;margin-top:6px;background:#ffd66b;color:#1a1530;font-weight:800;border-radius:999px;padding:8px 16px}
+.gzcoins{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border-radius:18px;background:rgba(255,214,107,.1);border:1px solid rgba(255,214,107,.45)}
+.gzcoins .coin{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#b5730a;background:radial-gradient(circle at 34% 28%,#fff8d2 0,#ffd84a 38%,#f0a812 72%,#c47f06 100%);box-shadow:inset 0 0 0 3px #b5730a}
+.gzcoins div{flex:1;min-width:200px;display:flex;flex-direction:column;gap:3px}
+.gzcoins b{color:#ffe08a;font-size:17px}.gzcoins span{color:#dde3ff;font-size:14px;line-height:1.4}.gzcoins .pk{color:#ffe08a;font-weight:700}
 </style>
 <!-- Visitor counts: GoatCounter (no cookies, no personal data) -->
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -387,6 +400,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
         <a data-goatcounter-click="lp-seg-kids" class="btn btn-kid btn-sm" href="https://midnightsatellite.space/space/?open=passport" target="_blank" rel="noopener" title="Planet Passport: free playground for kids" data-fr="🛂 Passeport enfants">🛂 Kids Passport</a>
         <a data-goatcounter-click="lp-explore-free-top" class="btn btn-line btn-sm" href="https://midnightsatellite.space/space/" target="_blank" rel="noopener">Explore Free</a>
         <a data-goatcounter-click="lp-subscribe-top" class="btn btn-yt btn-sm" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe free on YouTube">🔔<span class="full"> Subscribe</span></a>
+        <a data-goatcounter-click="lp-games-top" class="btn btn-games btn-sm" href="#games" data-fr="🎮 Jeux">🎮 Games</a>
         <a data-goatcounter-click="lp-quests-top" class="btn btn-quest btn-sm" href="https://midnightsatellite.space/space/?open=quests" target="_blank" rel="noopener" title="Space Quests: a new treasure hunt every Monday">🗺️ Quests</a>
         <a data-goatcounter-click="lp-donate-top" class="btn btn-gold btn-sm" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">☕ Support</a>
         <a data-goatcounter-click="lp-lang-switch" class="btn btn-line btn-sm" href="/explorateur/" hreflang="fr" lang="fr" title="Version française" onclick="try{localStorage.setItem('ss_lang',this.hreflang)}catch(e){}">FR</a>
@@ -394,6 +408,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
     </nav>
     <div class="seg" role="navigation" aria-label="Kids">
       <a data-goatcounter-click="lp-seg-kids-m" class="btn btn-kid btn-sm" href="https://midnightsatellite.space/space/?open=passport" target="_blank" rel="noopener" data-fr="🛂 Passeport enfants · gratuit">🛂 Kids Passport · free</a>
+      <a data-goatcounter-click="lp-seg-games-m" class="btn btn-games btn-sm" href="#games" data-fr="🎮 Zone de jeux">🎮 Game Zone</a>
     </div>
   </div>
 </header>
@@ -436,6 +451,25 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
   </section>
 
   <!-- YOUTUBE SHORT -->
+
+  <!-- GAME ZONE -->
+  <section id="games" class="wrap section gzone">
+    <p class="label gold" data-fr="🎮 ZONE DE JEUX GALAXIE">🎮 GAME ZONE GALAXY</p>
+    <h2 data-fr="8 jeux spatiaux, avec des niveaux de Normal à Très difficile.">8 space games, with levels from Normal to Extra hard.</h2>
+    <p class="muted" data-fr="Gratuits, sans publicité, et ils marchent même sans internet. Reviens chaque jour pour ta récompense !">Free, no ads, and they even work offline. Come back every day for your reward!</p>
+    <div class="gzgrid">
+        <a class="gzc" data-goatcounter-click="lp-gz-match" href="https://midnightsatellite.space/space/?open=match" target="_blank" rel="noopener"><span class="e">🌌</span><b data-fr="Galaxie Match">Galaxy Match</b><span class="d" data-fr="Aligne des planètes sur 80 niveaux dans 8 vraies galaxies.">Match planets through 80 levels in 8 real galaxies.</span><span class="go" data-fr="▶ Jouer">▶ Play</span></a>
+        <a class="gzc" data-goatcounter-click="lp-gz-merge" href="https://midnightsatellite.space/space/?open=game&amp;g=merge" target="_blank" rel="noopener"><span class="e">🌞</span><b data-fr="Fusion des planètes">Planet Merge</b><span class="d" data-fr="Fusionne les planètes de la petite Pluton jusqu'au Soleil.">Merge planets from tiny Pluto all the way to the Sun.</span><span class="go" data-fr="▶ Jouer">▶ Play</span></a>
+        <a class="gzc" data-goatcounter-click="lp-gz-sort" href="https://midnightsatellite.space/space/?open=game&amp;g=sort" target="_blank" rel="noopener"><span class="e">🪐</span><b data-fr="Tri des planètes">Planet Sort</b><span class="d" data-fr="Empile les anneaux des planètes. Ça devient très dur !">Stack the planet rings. Gets extra hard!</span><span class="go" data-fr="▶ Jouer">▶ Play</span></a>
+        <a class="gzc" data-goatcounter-click="lp-gz-word" href="https://midnightsatellite.space/space/?open=game&amp;g=word" target="_blank" rel="noopener"><span class="e">🔤</span><b data-fr="Mot de l'espace">Space Word</b><span class="d" data-fr="Trouve le mot de l'espace en 6 essais.">Find the space word in 6 tries.</span><span class="go" data-fr="▶ Jouer">▶ Play</span></a>
+    </div>
+    <div class="gzcoins">
+      <span class="coin" aria-hidden="true">★</span>
+      <div><b data-fr="Pièces galactiques">Galaxy coins</b><span data-fr="Gagne-les en explorant les Quêtes spatiales et en jouant chaque jour. Utilise-les pour les indices, les coups en plus et les aides.">Earn them by exploring Space Quests and playing every day. Use them for hints, extra moves and helpers.</span><span class="pk" data-fr="Packs : 10 pour 0,99 £ · 50 pour 3,99 £ · 150 pour 8,99 £">Packs: 10 for £0.99 · 50 for £3.99 · 150 for £8.99</span></div>
+      <a class="btn btn-gold" data-goatcounter-click="lp-gz-coins" href="https://midnightsatellite.space/space/?open=coins" target="_blank" rel="noopener" data-fr="Voir les pièces">Get coins</a>
+    </div>
+    <p class="center" style="margin-top:16px"><a class="btn btn-games" data-goatcounter-click="lp-gz-all" href="https://midnightsatellite.space/space/?open=games" target="_blank" rel="noopener" data-fr="🎮 Les 8 jeux">🎮 All 8 games</a></p>
+  </section>
   <section id="short" class="wrap section">
     <div class="card short">
       <a class="short-pic short-vid" id="tourLink" href="https://youtube.com/shorts/F8Jgv31Ezlw" target="_blank" rel="noopener" data-goatcounter-click="lp-galaxy-tour-video">
@@ -836,7 +870,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
       // orbits
       ctx.lineWidth = 1;
       P.forEach((p, i) => { ctx.strokeStyle = i === hover ? 'rgba(255,214,107,.55)' : 'rgba(150,170,255,.16)';
-        ctx.beginPath(); ctx.ellipse(cx, cy, p[1] * R, p[1] * R * TILT, 0, 0, 7); ctx.stroke(); });
+        ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(.1, p[1] * R), Math.max(.1, p[1] * R * TILT), 0, 0, 7); ctx.stroke(); });
       pos = P.map((p, i) => {
         const a = (L0[i] + 360 * (days0 + simDays) / p[3]) * Math.PI / 180;
         return { i, x: cx + Math.cos(a) * p[1] * R, y: cy + Math.sin(a) * p[1] * R * TILT, r: p[2] * k, a };
@@ -853,9 +887,9 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
         const p = P[q.i];
         if (p[5] === 'rings') { // back half of the rings
           ctx.strokeStyle = 'rgba(255,220,150,.75)'; ctx.lineWidth = q.r * .32;
-          ctx.beginPath(); ctx.ellipse(q.x, q.y, q.r * 2.1, q.r * .7, -.35, Math.PI, 2 * Math.PI); ctx.stroke(); }
+          ctx.beginPath(); ctx.ellipse(q.x, q.y, Math.max(.1, q.r * 2.1), Math.max(.1, q.r * .7), -.35, Math.PI, 2 * Math.PI); ctx.stroke(); }
         ball(q.x, q.y, q.r, p[4], q.i === hover ? 18 : 0);
-        if (p[5] === 'rings') { ctx.beginPath(); ctx.ellipse(q.x, q.y, q.r * 2.1, q.r * .7, -.35, 0, Math.PI); ctx.stroke(); }
+        if (p[5] === 'rings') { ctx.beginPath(); ctx.ellipse(q.x, q.y, Math.max(.1, q.r * 2.1), Math.max(.1, q.r * .7), -.35, 0, Math.PI); ctx.stroke(); }
         if (p[5] === 'moon') { const m = (days0 + simDays) / 27.3 * 2 * Math.PI;
           ball(q.x + Math.cos(m) * q.r * 2.2, q.y + Math.sin(m) * q.r * 2.2 * .5, q.r * .3, ['#eeeeee', '#777777']); }
       });
