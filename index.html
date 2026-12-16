@@ -337,6 +337,8 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 .gamecall:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:14px}
 @media (prefers-reduced-motion:no-preference){.gamecall svg{animation:gcBob 2.4s ease-in-out infinite}.gamecall .gcBub{animation:gcPulse 2.2s ease-in-out infinite}}
 @keyframes gcBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
+.gameLinks{margin-top:10px;line-height:2}
+#rocketGame .rgMore{position:absolute;right:10px;top:64px;z-index:1;font:700 12px 'Space Grotesk',sans-serif;color:#1a1530;background:#ffd66b;padding:6px 10px;border-radius:999px;text-decoration:none}
 </style>
 <!-- Visitor counts: GoatCounter (no cookies, no personal data) -->
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -583,7 +585,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
           <li><span class="tick">✓</span>⭐ Saved views and 🖼️ 4K pictures from Photo mode</li>
           <li><span class="tick">✓</span>Desktop and mobile, English and French</li>
         </ul>
-        <div id="rocketGame" role="img" aria-label="Mini-game: a rocket catching stars"><canvas></canvas><div class="rgTop"><span>🚀 Space battle: zap the asteroids and UFOs!</span><span id="rgScore">❤️❤️❤️ · ⭐ 0</span></div><div class="rgOver"><div class="rgCard"></div></div><div class="rgHint">Move your mouse or slide your finger · lasers fire by themselves</div></div>
+        <div id="rocketGame" role="img" aria-label="Mini-game: a rocket catching stars"><canvas></canvas><div class="rgTop"><span>🚀 Space battle: zap the asteroids and UFOs!</span><span id="rgScore">❤️❤️❤️ · ⭐ 0</span></div><div class="rgOver"><div class="rgCard"></div></div><a class="rgMore" data-goatcounter-click="lp-game-more" href="https://midnightsatellite.space/space/?open=battle" target="_blank" rel="noopener">🎮 Full screen + 2 more games ↗</a><div class="rgHint">Move your mouse or slide your finger · lasers fire by themselves</div></div>
         <a data-goatcounter-click="lp-explore-free-pricing" class="btn btn-line" href="https://midnightsatellite.space/space/" target="_blank" rel="noopener">Explore now ↗</a>
       </article>
       <article class="card plan pro">
@@ -610,10 +612,21 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
   <!-- WHAT'S NEW -->
   <section id="news" class="wrap section">
     <p class="label gold" data-fr="★ QUOI DE NEUF">★ WHAT'S NEW</p>
-    <h2><span data-fr="Mises à jour">Updates</span> <span class="ver">v2026.12.15</span></h2>
+    <h2><span data-fr="Mises à jour">Updates</span> <span class="ver">v2026.12.16</span></h2>
     <p class="muted" data-fr="Space Explorer change chaque semaine. Voici les dernières nouveautés et les nouveaux Shorts One Fact, les plus récents en premier.">Space Explorer changes every week. Here is what's new, with the latest One Fact Shorts, newest first.</p>
     <div class="log">
-      <div class="ent now" data-date="2026-12-15">
+      <div class="ent now" data-date="2026-12-16">
+        <span class="d" data-fr="16 DÉCEMBRE 2026">16 DECEMBER 2026</span>
+        <h3 data-fr="🎮 3 jeux spatiaux gratuits">🎮 3 free space games</h3>
+        <ul>
+          <li data-fr="👾 Bataille spatiale : détruis les astéroïdes et les OVNI, monte de niveau et écris ton prénom dans le top 5.">👾 Space battle: zap asteroids and UFOs, level up and put your name in the top 5.</li>
+          <li data-fr="🃏 Mémoire de l'espace : trouve les 8 paires de cartes, avec une info sur l'espace pour chaque paire.">🃏 Space memory: find the 8 pairs of cards, with a space fact for every pair.</li>
+          <li data-fr="🌙 Atterrisseur lunaire : pose-toi sur la Lune, Titan, Mars, Mercure, Vénus et la Terre, chacun avec sa vraie gravité.">🌙 Moon lander: land on the Moon, Titan, Mars, Mercury, Venus and Earth, each with its real gravity.</li>
+          <li data-fr="Dans l'explorateur, menu Jouer. Ils marchent aussi sans internet.">In the explorer, in the Play menu. They work without internet too.</li>
+        </ul>
+        <p class="gameLinks"><a class="link-gold" data-goatcounter-click="lp-news-battle" href="https://midnightsatellite.space/space/?open=battle" target="_blank" rel="noopener"><span data-fr="👾 Jouer à la Bataille spatiale">👾 Play Space battle</span></a> · <a class="link-gold" data-goatcounter-click="lp-news-memory" href="https://midnightsatellite.space/space/?open=memory" target="_blank" rel="noopener"><span data-fr="🃏 Jouer à la Mémoire">🃏 Play Space memory</span></a> · <a class="link-gold" data-goatcounter-click="lp-news-lander" href="https://midnightsatellite.space/space/?open=lander" target="_blank" rel="noopener"><span data-fr="🌙 Jouer à l'Atterrisseur">🌙 Play Moon lander</span></a></p>
+      </div>
+      <div class="ent" data-date="2026-12-15">
         <span class="d" data-fr="15 DÉCEMBRE 2026">15 DECEMBER 2026</span>
         <h3 data-fr="🎁 Tout est gratuit">🎁 Everything is free</h3>
         <ul>
@@ -982,6 +995,9 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
   // Kids cards – edit the list here
   const S = 'https://midnightsatellite.space/space/';
   const kids = [
+    ['👾','Space battle','Fly your rocket and zap the asteroids and UFOs. Beat the high score and add your name!','Play', S + '?open=battle'],
+    ['🃏','Space memory','Flip the cards and find the 8 pairs: every pair tells you a space fact.','Play', S + '?open=memory'],
+    ['🌙','Moon lander','Land gently on the Moon, Mars, Titan… every world with its real gravity.','Play', S + '?open=lander'],
     ['❓','Space quiz','Test yourself on planets, rockets and astronauts. Can you get every answer right?','Try the quiz', S + '?quiz=easy'],
     ['🎂','Your age on other planets','On Mars you would be much younger! See your age and weight on every planet.','Find your space age', S + '?age=1'],
     ['🐾','Animals in space','Meet the dogs, monkeys, a cat, tortoises and tiny water bears that flew before people.','Meet the animals', S + '?go=AN_All'],
@@ -990,7 +1006,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
   ];
   try { if ((new URLSearchParams(location.search).get('lang') || localStorage.getItem('ss_lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en')) === 'fr') document.querySelectorAll('#news [data-fr], #kids .kc3 [data-fr], #kids .playfree, #kids .more-h, #kids p.muted[data-fr], #kids .label[data-fr], #kids h2[data-fr]').forEach(e => e.textContent = e.dataset.fr); } catch (e) { }
   document.getElementById('kidcards').innerHTML = kids.map(k =>
-    `<a class="card kid-card" data-goatcounter-click="lp-kids-${k[3].toLowerCase().replace(/[^a-z]+/g, '-')}" href="${k[4]}" target="_blank" rel="noopener"><div class="big">${k[0]}</div><h3>${k[1]}</h3><p class="muted">${k[2]}</p><span class="try">${k[3]} →</span></a>`).join('');
+    `<a class="card kid-card" data-goatcounter-click="lp-kids-${(k[4].match(/open=(\w+)/)||[])[1] || k[3].toLowerCase().replace(/[^a-z]+/g, '-')}" href="${k[4]}" target="_blank" rel="noopener"><div class="big">${k[0]}</div><h3>${k[1]}</h3><p class="muted">${k[2]}</p><span class="try">${k[3]} →</span></a>`).join('');
 
   document.getElementById('features').innerHTML = features.map(f =>
     `<article class="card"><div class="icon">${f[0]}</div><h3>${f[1]}</h3><p class="muted">${f[2]}</p></article>`).join('');
