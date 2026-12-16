@@ -70,6 +70,8 @@ h2{font-size:clamp(28px,4vw,40px);margin-top:10px}
 .btn-gold{background:var(--gold);color:var(--gold-ink);box-shadow:0 10px 30px rgba(255,214,107,.22)}
 .btn-white{background:#fff;color:#0b1028}
 .btn-line{border:1px solid rgba(255,255,255,.3)}
+.btn-learn{background:#f7f0e3;color:#1b1838}
+@media(max-width:1239px){header .btns .btn-learn{display:none}}
 .btn-sm{min-height:44px;padding:8px 16px;font-size:14px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 
@@ -83,7 +85,7 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .btn-sch:hover{background:rgba(111,230,216,.16)}
 .seg{display:none}
 @media(min-width:1240px){.brand .full{display:none}}
-@media(max-width:1239px){header .btns .btn-kid,header .btns .btn-sch{display:none}.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 0 12px}.seg .btn{width:100%;white-space:normal;text-align:center;line-height:1.2}}
+@media(max-width:1239px){header .btns .btn-kid,header .btns .btn-sch{display:none}.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 0 12px}.seg .btn{width:100%;white-space:normal;text-align:center;line-height:1.2}}
 @media(max-width:600px){.brand .full{display:none}header .btn-line{display:none}}
 .logo{width:36px;height:36px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--gold-ink);font-size:18px}
 
@@ -341,6 +343,20 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 #rocketGame .rgMore{position:absolute;right:10px;top:64px;z-index:1;font:700 12px 'Space Grotesk',sans-serif;color:#1a1530;background:#ffd66b;padding:6px 10px;border-radius:999px;text-decoration:none}
 .btn-games{background:linear-gradient(120deg,#8a5cff,#3a7bd5);color:#fff;border:0;box-shadow:0 0 18px rgba(138,92,255,.45)}
 .gzone h2{margin-bottom:6px}
+.learn{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.learn{grid-template-columns:minmax(0,1fr)}.learn .lv{width:min(72%,280px);order:2}}
+.learn .lv{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#f7f0e3;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.learn .lv video{width:100%;height:100%;object-fit:cover;display:block}
+.learn .snd{position:absolute;left:12px;top:12px;border:0;border-radius:999px;background:#14122b;color:#fff;font:700 14px system-ui,sans-serif;min-height:40px;padding:0 14px;cursor:pointer}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.lc{display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;background:#f7f0e3;color:#1b1838;text-decoration:none;transition:transform .15s}
+.lc:hover{transform:translateY(-3px)}
+.lc img{width:72px;height:72px;border-radius:14px;flex:none;box-shadow:0 0 0 3px #fff}
+.lc b{display:block;font-size:16px;line-height:1.2}.lc span{display:block;font-size:13px;color:#5a5470;line-height:1.3;margin-top:2px}
+@media(max-width:480px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.livebar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.livebar span{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14px;font-weight:600}
+.livebar i{width:8px;height:8px;border-radius:50%;background:#e0413a;animation:lvb 1.2s infinite}@keyframes lvb{50%{opacity:.25}}
 .gzgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
 .gzc{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;text-decoration:none;color:#fff;background:radial-gradient(ellipse at 20% 0%,rgba(138,92,255,.45),rgba(20,26,80,.85) 70%);border:1px solid rgba(255,214,107,.35);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
 .gzc:hover{transform:translateY(-3px)}
@@ -433,6 +449,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
         <a data-goatcounter-click="lp-explore-free-top" class="btn btn-line btn-sm" href="https://midnightsatellite.space/space/" target="_blank" rel="noopener">Explore Free</a>
         <a data-goatcounter-click="lp-subscribe-top" class="btn btn-yt btn-sm" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe free on YouTube">🔔<span class="full"> Subscribe</span></a>
         <a data-goatcounter-click="lp-games-top" class="btn btn-games btn-sm" href="#games" data-fr="🎮 Jeux">🎮 Games</a>
+        <a data-goatcounter-click="lp-learn-top" class="btn btn-learn btn-sm" href="#learn" data-fr="🧪 Leçons">🧪 Learn</a>
         <a data-goatcounter-click="lp-quests-top" class="btn btn-quest btn-sm" href="https://midnightsatellite.space/space/?open=quests" target="_blank" rel="noopener" title="Space Quests: a new treasure hunt every Monday">🗺️ Quests</a>
         <a data-goatcounter-click="lp-donate-top" class="btn btn-gold btn-sm" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">☕ Support</a>
         <a data-goatcounter-click="lp-lang-switch" class="btn btn-line btn-sm" href="/explorateur/" hreflang="fr" lang="fr" title="Version française" onclick="try{localStorage.setItem('ss_lang',this.hreflang)}catch(e){}">FR</a>
@@ -441,6 +458,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
     <div class="seg" role="navigation" aria-label="Kids">
       <a data-goatcounter-click="lp-seg-kids-m" class="btn btn-kid btn-sm" href="https://midnightsatellite.space/space/?open=passport" target="_blank" rel="noopener" data-fr="🛂 Passeport enfants · gratuit">🛂 Kids Passport · free</a>
       <a data-goatcounter-click="lp-seg-games-m" class="btn btn-games btn-sm" href="#games" data-fr="🎮 Zone de jeux">🎮 Game Zone</a>
+      <a data-goatcounter-click="lp-seg-learn-m" class="btn btn-learn btn-sm" href="#learn" data-fr="🧪 Leçons">🧪 Learn</a>
     </div>
   </div>
 </header>
@@ -520,6 +538,46 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
     <a class="gzpg" data-goatcounter-click="lp-gz-players" href="https://midnightsatellite.space/space/players.html" target="_blank" rel="noopener"><span class="sky"></span><span class="e">🌌</span><div><b data-fr="Galaxie des joueurs : deviens une étoile !">Players' Galaxy: become a star!</b><span data-fr="Chaque joueur devient une ⭐ étoile (adultes) ou un 🚀 vaisseau (enfants), avec un nom de l'espace. Plus de points = plus gros et plus brillant. Une nouvelle galaxie chaque mois !">Every player becomes a ⭐ star (grown-ups) or a 🚀 spaceship (kids), with a space name. More points = bigger and brighter. A new galaxy every month!</span></div><span class="go" data-fr="🔭 Visiter la galaxie">🔭 Visit the galaxy</span></a>
     <p class="center" style="margin-top:16px"><a class="btn btn-games" data-goatcounter-click="lp-gz-all" href="https://midnightsatellite.space/space/?open=games" target="_blank" rel="noopener" data-fr="🎮 Les 8 jeux">🎮 All 8 games</a></p>
   </section>
+  <section id="learn" class="wrap section">
+    <div class="learn">
+      <div class="lv"><video id="hswVid" muted loop playsinline preload="none" poster="https://midnightsatellite.space/explorer/how-space-works-en.jpg" aria-label="40-second film of the How space works lessons"><source src="https://midnightsatellite.space/explorer/how-space-works-en.mp4" type="video/mp4"></video><button class="snd" id="hswSnd" type="button" data-fr="🔊 Avec le son">🔊 Sound on</button></div>
+      <div>
+        <p class="label gold" data-fr="🧪 COMMENT MARCHE L'ESPACE">🧪 HOW SPACE WORKS</p>
+        <h2 data-fr="Un cours de sciences de l'espace en 4 leçons, à piloter soi-même.">A space science class in 4 lessons you drive yourself.</h2>
+        <p class="muted" style="margin-top:12px" data-fr="Faites glisser l'année, le mois, la vie d'une étoile ou un rayon de lumière. Chaque leçon a une vidéo de la NASA, de vraies images, une expérience à faire chez soi et un petit quiz. Pour les enfants, les classes et les curieux.">Drag through the year, the month, a star's life or a ray of light. Every lesson has a NASA video, real pictures, a try-at-home experiment and a quick quiz. For kids, classes and the curious.</p>
+        <div class="livebar"><span><i></i><b id="lbMoon"></b></span><span id="lbDay"></span></div>
+        <div class="lgrid">
+          <a class="lc" data-goatcounter-click="lp-learn-seasons" href="https://midnightsatellite.space/space/explain.html#seasons" target="_blank" rel="noopener"><img src="https://midnightsatellite.space/explorer/learn-earth.jpg" alt="" loading="lazy"><div><b data-fr="Les saisons">Seasons</b><span data-fr="Pourquoi fait-il froid quand on est le plus près du Soleil ?">Why is it cold when we're closest to the Sun?</span></div></a>
+          <a class="lc" data-goatcounter-click="lp-learn-moon" href="https://midnightsatellite.space/space/explain.html#moon" target="_blank" rel="noopener"><img src="https://midnightsatellite.space/explorer/learn-moon.jpg" alt="" loading="lazy"><div><b data-fr="Phases de la Lune">Moon phases</b><span data-fr="Ce soir, en direct, et pourquoi elle change.">Tonight's Moon, live, and why it changes.</span></div></a>
+          <a class="lc" data-goatcounter-click="lp-learn-stars" href="https://midnightsatellite.space/space/explain.html#stars" target="_blank" rel="noopener"><img src="https://midnightsatellite.space/explorer/learn-star.jpg" alt="" loading="lazy"><div><b data-fr="La vie d'une étoile">Life of a star</b><span data-fr="Naine blanche tranquille… ou supernova ?">A quiet white dwarf… or a supernova?</span></div></a>
+          <a class="lc" data-goatcounter-click="lp-learn-hole" href="https://midnightsatellite.space/space/explain.html#hole" target="_blank" rel="noopener"><img src="https://midnightsatellite.space/explorer/learn-hole.jpg" alt="" loading="lazy"><div><b data-fr="Trous noirs">Black holes</b><span data-fr="Visez un rayon de lumière. Trop près ?">Aim a ray of light. Too close?</span></div></a>
+        </div>
+        <div class="btns" style="margin-top:18px"><a class="btn btn-gold" data-goatcounter-click="lp-learn-start" id="lbGo" href="https://midnightsatellite.space/space/explain.html" target="_blank" rel="noopener" data-fr="🧪 Commencer les leçons">🧪 Start the lessons</a></div>
+        <p class="muted" style="font-size:12px;margin-top:10px" data-fr="Photos : NASA, ESA/Hubble, Event Horizon Telescope.">Photos: NASA, ESA/Hubble, Event Horizon Telescope.</p>
+      </div>
+    </div>
+  </section>
+  <script>
+  (()=>{ let fr=/\/explorateur/.test(location.pathname); try { fr=fr||(new URLSearchParams(location.search).get('lang')||localStorage.getItem('ss_lang')||((navigator.language||'').startsWith('fr')?'fr':'en'))==='fr'; } catch(e){}
+    const v=document.getElementById('hswVid'), b=document.getElementById('hswSnd'); if(!v) return;
+    if(fr){ v.poster='https://midnightsatellite.space/explorer/how-space-works-fr.jpg'; v.querySelector('source').src='https://midnightsatellite.space/explorer/how-space-works-fr.mp4';
+      document.querySelectorAll('#learn [data-fr]').forEach(e=>e.textContent=e.dataset.fr); document.querySelectorAll('#learn a[href*="explain.html"]').forEach(a=>{ const u=new URL(a.href); u.searchParams.set('lang','fr'); a.href=u.toString(); }); }
+    b.onclick=()=>{ v.muted=!v.muted; if(!v.muted){ v.currentTime=0; v.play().catch(()=>{}); } b.textContent=v.muted?(fr?'🔊 Avec le son':'🔊 Sound on'):(fr?'🔇 Couper le son':'🔇 Mute'); };
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if('IntersectionObserver' in window && !reduce){ new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(v.preload==='none'){v.preload='auto';v.load();} v.play().catch(()=>{}); } else v.pause(); }),{threshold:.35}).observe(v); }
+    // live figures: tonight's Moon and today's daylight
+    const age=(((Date.now()-Date.UTC(2000,0,6,18,14))/864e5)%29.530588+29.530588)%29.530588, lit=Math.round((1-Math.cos(age/29.530588*2*Math.PI))/2*100);
+    const names=fr?['Nouvelle Lune','Premier croissant','Premier quartier','Gibbeuse croissante','Pleine Lune','Gibbeuse décroissante','Dernier quartier','Dernier croissant']:['New Moon','Waxing crescent','First quarter','Waxing gibbous','Full Moon','Waning gibbous','Last quarter','Waning crescent'];
+    const ph=names[Math.floor((age/29.530588*8+.5))%8];
+    document.getElementById('lbMoon').textContent=(fr?'La Lune ce soir : ':'Tonight\'s Moon: ')+ph+(fr?' · éclairée à ':' · ')+lit+(fr?' %':'% lit');
+    const n=new Date(), d=(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(n.getFullYear(),0,1))/864e5, dec=23.44*Math.sin(2*Math.PI*(d-80)/365)*Math.PI/180;
+    let tz=''; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}
+    const C={'Europe/London':['London',51.5],'Europe/Paris':['Paris',48.9],'Europe/Brussels':[fr?'Bruxelles':'Brussels',50.8],'Europe/Zurich':[fr?'Genève':'Geneva',46.2],'America/Toronto':[fr?'Montréal':'Montreal',45.5],'America/New_York':['New York',40.7],'Africa/Dakar':['Dakar',14.7],'Africa/Abidjan':['Abidjan',5.3],'Australia/Sydney':['Sydney',-33.9]};
+    let c=C[tz]||(fr?['Paris',48.9]:['London',51.5]); if(fr&&tz==='Europe/London') c=['Paris',48.9];
+    const x=-Math.tan(c[1]*Math.PI/180)*Math.tan(dec), h=x>=1?0:x<=-1?24:2*Math.acos(x)*12/Math.PI;
+    document.getElementById('lbDay').textContent=(fr?'Jour à ':'Daylight in ')+c[0]+(fr?' : ':': ')+Math.floor(h)+'h '+String(Math.round(h%1*60)).padStart(2,'0');
+  })();
+  </script>
   <section id="short" class="wrap section">
     <div class="card short">
       <a class="short-pic short-vid" id="tourLink" href="https://youtube.com/shorts/F8Jgv31Ezlw" target="_blank" rel="noopener" data-goatcounter-click="lp-galaxy-tour-video">
@@ -861,6 +919,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
     <nav aria-label="Footer">
       <a href="https://midnightsatellite.space/space/" target="_blank" rel="noopener">Explore Free</a>
       <a href="#kids">For kids and families</a>
+      <a href="#learn" data-fr="🧪 Comment marche l'espace">🧪 How space works</a>
       <a data-goatcounter-click="lp-planets-footer" href="https://midnightsatellite.space/space/planets/" data-fr="🪐 Les planètes en 3D">🪐 Planets in 3D</a>
       <a href="#news">What's new</a>
       <a href="#contact">Contact and feedback</a>
