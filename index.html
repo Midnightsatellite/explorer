@@ -348,6 +348,12 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 .gzc b{font-size:21px}
 .gzc .d{color:#c9d0f5;font-size:14px;line-height:1.4;flex:1}
 .gzc .go{align-self:flex-start;margin-top:6px;background:#ffd66b;color:#1a1530;font-weight:800;border-radius:999px;padding:8px 16px}
+.gzpg{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:20px 18px;border-radius:20px;text-decoration:none;color:#fff;background:radial-gradient(ellipse at 15% 20%,rgba(138,92,255,.6),rgba(12,16,52,.95) 65%);border:1px solid rgba(181,140,255,.7)}
+.gzpg .sky{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#ffe08a,transparent),radial-gradient(2px 2px at 85% 70%,#9cc8ff,transparent),radial-gradient(1.5px 1.5px at 45% 80%,#fff,transparent),radial-gradient(1px 1px at 60% 50%,#fff,transparent);animation:gzTw 3s ease-in-out infinite alternate}
+@keyframes gzTw{from{opacity:.45}to{opacity:1}}
+.gzpg .e{font-size:44px;position:relative}.gzpg div{flex:1;min-width:210px;position:relative;display:flex;flex-direction:column;gap:4px}
+.gzpg b{color:#ffe08a;font-size:19px}.gzpg span{color:#dde3ff;font-size:14px;line-height:1.45}.gzpg .go{position:relative;font-weight:800;background:#ffd66b;color:#1a1530;border-radius:999px;padding:9px 16px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.gzpg .sky{animation:none}}
 .gzcoins{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border-radius:18px;background:rgba(255,214,107,.1);border:1px solid rgba(255,214,107,.45)}
 .gzcoins .coin{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#b5730a;background:radial-gradient(circle at 34% 28%,#fff8d2 0,#ffd84a 38%,#f0a812 72%,#c47f06 100%);box-shadow:inset 0 0 0 3px #b5730a}
 .gzcoins div{flex:1;min-width:200px;display:flex;flex-direction:column;gap:3px}
@@ -468,6 +474,7 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
       <div><b data-fr="Pièces galactiques">Galaxy coins</b><span data-fr="Gagne-les en explorant les Quêtes spatiales et en jouant chaque jour. Utilise-les pour les indices, les coups en plus et les aides.">Earn them by exploring Space Quests and playing every day. Use them for hints, extra moves and helpers.</span><span class="pk" data-fr="Packs : 10 pour 0,99 £ · 50 pour 3,99 £ · 150 pour 8,99 £">Packs: 10 for £0.99 · 50 for £3.99 · 150 for £8.99</span></div>
       <a class="btn btn-gold" data-goatcounter-click="lp-gz-coins" href="https://midnightsatellite.space/space/?open=coins" target="_blank" rel="noopener" data-fr="Voir les pièces">Get coins</a>
     </div>
+    <a class="gzpg" data-goatcounter-click="lp-gz-players" href="https://midnightsatellite.space/space/players.html" target="_blank" rel="noopener"><span class="sky"></span><span class="e">🌌</span><div><b data-fr="Galaxie des joueurs : deviens une étoile !">Players' Galaxy: become a star!</b><span data-fr="Chaque joueur devient une ⭐ étoile (adultes) ou un 🚀 vaisseau (enfants), avec un nom de l'espace. Plus de points = plus gros et plus brillant. Une nouvelle galaxie chaque mois !">Every player becomes a ⭐ star (grown-ups) or a 🚀 spaceship (kids), with a space name. More points = bigger and brighter. A new galaxy every month!</span></div><span class="go" data-fr="🔭 Visiter la galaxie">🔭 Visit the galaxy</span></a>
     <p class="center" style="margin-top:16px"><a class="btn btn-games" data-goatcounter-click="lp-gz-all" href="https://midnightsatellite.space/space/?open=games" target="_blank" rel="noopener" data-fr="🎮 Les 8 jeux">🎮 All 8 games</a></p>
   </section>
   <section id="short" class="wrap section">
