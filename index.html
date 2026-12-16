@@ -357,6 +357,17 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 .livebar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .livebar span{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14px;font-weight:600}
 .livebar i{width:8px;height:8px;border-radius:50%;background:#e0413a;animation:lvb 1.2s infinite}@keyframes lvb{50%{opacity:.25}}
+.how h2{margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px;position:relative}
+.steps::before{content:"";position:absolute;left:6%;right:6%;top:46px;height:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 18px);background-size:18px 4px;animation:stp 1s linear infinite;opacity:.7}
+@keyframes stp{to{background-position:18px 0}}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 14px 16px;border-radius:20px;background:#f7f0e3;color:#1b1838;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .15s}
+.st:hover{transform:translateY(-4px)}
+.st .n{position:absolute;top:-10px;left:-6px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 0 0 4px var(--bg)}
+.st .e{font-size:40px;line-height:1;width:62px;height:62px;border-radius:16px;background:#f3e3c3;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.st b{font-size:16px;line-height:1.2}.st .d{font-size:13px;color:#5a5470;line-height:1.35}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+@media (prefers-reduced-motion:reduce){.steps::before{animation:none}}
 .gzgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
 .gzc{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;text-decoration:none;color:#fff;background:radial-gradient(ellipse at 20% 0%,rgba(138,92,255,.45),rgba(20,26,80,.85) 70%);border:1px solid rgba(255,214,107,.35);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
 .gzc:hover{transform:translateY(-3px)}
@@ -503,22 +514,10 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
   <!-- YOUTUBE SHORT -->
 
   <!-- GAME ZONE -->
-  <section class="wrap section flow" aria-label="How Space Explorer works">
-    <div class="win"><div class="bar"><i></i><i></i><i></i><span>midnightsatellite.space/space</span></div>
-      <div class="scr">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M22 26 C 45 10, 55 10, 78 26"/><path d="M78 26 C 92 45, 92 55, 78 74"/><path d="M78 74 C 55 90, 45 90, 22 74"/><path d="M22 74 C 8 55, 8 45, 22 26"/>
-        </svg>
-        <div class="nd n1" style="left:22%;top:26%"><span class="ok">✓</span><b>🗺️</b><small data-fr="Explore la carte 3D">Explore the 3D map</small></div>
-        <div class="nd n2" style="left:78%;top:26%"><span class="ok">✓</span><b>🪙</b><small data-fr="Trouve des trésors, gagne des pièces">Find treasures, earn coins</small></div>
-        <div class="nd n3" style="left:78%;top:74%"><span class="ok">✓</span><b>🎮</b><small data-fr="Joue à 8 jeux de l'espace">Play 8 space games</small></div>
-        <div class="nd n4" style="left:22%;top:74%"><span class="ok">✓</span><b>🌌</b><small data-fr="Brille dans la galaxie des joueurs">Shine in the Players' Galaxy</small></div>
-        <div class="live"><i></i>LIVE</div>
-        <div class="cap"><span data-fr="explore la carte et trouve les trésors de la semaine">explore the map and find this week's treasures</span><span data-fr="chaque trésor rapporte des pièces de la galaxie">every treasure earns Galaxy coins</span><span data-fr="joue, passe des niveaux, bats les rivaux 🤖">play, pass levels, beat the 🤖 rivals</span><span data-fr="ton étoile grandit et brille plus fort">your star grows bigger and brighter</span></div>
-      </div>
-    </div>
-    <div class="q"><em>🧪</em><span data-fr="Comment ça marche, Space Explorer ?">How does Space Explorer work?</span></div>
-    <div class="chipsf"><a href="https://midnightsatellite.space/space/" data-fr="🗺️ Ouvrir la carte">🗺️ Open the map</a><a href="https://midnightsatellite.space/space/?open=games" data-fr="🎮 Zone de jeux">🎮 Game Zone</a><a href="https://midnightsatellite.space/space/players.html" data-fr="🌌 Galaxie des joueurs">🌌 Players' Galaxy</a><a href="https://midnightsatellite.space/space/explain.html" data-fr="🧪 Comment marche l'espace">🧪 How space works</a></div>
+  <section class="wrap section how" aria-label="How Space Explorer works">
+    <p class="label gold" data-fr="✨ COMMENT ÇA MARCHE">✨ HOW IT WORKS</p>
+    <h2 data-fr="Explore, trouve, joue, brille. C'est tout.">Explore, find, play, shine. That's it.</h2>
+    <div class="steps"><a class="st" data-goatcounter-click="lp-step-map" href="https://midnightsatellite.space/space/" target="_blank" rel="noopener"><span class="n">1</span><span class="e" aria-hidden="true">🗺️</span><b data-fr="Explore la carte 3D">Explore the 3D map</b><span class="d" data-fr="Planètes, lunes et engins spatiaux, à leur vraie place en ce moment.">Planets, moons and spacecraft, in their real places right now.</span></a><a class="st" data-goatcounter-click="lp-step-quests" href="https://midnightsatellite.space/space/?open=quests" target="_blank" rel="noopener"><span class="n">2</span><span class="e" aria-hidden="true">🪙</span><b data-fr="Trouve des trésors, gagne des pièces">Find treasures, earn coins</b><span class="d" data-fr="Une nouvelle chasse au trésor chaque lundi. Chaque trouvaille rapporte des pièces.">A new treasure hunt every Monday. Every find earns Galaxy coins.</span></a><a class="st" data-goatcounter-click="lp-step-games" href="https://midnightsatellite.space/space/?open=games" target="_blank" rel="noopener"><span class="n">3</span><span class="e" aria-hidden="true">🎮</span><b data-fr="Joue à 8 jeux de l'espace">Play 8 space games</b><span class="d" data-fr="Passe des niveaux et bats les rivaux 🤖. Marche même hors ligne.">Pass levels and beat the 🤖 rivals. Works offline too.</span></a><a class="st" data-goatcounter-click="lp-step-galaxy" href="https://midnightsatellite.space/space/players.html" target="_blank" rel="noopener"><span class="n">4</span><span class="e" aria-hidden="true">🌌</span><b data-fr="Brille dans la galaxie des joueurs">Shine in the Players' Galaxy</b><span class="d" data-fr="Ton étoile grandit et brille plus fort quand tu joues.">Your star grows bigger and brighter as you play.</span></a></div>
   </section>
   <section id="games" class="wrap section gzone">
     <p class="label gold" data-fr="🎮 ZONE DE JEUX GALAXIE">🎮 GAME ZONE GALAXY</p>
