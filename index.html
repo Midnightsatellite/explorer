@@ -34,7 +34,10 @@ try { const q = new URLSearchParams(location.search).get('lang'), s = localStora
 body{margin:0;background:radial-gradient(1200px 700px at 70% -10%,#16204a 0,transparent 60%),var(--bg);color:var(--ink);font:17px/1.55 'IBM Plex Sans',system-ui,sans-serif}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:16px 0}
+nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+nav.top a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);opacity:.9}
+nav.top a:hover{opacity:1;color:var(--gold)}
 .brand{font:700 18px 'Space Grotesk',sans-serif;text-decoration:none}
 .lang{font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
 .hero{display:grid;gap:28px;align-items:center;padding:18px 0 30px}
@@ -81,7 +84,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <div class="wrap">
   <header>
     <a class="brand" href="https://midnightsatellite.space/explorer/">🌙 Midnight Satellite</a>
-    <a data-goatcounter-click="lp-lang-switch" class="lang" href="/explorateur/" hreflang="fr" lang="fr" title="Version française" onclick="try{localStorage.setItem('ss_lang',this.hreflang)}catch(e){}">FR</a>
+    <nav class="top">
+      <a data-goatcounter-click="lp-nav-youtube" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a>
+      <a data-goatcounter-click="lp-nav-donate" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener" data-fr="☕ Faire un don">☕ Donate</a>
+      <a data-goatcounter-click="lp-nav-about" href="/about/" data-fr="À propos">About us</a>
+      <a data-goatcounter-click="lp-lang-switch" class="lang" href="/explorateur/" hreflang="fr" lang="fr" title="Version française" onclick="try{localStorage.setItem('ss_lang',this.hreflang)}catch(e){}">FR</a>
+    </nav>
   </header>
 
   <main>
@@ -95,11 +103,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <a class="mini" data-mini="hero" data-goatcounter-click="lp-live-saturn" href="https://midnightsatellite.space/space/?go=Saturn"><img src="https://midnightsatellite.space/space/og.jpg" alt=""><span class="lv"><i></i>LIVE</span><span class="ml" data-fr="Saturne, en direct dans l'appli">Saturn, live in the app</span></a>
     </section>
 
-    <section class="three" aria-label="What you can do">
-      <a class="card" data-goatcounter-click="lp-card-explore" href="https://midnightsatellite.space/space/?tab=explore"><span class="e">🔭</span><h2 data-fr="Explorer">Explore</h2><p data-fr="Vole jusqu'aux planètes, aux étoiles et aux galaxies. Vois où est l'ISS en ce moment.">Fly to planets, stars and galaxies. See where the space station is right now.</p></a>
-      <a class="card" data-goatcounter-click="lp-card-play" href="https://midnightsatellite.space/space/?tab=play"><span class="e">🎮</span><h2 data-fr="Jouer">Play</h2><p data-fr="Des jeux spatiaux, un quiz et une chasse au trésor chaque semaine sur la carte 3D.">Space games, a quiz and a weekly treasure hunt on the 3D map.</p></a>
-      <a class="card" data-goatcounter-click="lp-card-learn" href="https://midnightsatellite.space/space/?tab=learn"><span class="e">🧪</span><h2 data-fr="Apprendre">Learn</h2><p data-fr="14 petites leçons à piloter, le ciel de ce soir et des fiches à imprimer.">14 short lessons you drive yourself, tonight's sky and printable sheets.</p></a>
-    </section>
 
     <section class="me" id="story">
       <a class="storycard" data-goatcounter-click="lp-about" href="/about/">
@@ -118,9 +121,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
   <footer>
     <span>© Midnight Satellite</span>
-    <a data-goatcounter-click="lp-subscribe-footer" href="https://www.youtube.com/@MidnightSatellite?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a>
-    <a data-goatcounter-click="lp-donate-footer" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener" data-fr="☕ Soutenir">☕ Support</a>
-    <a href="/about/" data-fr="À propos">About us</a>
     <a href="mailto:midnightsatellite.hello@gmail.com" data-fr="✉️ Contact">✉️ Contact</a>
     <a href="https://midnightsatellite.space/space/terms.html" data-fr="Conditions">Terms</a>
     <a href="https://midnightsatellite.space/space/privacy.html" data-fr="Confidentialité">Privacy</a>
