@@ -156,6 +156,25 @@ a.tn:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
 .tnUp a{flex:0 0 clamp(200px,24vw,250px);scroll-snap-align:start;display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
 .tnUp a:hover{background:rgba(255,255,255,.1)}.tnUp img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
 .tnUp b{display:block;font-size:15px;line-height:1.25}.tnUp span{display:block;font-size:13px;color:var(--mut)}.tnUp em{font-style:normal;color:var(--gold);font-weight:700}
+/* Christmas season (1 Dec to 6 Jan, switched on by the script at the end): lights, snow, banner, sleigh, Santa hats */
+.xlights{position:fixed;left:0;right:0;top:0;height:26px;z-index:40;pointer-events:none;display:flex;justify-content:space-around;overflow:hidden}
+.xlights::before{content:'';position:absolute;left:0;right:0;top:-14px;height:24px;border-bottom:2px solid #2a3a2a;border-radius:0 0 50% 50%/0 0 100% 100%}
+.xlights i{position:relative;top:7px;width:9px;height:14px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 2px 12px 2px var(--c)}
+.xlights i::before{content:'';position:absolute;left:2px;top:-4px;width:5px;height:5px;border-radius:1px;background:#3b4a3b}
+.xlights i:nth-child(4n+1){--c:#ff5a5a}.xlights i:nth-child(4n+2){--c:#ffd66b}.xlights i:nth-child(4n+3){--c:#5ee08a}.xlights i:nth-child(4n){--c:#6fc3ff}
+.xbanner{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:18px 0 6px;padding:14px 20px;border-radius:20px;border:1px solid rgba(255,214,107,.35);background:linear-gradient(110deg,rgba(176,30,45,.45),rgba(20,90,55,.4));color:#fff}
+.xbanner b{font:700 clamp(18px,2.2vw,24px) 'Space Grotesk',sans-serif}
+.xbanner span{color:#ffe9b0;font-weight:600}
+.xbanner a{margin-left:auto;color:var(--gold);font-weight:600;text-decoration:none}.xbanner a:hover{text-decoration:underline}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.sleigh{position:fixed;z-index:3;left:-200px;top:var(--top,22vh);width:170px;height:70px;pointer-events:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .xlights i{animation:xtw 1.6s ease-in-out infinite}.xlights i:nth-child(odd){animation-delay:-.8s}.xlights i:nth-child(3n){animation-delay:-.4s}
+  .sleigh.flying{animation:sfly 11s linear forwards}
+}
+@keyframes xtw{50%{opacity:.35;box-shadow:none}}
+@keyframes sfly{0%{opacity:1;transform:translate(0,0) rotate(-6deg)}50%{transform:translate(calc(50vw + 100px),-40px) rotate(-6deg)}100%{opacity:1;transform:translate(calc(100vw + 400px),-110px) rotate(-6deg)}}
+@media(max-width:600px){.xbanner a{margin-left:0}.sleigh{width:120px;height:50px}}
 </style>
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -209,6 +228,18 @@ a.tn:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
   </defs>
 </svg>
 <canvas id="sky" aria-hidden="true"></canvas>
+<svg class="sleigh" viewBox="0 0 170 70" aria-hidden="true">
+  <g stroke="#ffd66b" stroke-width="1.5" fill="none"><path d="M64 44 Q90 34 112 30"/><path d="M64 44 Q120 40 148 30"/></g>
+  <g fill="#8a5a36"><ellipse cx="112" cy="34" rx="13" ry="6"/><rect x="104" y="37" width="3" height="11" rx="1"/><rect x="117" y="37" width="3" height="11" rx="1"/><path d="M122 30q6-8 10-6l-2 5q-4 0-6 4z"/>
+    <ellipse cx="148" cy="30" rx="13" ry="6"/><rect x="140" y="33" width="3" height="11" rx="1"/><rect x="153" y="33" width="3" height="11" rx="1"/><path d="M158 26q6-8 10-6l-2 5q-4 0-6 4z"/></g>
+  <g stroke="#d9b48a" stroke-width="2" fill="none" stroke-linecap="round"><path d="M128 22l3-9M128 18l-4-4M164 18l3-9M164 14l-4-4"/></g>
+  <circle cx="169" cy="22" r="2.6" fill="#ff4d4d"/>
+  <path d="M8 46h60q8 0 8-8V30H18q-10 0-10 16z" fill="#c8202f" stroke="#ffd66b" stroke-width="2"/>
+  <path d="M4 54h66q8 0 10-6" stroke="#ffd66b" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="22" y="12" width="16" height="16" rx="2" fill="#5ee08a"/><path d="M30 12v16M22 20h16" stroke="#ffd66b" stroke-width="2"/>
+  <circle cx="50" cy="24" r="10" fill="#c8202f"/><circle cx="52" cy="13" r="6" fill="#ffd9c2"/><path d="M45 16q7 12 13 0z" fill="#fff"/>
+  <path d="M46 10q6-10 14-2l2 6z" fill="#c8202f"/><circle cx="62" cy="14" r="2.5" fill="#fff"/><rect x="45" y="9" width="13" height="3" rx="1.5" fill="#fff"/>
+</svg>
 <svg class="rocket" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><use href="#rocket"/></svg>
 <button type="button" class="sat" aria-label="Friendly satellite: tap to say hello" data-goatcounter-click="lp-satellite"><span class="say" id="satSay"></span><svg aria-hidden="true"><use href="#satbot"/></svg></button>
 <div class="wrap">
@@ -358,7 +389,55 @@ a.tn:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
   let i = 0, hide = 0, auto = 0;
   const talk = () => { say.textContent = LINES[i % LINES.length]; i++; sat.classList.remove('talk'); void sat.offsetWidth; sat.classList.add('talk'); clearTimeout(hide); hide = setTimeout(() => sat.classList.remove('talk'), 4200); };
   sat.addEventListener('click', () => { clearInterval(auto); talk(); });
-  setTimeout(() => { talk(); auto = setInterval(() => { if (i >= 3) return clearInterval(auto); talk(); }, 5500); }, 1200);
+  setTimeout(() => { if (window.XMAS_LINE) LINES.splice(1, 0, window.XMAS_LINE); talk(); auto = setInterval(() => { if (i >= 3) return clearInterval(auto); talk(); }, 5500); }, 1200);
+})();
+</script>
+
+<script>
+/* Christmas season: 1 December to 6 January (add ?xmas=1 to see it any day) */
+(() => {
+const d = new Date(), on = (d.getMonth() === 11) || (d.getMonth() === 0 && d.getDate() <= 6) || /[?&]xmas=1/.test(location.search);
+const sl = document.querySelector('.sleigh');
+if (!on) { sl && sl.remove(); return; }
+const F = document.documentElement.lang === 'fr', T = (en, fr) => F ? fr : en, NS = 'http://www.w3.org/2000/svg';
+document.documentElement.classList.add('xmas');
+// Santa hats on the astronauts and on the friendly satellite (added to the shared drawings, so every copy gets one)
+const hat = (id, svg) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = svg; document.getElementById(id)?.appendChild(g); };
+hat('astronaut', '<path d="M30 20 Q52 -2 96 6 Q86 10 82 18z" fill="#d8232f"/><path d="M90 4 Q104 6 106 18" stroke="#d8232f" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="106" cy="22" r="7" fill="#fff"/><rect x="24" y="14" width="68" height="12" rx="6" fill="#fff" transform="rotate(-6 58 20)"/>');
+hat('satbot', '<path d="M52 22 Q64 0 92 6 Q86 12 88 20z" fill="#d8232f"/><path d="M88 6 Q100 4 104 14" stroke="#d8232f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="104" cy="18" r="5.5" fill="#fff"/><rect x="47" y="17" width="46" height="9" rx="4.5" fill="#fff"/>');
+// String of lights along the top of the screen
+const L = document.createElement('div'); L.className = 'xlights'; L.setAttribute('aria-hidden', 'true'); L.innerHTML = '<i></i>'.repeat(Math.min(40, Math.round(innerWidth / 46))); document.body.appendChild(L);
+// Banner under the header: days to Christmas, then New Year
+const y = d.getFullYear(), xm = new Date(d.getMonth() === 0 ? y - 1 : y, 11, 25), ny = new Date(d.getMonth() === 0 ? y : y + 1, 0, 1);
+const days = t => Math.ceil((t - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+let line;
+if (d < xm) { const n = days(xm); line = n === 1 ? T('🎁 Christmas Eve! Santa is on his way', '🎁 C\'est le réveillon ! Le père Noël est en route') : T(`🎁 ${n} days to Christmas`, `🎁 Noël dans ${n} jours`); }
+else if (d.getMonth() === 11 && d.getDate() === 25) line = T('🎁 It\'s Christmas Day!', '🎁 C\'est le jour de Noël !');
+else if (d.getMonth() === 11) { const n = days(ny); line = T(`🎆 ${n} day${n > 1 ? 's' : ''} to ${ny.getFullYear()}`, `🎆 ${ny.getFullYear()} dans ${n} jour${n > 1 ? 's' : ''}`); }
+else line = T(`🎆 Happy New Year ${y}!`, `🎆 Bonne année ${y} !`);
+const B = document.createElement('div'); B.className = 'xbanner';
+B.innerHTML = `<b>${T('🎄 Merry Christmas from Midnight Satellite!', '🎄 Joyeux Noël de la part de Midnight Satellite !')}</b><span>${line}</span><a href="https://midnightsatellite.space/space/planets/${F ? 'fr/' : ''}iss.html">${T('Wave at the Space Station on Christmas night 🛰️', 'Fais coucou à la station spatiale le soir de Noël 🛰️')}</a>`;
+document.querySelector('header')?.after(B);
+// Festive hellos
+const hi = document.querySelector('.a-hero .hi'); if (hi) hi.textContent = T('Merry Christmas, explorer! 🎄', 'Joyeux Noël, explorateur ! 🎄');
+const hc = document.querySelector('.a-cards .hi'); if (hc) hc.textContent = T('Ho ho ho! 🎅', 'Ho ho ho ! 🎅');
+window.XMAS_LINE = T('Merry Christmas! 🎄 Santa is flying past tonight 🛷', 'Joyeux Noël ! 🎄 Le père Noël passe ce soir 🛷');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (still) return;
+// Santa's sleigh crosses the sky now and then
+const fly = () => { if (document.hidden) return; sl.style.setProperty('--top', (12 + Math.random() * 40) + 'vh'); sl.classList.remove('flying'); void sl.getBoundingClientRect(); sl.classList.add('flying'); };
+setTimeout(fly, 6000); setInterval(fly, 24000);
+// Gentle snow
+const c = document.createElement('canvas'); c.id = 'snow'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+const x = c.getContext('2d'); let w, h, F2 = [];
+const size = () => { const r = Math.min(2, devicePixelRatio || 1); w = innerWidth; h = innerHeight; c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0); };
+size(); addEventListener('resize', size);
+for (let i = 0; i < Math.min(110, Math.round(innerWidth / 12)); i++) F2.push({ x: Math.random() * w, y: Math.random() * h, r: .8 + Math.random() * 2.4, v: .3 + Math.random() * .8, p: Math.random() * 6 });
+let t = 0;
+const loop = () => { if (!document.hidden) { t += .01; x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.85)';
+  for (const f of F2) { f.y += f.v; f.x += Math.sin(t + f.p) * .4; if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; } x.globalAlpha = .35 + f.r / 5; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill(); } }
+  requestAnimationFrame(loop); };
+requestAnimationFrame(loop);
 })();
 </script>
 <script src="/donate.js?v=1" defer></script>
