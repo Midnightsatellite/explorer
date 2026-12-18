@@ -93,7 +93,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .wrap{position:relative;z-index:1}
 html{overflow-x:clip}
-.hero,.three,.me,.faq{position:relative}
+.hero,.three,.me,.faq,.tonight{position:relative}
 .astro{position:absolute;z-index:2;width:var(--w,76px);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .astro svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
 .astro .hi{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%) scale(.6);opacity:0;background:#fff;color:#0b1028;font:700 13px/1.2 'IBM Plex Sans',sans-serif;padding:6px 10px;border-radius:12px;white-space:nowrap;transition:.25s;pointer-events:none}
@@ -134,6 +134,28 @@ html{overflow-x:clip}
 @keyframes blink{50%{opacity:.2}}
 @keyframes nod{30%{transform:rotate(-10deg)}70%{transform:rotate(8deg)}}
 .mslogo{display:inline-block}@media (prefers-reduced-motion:no-preference){.mslogo{animation:msbob 3.2s ease-in-out infinite}.msblink{animation:msbl 1.2s steps(2) infinite}}@keyframes msbob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}@keyframes msbl{50%{opacity:.15}}
+/* Tonight's sky: live Moon, planets, ISS, meteor showers and coming events (same maths as /space/sky.html) */
+.tonight{position:relative;border-top:1px solid var(--line);padding:34px 0 30px}
+.tnDate{margin:-8px 0 16px;color:var(--mut);font-size:15px}
+.tnGrid{display:grid;gap:14px}@media(min-width:700px){.tnGrid{grid-template-columns:repeat(2,1fr)}}@media(min-width:1100px){.tnGrid{grid-template-columns:repeat(4,1fr)}}
+.tn{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;transition:background .2s,transform .2s}
+a.tn:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.tn small{display:block;font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.tnRow{display:flex;gap:14px;align-items:center}.tnRow b{display:block;font:700 21px/1.2 'Space Grotesk',sans-serif}.tnRow span{color:#c0c7ea;font-size:15px}
+#tnMoonC{width:80px;height:80px;flex:none;filter:drop-shadow(0 0 14px rgba(244,240,220,.3))}
+.tnRow img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.tnSub{display:block;margin-top:10px;color:var(--mut);font-size:14px}
+.tnPl{display:flex;align-items:center;gap:10px;padding:5px 0;text-decoration:none;color:var(--ink);font-size:14px;border-top:1px solid var(--line)}.tnPl:first-child{border-top:0}
+.tnPl i{width:26px;height:26px;border-radius:50%;flex:none;background:var(--tx) 0 0/auto 100% repeat-x;box-shadow:inset -6px -4px 8px rgba(0,0,0,.8)}
+.tnPl b{min-width:62px}.tnPl span{color:#c0c7ea;flex:1}.tnPl.off{opacity:.45}.tnPl:hover b{color:var(--gold)}
+.tnMap{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:2/1;background:#0b1030 url(https://midnightsatellite.space/space/earth-map.jpg) center/cover}
+.tnMap i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(255,214,107,.3),0 0 14px var(--gold);transition:left 1s linear,top 1s linear}
+.tnCd{display:flex;gap:8px;margin-top:12px}.tnCd div{flex:1;background:rgba(255,255,255,.06);border-radius:10px;padding:4px 0;text-align:center}.tnCd b{display:block;font:700 20px 'Space Grotesk',sans-serif;color:var(--gold)}.tnCd span{font-size:11px;color:var(--mut)}
+.tnUpH{font:700 20px 'Space Grotesk',sans-serif;margin:24px 0 10px}
+.tnUp{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.tnUp a{flex:0 0 clamp(200px,24vw,250px);scroll-snap-align:start;display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.tnUp a:hover{background:rgba(255,255,255,.1)}.tnUp img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
+.tnUp b{display:block;font-size:15px;line-height:1.25}.tnUp span{display:block;font-size:13px;color:var(--mut)}.tnUp em{font-style:normal;color:var(--gold);font-weight:700}
 </style>
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -213,6 +235,18 @@ html{overflow-x:clip}
     </section>
 
 
+    <section class="tonight" id="tonight" aria-labelledby="tnH">
+      <div class="shHead"><h2 id="tnH" data-fr="🌙 Le ciel de ce soir">🌙 Tonight's sky</h2><a data-goatcounter-click="lp-sky-all" href="https://midnightsatellite.space/space/sky.html" data-fr="Le guide complet du ciel →">Full sky guide →</a></div>
+      <p class="tnDate" id="tnDate"></p>
+      <div class="tnGrid">
+        <a class="tn" id="tnMoon" data-goatcounter-click="lp-sky-moon" href="https://midnightsatellite.space/space/planets/moon.html"><small data-fr="La Lune ce soir">The Moon tonight</small><div class="tnRow"><canvas id="tnMoonC" width="160" height="160"></canvas><div><b id="tnMoonN">…</b><span id="tnMoonL"></span></div></div><span class="tnSub" id="tnMoonF"></span></a>
+        <div class="tn"><small data-fr="Les planètes visibles">Planets you can see</small><div id="tnPl"></div></div>
+        <a class="tn" id="tnIss" data-goatcounter-click="lp-sky-iss" href="https://midnightsatellite.space/space/planets/iss.html"><small data-fr="La station spatiale, en direct">The space station, live</small><div class="tnMap"><i id="tnDot"></i></div><span class="tnSub" id="tnIssW">…</span></a>
+        <a class="tn" id="tnMet" data-goatcounter-click="lp-sky-meteor" href="https://midnightsatellite.space/space/planets/"><small data-fr="Prochaine pluie d'étoiles filantes">Next meteor shower</small><div class="tnRow"><img id="tnMetI" src="" alt=""><div><b id="tnMetN"></b><span id="tnMetD"></span></div></div><div class="tnCd" id="tnMetC"></div></a>
+      </div>
+      <h3 class="tnUpH" data-fr="📅 Bientôt dans le ciel">📅 Coming up in the sky</h3>
+      <div class="tnUp" id="tnUp"></div>
+    </section>
     <section class="three" aria-label="Explore, play, learn">
       <span class="astro a-cards r" role="button" tabindex="0" aria-label="Astronaut. Tap to say hello"><span class="hi" data-fr="Prêt pour le décollage ? 🚀">Ready for launch? 🚀</span><svg aria-hidden="true"><use href="#astronaut"/></svg></span>
       <a class="card" data-goatcounter-click="lp-card-explore" href="https://midnightsatellite.space/space/planets/"><span class="e">🔭</span><h2 data-fr="Explorer">Explore</h2><p data-fr="Les planètes et les lunes en 3D : à quoi ressemble chaque monde et ce qu'il y a à l'intérieur.">Planets and moons in 3D: what each world looks like and what's inside.</p></a>
@@ -328,5 +362,87 @@ html{overflow-x:clip}
 })();
 </script>
 <script src="/donate.js?v=1" defer></script>
+
+<script>
+/* Tonight's sky on the front page: same maths and data as https://midnightsatellite.space/space/sky.html */
+(() => {
+const F = document.documentElement.lang === 'fr', T = (en, fr) => F ? fr : en, $ = id => document.getElementById(id);
+const S = 'https://midnightsatellite.space/space/', P = slug => S + 'planets/' + (F ? 'fr/' : '') + slug + '.html', loc = F ? 'fr-FR' : 'en-GB';
+const D2R = Math.PI / 180, R2D = 180 / Math.PI, DAY = 864e5, J2000 = Date.UTC(2000, 0, 1, 12), norm = x => ((x % 360) + 360) % 360, sgn = x => ((x % 360) + 540) % 360 - 180;
+const dOf = t => (t - J2000) / DAY;
+// ---- same orbit maths as the 3D app (JPL approximate elements; Schlyter Sun & Moon) ----
+const EL = { Mercury: [0.38709927, 0.20563593, 252.25032350, 149472.67411175, 77.45779628, 0.16047689], Venus: [0.72333566, 0.00677672, 181.97909950, 58517.81538729, 131.60246718, 0.00268329],
+  Earth: [1.00000261, 0.01671123, 100.46457166, 35999.37244981, 102.93768193, 0.32327364], Mars: [1.52371034, 0.09339410, -4.55343205, 19140.30268499, -23.94362959, 0.44441088],
+  Jupiter: [5.20288700, 0.04838624, 34.39644051, 3034.74612775, 14.72847983, 0.21252668], Saturn: [9.53667594, 0.05386179, 49.95424423, 1222.49362201, 92.59887831, -0.41897216] };
+const kep = (M, e) => { let E = M; for (let i = 0; i < 30; i++) { const d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); E -= d; if (Math.abs(d) < 1e-10) break; } return E; };
+function helio(p, d) { const [a, e, L0, Lr, w0, wr] = EL[p], T = d / 36525, L = L0 + Lr * T, w = w0 + wr * T, E = kep(norm(L - w) * D2R, e);
+  const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2)), r = a * (1 - e * Math.cos(E)), lon = nu + w * D2R; return [r * Math.cos(lon), r * Math.sin(lon)]; }
+function sunLon(d0) { const d = d0 + 1.5, w = 282.9404 + 4.70935e-5 * d, e = 0.016709 - 1.151e-9 * d, M = norm(356.0470 + 0.9856002585 * d) * D2R, E = kep(M, e);
+  return norm(Math.atan2(Math.sqrt(1 - e * e) * Math.sin(E), Math.cos(E) - e) * R2D + w); }
+function moonLon(d0) { const d = d0 + 1.5, N = norm(125.1228 - 0.0529538083 * d) * D2R, i = 5.1454 * D2R, w = norm(318.0634 + 0.1643573223 * d) * D2R, e = 0.0549, Mdeg = norm(115.3654 + 13.0649929509 * d), M = Mdeg * D2R, E = kep(M, e);
+  const xv = Math.cos(E) - e, yv = Math.sqrt(1 - e * e) * Math.sin(E), v = Math.atan2(yv, xv), r = Math.hypot(xv, yv);
+  let lon = Math.atan2(r * (Math.sin(N) * Math.cos(v + w) + Math.cos(N) * Math.sin(v + w) * Math.cos(i)), r * (Math.cos(N) * Math.cos(v + w) - Math.sin(N) * Math.sin(v + w) * Math.cos(i))) * R2D;
+  const Ms = norm(356.0470 + 0.9856002585 * d), ws = 282.9404 + 4.70935e-5 * d, Lm = Mdeg + w * R2D + N * R2D, Dd = (Lm - Ms - ws) * D2R;
+  lon += -1.274 * Math.sin(M - 2 * Dd) + 0.658 * Math.sin(2 * Dd) - 0.186 * Math.sin(Ms * D2R); return norm(lon); }
+const elong = (p, t) => { const d = dOf(t), [x, y] = helio(p, d), [ex, ey] = helio('Earth', d); return sgn(Math.atan2(y - ey, x - ex) * R2D - sunLon(d)); };
+const moonAng = t => norm(moonLon(dOf(t)) - sunLon(dOf(t)));   // 0 new, 180 full
+
+
+const now = Date.now();
+$('tnDate').textContent = new Date().toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + T(' · worked out live, every day', ' · calculé en direct, chaque jour');
+document.querySelector('#tonight .shHead a').href = S + 'sky.html' + (F ? '?lang=fr' : '');
+// Moon
+const a = moonAng(now), lit = (1 - Math.cos(a * D2R)) / 2, wax = a < 180;
+const PH = [[0, 'New Moon', 'Nouvelle Lune'], [22.5, 'Waxing crescent', 'Premier croissant'], [67.5, 'First quarter', 'Premier quartier'], [112.5, 'Waxing gibbous', 'Gibbeuse croissante'],
+  [157.5, 'Full Moon', 'Pleine Lune'], [202.5, 'Waning gibbous', 'Gibbeuse décroissante'], [247.5, 'Last quarter', 'Dernier quartier'], [292.5, 'Waning crescent', 'Dernier croissant'], [337.5, 'New Moon', 'Nouvelle Lune']];
+const ph = PH.filter(p => a >= p[0]).pop();
+$('tnMoonN').textContent = T(ph[1], ph[2]); $('tnMoonL').textContent = T(`${Math.round(lit * 100)}% lit, ${wax ? 'growing' : 'shrinking'}`, `éclairée à ${Math.round(lit * 100)} %, ${wax ? 'croissante' : 'décroissante'}`);
+const next = target => { let t = now, pv = sgn(moonAng(t) - target); for (let k = 0; k < 400; k++) { const t2 = t + 3 * 3600e3, v = sgn(moonAng(t2) - target); if (pv < 0 && v >= 0 && v - pv < 40) return t2; t = t2; pv = v; } return null; };
+const nf = next(180), fd = t => new Date(t).toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' });
+$('tnMoonF').textContent = T('Next full Moon: ', 'Prochaine pleine Lune : ') + fd(nf); $('tnMoon').href = P('moon');
+{ const img = new Image(); img.crossOrigin = 'anonymous'; img.src = S + 'tex/moon.jpg';
+  const draw = () => { const c = $('tnMoonC').getContext('2d'), r = 74, cx = 80, cy = 80; c.clearRect(0, 0, 160, 160); c.save(); c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip();
+    if (img.complete && img.naturalWidth) c.drawImage(img, img.naturalWidth * .25, 0, img.naturalWidth * .5, img.naturalHeight, cx - r, cy - r, 2 * r, 2 * r); else { c.fillStyle = '#d8d3c0'; c.fillRect(0, 0, 160, 160); }
+    c.fillStyle = 'rgba(8,10,24,.86)'; c.beginPath(); const k = Math.cos(a * D2R);
+    if (wax) { c.arc(cx, cy, r + 1, Math.PI / 2, -Math.PI / 2); c.ellipse(cx, cy, Math.abs(k) * r, r + 1, 0, -Math.PI / 2, Math.PI / 2, k < 0); }
+    else { c.arc(cx, cy, r + 1, -Math.PI / 2, Math.PI / 2); c.ellipse(cx, cy, Math.abs(k) * r, r + 1, 0, Math.PI / 2, -Math.PI / 2, k < 0); }
+    c.fill(); c.restore(); };
+  draw(); img.onload = draw; }
+// Planets
+const NM = { Mercury: ['Mercury', 'Mercure', 'mercury'], Venus: ['Venus', 'Vénus', 'venus'], Mars: ['Mars', 'Mars', 'mars'], Jupiter: ['Jupiter', 'Jupiter', 'jupiter'], Saturn: ['Saturn', 'Saturne', 'saturn'] };
+$('tnPl').innerHTML = Object.keys(NM).map(p => { const e = elong(p, now), ae = Math.abs(e), inner = p === 'Mercury' || p === 'Venus', min = p === 'Mercury' ? 17 : 14; let s, ok = true;
+  if (ae < min) { s = T('too close to the Sun', 'trop près du Soleil'); ok = false; }
+  else if (!inner && ae > 145) s = T('all night', 'toute la nuit');
+  else if (inner) s = e > 0 ? T('after sunset, west', 'après le coucher du Soleil, ouest') : T('before sunrise, east', 'avant le lever du Soleil, est');
+  else if (ae > 90) s = e > 0 ? T('evening, high after dark', 'le soir, haute à la nuit tombée') : T('rises in the evening', 'se lève dans la soirée');
+  else s = e > 0 ? T('early evening, west', 'début de soirée, ouest') : T('before dawn, east', 'avant l’aube, est');
+  return `<a class="tnPl${ok ? '' : ' off'}" href="${P(NM[p][2])}"><i style="--tx:url(${S}tex/mini/${NM[p][2]}.jpg)"></i><b>${T(NM[p][0], NM[p][1])}</b><span>${s}</span></a>`; }).join('');
+// Meteor showers and coming events
+const SH = [['Quadrantids', 'Quadrantides', [0, 3], 110, 'quadrantids'], ['Lyrids', 'Lyrides', [3, 22], 18, 'lyrids'], ['Eta Aquariids', 'Êta Aquarides', [4, 5], 50, 'eta-aquariids'], ['Perseids', 'Perséides', [7, 12], 100, 'perseids'],
+  ['Draconids', 'Draconides', [9, 8], 10, 'draconids'], ['Orionids', 'Orionides', [9, 21], 20, 'orionids'], ['Leonids', 'Léonides', [10, 17], 15, 'leonids'], ['Geminids', 'Géminides', [11, 13], 150, 'geminids'], ['Ursids', 'Ursides', [11, 22], 10, 'ursids']];
+const y = new Date().getFullYear(), EV = [];
+for (const s of SH) { let t = new Date(y, s[2][0], s[2][1], 22).getTime(); if (t < now - 12 * 3600e3) t = new Date(y + 1, s[2][0], s[2][1], 22).getTime(); EV.push([t, T('The ' + s[0], 'Les ' + s[1]), s[4], s]); }
+const best = EV.slice().sort((p, q) => p[0] - q[0])[0];
+$('tnMetN').textContent = best[1]; $('tnMetI').src = S + 'planets/img/tile/' + best[2] + '.jpg'; $('tnMet').href = P(best[2]);
+$('tnMetD').textContent = T(`${new Date(best[0]).toLocaleDateString(loc, { day: 'numeric', month: 'long' })} · up to ${best[3][3]} an hour`, `${new Date(best[0]).toLocaleDateString(loc, { day: 'numeric', month: 'long' })} · jusqu'à ${best[3][3]} par heure`);
+const cd = () => { const ms = Math.max(0, best[0] - Date.now()); $('tnMetC').innerHTML = [[Math.floor(ms / DAY), T('days', 'jours')], [Math.floor(ms / 3600e3) % 24, T('hours', 'heures')], [Math.floor(ms / 6e4) % 60, 'min']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join(''); };
+cd(); setInterval(cd, 30e3);
+EV.push([nf, T('Full Moon', 'Pleine Lune'), 'moon']);
+EV.push([Date.UTC(2027, 7, 2, 10, 7, 50), T('Total solar eclipse', 'Éclipse totale de Soleil'), 'solar-eclipse-2027']);
+EV.push([Date.UTC(2028, 11, 31, 16), T('Total lunar eclipse', 'Éclipse totale de Lune'), 'lunar-eclipse-2026']);
+EV.push([Date.UTC(2029, 3, 13, 22), T('Apophis flies past Earth', 'Apophis frôle la Terre'), 'apophis']);
+EV.push([Date.UTC(2061, 6, 28), T("Halley's Comet returns", 'Retour de la comète de Halley'), 'halleys-comet']);
+$('tnUp').innerHTML = EV.filter(e => e[0] > now - DAY).sort((p, q) => p[0] - q[0]).map(([t, n, slug]) => { const d = Math.max(0, Math.ceil((t - now) / DAY));
+  return `<a href="${P(slug)}"><img src="${S}planets/img/tile/${slug}.jpg" alt="" loading="lazy"><div><b>${n}</b><span>${new Date(t).toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' })} · <em>${d === 0 ? T('tonight', 'ce soir') : T(`in ${d.toLocaleString(loc)} days`, `dans ${d.toLocaleString(loc)} jours`)}</em></span></div></a>`; }).join('');
+// ISS live
+$('tnIss').href = P('iss');
+async function iss() { try { const r = await (await fetch('https://api.wheretheiss.at/v1/satellites/25544', { cache: 'no-store' })).json();
+  $('tnDot').style.left = ((r.longitude + 180) / 360 * 100) + '%'; $('tnDot').style.top = ((90 - r.latitude) / 180 * 100) + '%';
+  $('tnIssW').textContent = T(`${Math.abs(r.latitude).toFixed(0)}°${r.latitude >= 0 ? 'N' : 'S'}, ${Math.abs(r.longitude).toFixed(0)}°${r.longitude >= 0 ? 'E' : 'W'} · ${Math.round(r.altitude)} km up · ${Math.round(r.velocity).toLocaleString('en-GB')} km/h`,
+    `${Math.abs(r.latitude).toFixed(0)}°${r.latitude >= 0 ? 'N' : 'S'}, ${Math.abs(r.longitude).toFixed(0)}°${r.longitude >= 0 ? 'E' : 'O'} · à ${Math.round(r.altitude)} km · ${Math.round(r.velocity).toLocaleString('fr-FR')} km/h`);
+} catch (e) { $('tnIssW').textContent = T('Live position not available right now.', 'Position en direct indisponible pour le moment.'); } }
+iss(); setInterval(iss, 5000);
+})();
+</script>
 </body>
 </html>
