@@ -311,6 +311,9 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
 #shorts .new{position:absolute;top:10px;left:10px;background:#ffd54a;color:#2a0b12;font-weight:900;font-size:13px;padding:4px 10px;border-radius:99px;animation:siren .6s ease-in-out infinite alternate}
 #shorts .t{margin-top:8px;font-weight:700;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (prefers-reduced-motion:reduce){#alert .box,#alert .siren,#shorts .new{animation:none}}
+.tipPay{display:block;max-width:380px;margin:0 auto;text-align:center;font-size:18px}
+.tipWays{text-align:center;font-size:13px;color:var(--muted,#aab);margin:8px 0 0}
+.tipOr{text-align:center;font-size:14px;color:var(--muted,#aab);margin:18px 0 0}
 #tipPanel{max-width:380px;margin:14px auto 0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(255,214,107,.5)}
 #tipPanel iframe{display:block;border:0;width:100%;height:600px;background:#fff}
 #tipPanel .tipAlt{display:block;text-align:center;padding:8px;font-size:13px;color:#555;background:#f4f4f6;text-decoration:none}
@@ -749,13 +752,15 @@ footer{position:relative;z-index:1;background:rgba(3,5,15,.9);border-top:1px sol
           <li><span class="tick">✓</span>Nothing is locked: everyone gets everything</li>
           <li><span class="tick">✓</span>Or simply watch and share the Midnight Satellite videos</li>
         </ul>
-        <a data-goatcounter-click="lp-donate-pricing" class="btn btn-gold tipOpen" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">☕ Give any amount</a>
+        <a data-goatcounter-click="lp-donate-stripe" class="btn btn-gold tipPay" href="https://buy.stripe.com/28EbJ05cvaRj0LR6MXfEk03" target="_blank" rel="noopener">☕ Give any amount</a>
+        <p class="tipWays">Apple Pay · Google Pay · card</p>
+        <p class="tipOr">Or on Ko-fi, with a message</p>
         <div id="tipPanel">
           <iframe id="kofiframe" title="Support Midnight Satellite on Ko-fi" loading="lazy"
             src="https://ko-fi.com/midnightsatellite/?hidefeed=true&widget=true&embed=true" data-src="https://ko-fi.com/midnightsatellite/?hidefeed=true&widget=true&embed=true"></iframe>
           <a class="tipAlt" href="https://ko-fi.com/midnightsatellite" target="_blank" rel="noopener">Not showing? Open Ko-fi in a new tab ↗</a>
         </div>
-        <p class="muted center" style="margin-top:12px;font-size:14px">Choose any amount right here. Payments are handled safely by Ko-fi (card or PayPal) and made by an adult.</p>
+        <p class="muted center" style="margin-top:12px;font-size:14px">£2 to start, change it to any amount. Payments are handled safely by Stripe or Ko-fi and made by an adult.</p>
       </article>
     </div>
   </section>
