@@ -175,6 +175,36 @@ a.tn:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
 @keyframes xtw{50%{opacity:.35;box-shadow:none}}
 @keyframes sfly{0%{opacity:1;transform:translate(0,0) rotate(-6deg)}50%{transform:translate(calc(50vw + 100px),-40px) rotate(-6deg)}100%{opacity:1;transform:translate(calc(100vw + 400px),-110px) rotate(-6deg)}}
 @media(max-width:600px){.xbanner a{margin-left:0}.sleigh{width:120px;height:50px}}
+
+/* "Add to home screen" steps with a small looping phone demo (iPhone and Android) */
+.hs{display:grid;gap:14px;margin:14px 0 6px}@media(min-width:760px){.hs{grid-template-columns:1fr 1fr}}
+.hsCard{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px}
+.hsCard h3{margin:0 0 6px;font:700 17px 'Space Grotesk',sans-serif}.hsCard ol{margin:0;padding-left:20px;color:#c0c7ea;font-size:14.5px}.hsCard li{margin:3px 0;overflow-wrap:anywhere}@media(max-width:520px){.hsCard{flex-direction:column;align-items:center}.hsCard>div:not(.hsPhone){align-self:stretch}}
+.hsGo{justify-self:start;display:inline-block;padding:10px 18px;border-radius:999px;background:var(--gold);color:#241a00;font-weight:700;text-decoration:none}
+.hsNote{grid-column:1/-1;margin:0!important;font-size:13px}
+.hsPhone{flex:none;width:96px;height:180px;border-radius:18px;background:#111;border:3px solid #3a3f58;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.hsScr{position:relative;width:100%;height:100%;border-radius:13px;overflow:hidden;background:#05060f}
+.hsWeb{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#22307a,#05060f 70%)}
+.hsUrl{position:absolute;left:5px;right:5px;top:6px;height:12px;border-radius:6px;background:rgba(255,255,255,.14);font-size:5px;line-height:12px;color:#cfd6f5;text-align:center;overflow:hidden;white-space:nowrap}
+.and .hsUrl{right:16px}.hsDots{position:absolute;right:3px;top:4px;font-style:normal;color:#fff;font-size:11px}
+.hsPl{position:absolute;left:50%;top:48%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2dfb0,#c8a25a 60%,#6b4e1c)}
+.hsShare{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);font-style:normal;color:#6fb2ff;font-size:12px}
+.hsSheet{position:absolute;left:0;right:0;bottom:0;padding:8px 6px;background:#1d2236;border-radius:10px 10px 0 0;display:grid;gap:4px;font-size:6.5px;color:#cfd6f5;transform:translateY(105%)}
+.and .hsSheet{bottom:auto;top:4px;left:26px;right:3px;border-radius:8px;transform:scale(0);transform-origin:top right}
+.hsSheet>*{padding:3px 4px;border-radius:4px;background:rgba(255,255,255,.06)}.hsSheet b{color:#fff;background:rgba(255,210,122,.35)}
+.hsHome{position:absolute;inset:0;padding:22px 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start;background:linear-gradient(160deg,#2b5b8a,#18233f);opacity:0}
+.hsHome i{aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.25)}.hsHome .hsApp{background:#0b1030;font-style:normal;display:grid;place-items:center;font-size:12px;border:1px solid #ffd27a;transform:scale(0)}
+.hsTap{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 4px rgba(255,255,255,.25);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .hsSheet{animation:hsS 9s infinite}.and .hsSheet{animation-name:hsSA}.hsHome{animation:hsH 9s infinite}.hsApp{animation:hsA 9s infinite}
+ .ios .hsTap{animation:hsTi 9s infinite}.and .hsTap{animation:hsTa 9s infinite}
+}
+@keyframes hsS{0%,22%{transform:translateY(105%)}30%,62%{transform:translateY(0)}68%,100%{transform:translateY(105%)}}
+@keyframes hsSA{0%,22%{transform:scale(0)}28%,62%{transform:scale(1)}66%,100%{transform:scale(0)}}
+@keyframes hsH{0%,64%{opacity:0}70%,100%{opacity:1}}
+@keyframes hsA{0%,74%{transform:scale(0)}80%{transform:scale(1.25)}84%,100%{transform:scale(1)}}
+@keyframes hsTi{0%,8%{opacity:0;left:50%;top:95%}12%,20%{opacity:1;left:50%;top:95%}24%,38%{opacity:0;left:50%;top:80%}42%,56%{opacity:1;left:50%;top:80%}60%,86%{opacity:0;left:84%;top:39%}88%,96%{opacity:1;left:84%;top:39%}100%{opacity:0}}
+@keyframes hsTa{0%,8%{opacity:0;left:88%;top:6%}12%,20%{opacity:1;left:88%;top:6%}24%,38%{opacity:0;left:62%;top:15%}42%,56%{opacity:1;left:62%;top:15%}60%,86%{opacity:0;left:84%;top:39%}88%,96%{opacity:1;left:84%;top:39%}100%{opacity:0}}
 </style>
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -296,7 +326,29 @@ a.tn:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
       <h2 data-fr="Questions">Questions</h2>
       <details><summary data-fr="C'est vraiment gratuit ?">Is it really free?</summary><p data-fr="Oui. Tout se joue gratuitement. On peut soutenir le projet par un don ou acheter des pièces pour des bonus, toujours après une question réservée aux adultes.">Yes. Everything can be played for free. You can support it with a tip or buy coins for extras, always behind a grown-up check.</p></details>
       <details><summary data-fr="C'est adapté aux enfants ?">Is it safe for children?</summary><p data-fr="Pas de pub, pas de compte, pas de chat et aucune donnée personnelle nécessaire pour jouer.">No ads, no account, no chat, and no personal data needed to play.</p></details>
-      <details><summary data-fr="Ça marche sur téléphone ?">Does it work on a phone?</summary><p data-fr="Oui, dans n'importe quel navigateur. Ajoutez-la à l'écran d'accueil pour l'ouvrir comme une appli, même sans internet.">Yes, in any browser. Add it to your home screen to open it like an app, even offline.</p></details>
+      <details><summary data-fr="Ça marche sur téléphone ?">Does it work on a phone?</summary><p data-fr="Oui, dans n'importe quel navigateur. Ajoutez-la à l'écran d'accueil pour l'ouvrir comme une appli, même sans internet.">Yes, in any browser. Add it to your home screen to open it like an app, even offline.</p>
+<div class="hs">
+<div class="hsCard"><div class="hsPhone ios" aria-hidden="true"><div class="hsScr">
+<div class="hsWeb"><span class="hsUrl">midnightsatellite.space/space</span><span class="hsPl"></span><i class="hsShare">⬆︎</i></div>
+<div class="hsSheet"><span data-fr="Copier">Copy</span><b data-fr="Sur l'écran d'accueil">Add to Home Screen</b><span data-fr="Favoris">Bookmark</span></div>
+<div class="hsHome"><i></i><i></i><i></i><i></i><i></i><i></i><i class="hsApp">🪐</i></div>
+<span class="hsTap"></span></div></div><div><h3 data-fr="🍎 iPhone et iPad (Safari)">🍎 iPhone and iPad (Safari)</h3><ol>
+<li data-fr="Ouvrez midnightsatellite.space/space dans Safari.">Open midnightsatellite.space/space in Safari.</li>
+<li data-fr="Touchez le bouton Partager (le carré avec une flèche vers le haut).">Tap the Share button (the square with an arrow pointing up).</li>
+<li data-fr="Faites défiler et touchez « Sur l'écran d'accueil ».">Scroll down and tap "Add to Home Screen".</li>
+<li data-fr="Touchez « Ajouter » : l'icône Space Explorer apparaît sur votre écran.">Tap "Add": the Space Explorer icon appears on your screen.</li></ol></div></div>
+<div class="hsCard"><div class="hsPhone and" aria-hidden="true"><div class="hsScr">
+<div class="hsWeb"><span class="hsUrl">midnightsatellite.space/space</span><i class="hsDots">⋮</i><span class="hsPl"></span></div>
+<div class="hsSheet"><span data-fr="Copier">Copy</span><b data-fr="Installer l'appli">Install app</b><span data-fr="Favoris">Bookmark</span></div>
+<div class="hsHome"><i></i><i></i><i></i><i></i><i></i><i></i><i class="hsApp">🪐</i></div>
+<span class="hsTap"></span></div></div><div><h3 data-fr="🤖 Android (Chrome)">🤖 Android (Chrome)</h3><ol>
+<li data-fr="Ouvrez midnightsatellite.space/space dans Chrome.">Open midnightsatellite.space/space in Chrome.</li>
+<li data-fr="Touchez le menu ⋮ en haut à droite.">Tap the ⋮ menu at the top right.</li>
+<li data-fr="Touchez « Installer l'appli » (ou « Ajouter à l'écran d'accueil »).">Tap "Install app" (or "Add to Home screen").</li>
+<li data-fr="Touchez « Installer » : l'icône Space Explorer apparaît avec vos applis.">Tap "Install": the Space Explorer icon appears with your apps.</li></ol></div></div>
+<a class="hsGo" data-goatcounter-click="lp-install-open" href="https://midnightsatellite.space/space/" data-fr="🚀 Ouvrir Space Explorer pour l'ajouter">🚀 Open Space Explorer to add it</a>
+<p class="hsNote" data-fr="Ce n'est pas sur l'App Store ni Google Play : c'est une appli web, sans téléchargement, toujours à jour.">It isn't on the App Store or Google Play: it's a web app, nothing to download, always up to date.</p>
+</div></details>
     </section>
   </main>
 
