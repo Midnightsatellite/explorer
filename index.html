@@ -27,7 +27,7 @@ try { const q = new URLSearchParams(location.search).get('lang'), s = localStora
 <link rel="icon" href="https://midnightsatellite.space/space/icon-192.png">
 <link rel="apple-touch-icon" href="https://midnightsatellite.space/space/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
 <style>
 :root{--bg:#05060f;--ink:#eef1ff;--mut:#a9b1d6;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.05);--gold:#ffd27a}
 *{box-sizing:border-box}
@@ -435,7 +435,9 @@ a.tn:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
     <a data-goatcounter-click="lp-lang-footer" href="/explorateur/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('ss_lang',this.hreflang)}catch(e){}">🇫🇷 Version française</a>
   </footer>
 </div>
-<script type="module">import('https://midnightsatellite.space/space/minilive.js?v=2').catch(() => {});</script>
+<script type="module">/* start the small live 3D views after the page has loaded, so they never slow the first paint */
+const goMini = () => setTimeout(() => import('https://midnightsatellite.space/space/minilive.js?v=2').catch(() => {}), 1500);
+if (document.readyState === 'complete') goMini(); else addEventListener('load', goMini, { once: true });</script>
 <script>
 (() => {
   // Whole-page sky: twinkling stars in 3 layers that drift with scrolling, plus shooting stars
