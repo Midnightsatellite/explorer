@@ -205,7 +205,8 @@ a.tn:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
 @keyframes hsA{0%,74%{transform:scale(0)}80%{transform:scale(1.25)}84%,100%{transform:scale(1)}}
 @keyframes hsTi{0%,8%{opacity:0;left:50%;top:95%}12%,20%{opacity:1;left:50%;top:95%}24%,38%{opacity:0;left:50%;top:80%}42%,56%{opacity:1;left:50%;top:80%}60%,86%{opacity:0;left:84%;top:39%}88%,96%{opacity:1;left:84%;top:39%}100%{opacity:0}}
 @keyframes hsTa{0%,8%{opacity:0;left:88%;top:6%}12%,20%{opacity:1;left:88%;top:6%}24%,38%{opacity:0;left:62%;top:15%}42%,56%{opacity:1;left:62%;top:15%}60%,86%{opacity:0;left:84%;top:39%}88%,96%{opacity:1;left:84%;top:39%}100%{opacity:0}}
-.mslang{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap;margin-left:auto}.mslang a{color:#ffd27a!important;opacity:1!important;text-decoration:none;padding:4px 0;font-weight:500;border:0!important;background:none!important}.mslang a:hover{text-decoration:underline}.mslang span{color:#7f89a8}html[lang=en] .mslang [lang=en],html[lang=fr] .mslang [lang=fr]{color:#fff!important;font-weight:700;pointer-events:none;text-decoration:none}</style>
+.mslang{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap;margin-left:auto}.mslang a{color:#ffd27a!important;opacity:1!important;text-decoration:none;padding:4px 0;font-weight:500;border:0!important;background:none!important}.mslang a:hover{text-decoration:underline}.mslang span{color:#7f89a8}html[lang=en] .mslang [lang=en],html[lang=fr] .mslang [lang=fr]{color:#fff!important;font-weight:700;pointer-events:none;text-decoration:none}.goApp{display:inline-block;margin:10px 0 0 4px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,210,122,.6);color:#ffd27a;text-decoration:none;font-weight:600}.goApp:hover{background:rgba(255,210,122,.12)}
+</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -351,6 +352,7 @@ a.tn:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
         <h1 data-fr="Voyage dans l'espace en 3D.">Fly through space in 3D.</h1>
         <p class="lead" data-fr="Une appli gratuite pour les enfants curieux et leurs parents : explore le vrai Système solaire, joue et apprends comment marche l'espace.">A free app for curious kids and grown-ups: explore the real Solar System, play space games and learn how space works.</p>
         <a data-goatcounter-click="lp-open-app" class="go" href="https://midnightsatellite.space/space/" data-fr="🚀 Ouvrir Space Explorer">🚀 Open Space Explorer</a>
+        <a data-goatcounter-click="lp-hero-install" class="goApp" href="#install" data-fr="📲 L'ajouter à mon écran d'accueil">📲 Add it to my Home Screen</a>
         <p class="free" data-fr="Gratuit · sans pub · sans compte · marche sur téléphone">Free · no ads · no sign-up · works on phones</p>
       </div>
       <a class="mini" data-mini="hero" data-goatcounter-click="lp-live-saturn" href="https://midnightsatellite.space/space/?go=Saturn"><img src="https://midnightsatellite.space/space/og.jpg" alt=""><span class="lv"><i></i>LIVE</span><span class="ml" data-fr="Saturne, en direct dans l'appli">Saturn, live in the app</span></a>
@@ -387,7 +389,7 @@ a.tn:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
       <h2 data-fr="Questions">Questions</h2>
       <details><summary data-fr="C'est vraiment gratuit ?">Is it really free?</summary><p data-fr="Oui. Tout se joue gratuitement. On peut soutenir le projet par un don ou acheter des pièces pour des bonus, toujours après une question réservée aux adultes.">Yes. Everything can be played for free. You can support it with a tip or buy coins for extras, always behind a grown-up check.</p></details>
       <details><summary data-fr="C'est adapté aux enfants ?">Is it safe for children?</summary><p data-fr="Pas de pub, pas de compte, pas de chat et aucune donnée personnelle nécessaire pour jouer.">No ads, no account, no chat, and no personal data needed to play.</p></details>
-      <details><summary data-fr="Ça marche sur téléphone ?">Does it work on a phone?</summary><p data-fr="Oui, dans n'importe quel navigateur. Ajoutez-la à l'écran d'accueil pour l'ouvrir comme une appli, même sans internet.">Yes, in any browser. Add it to your home screen to open it like an app, even offline.</p>
+      <details id="install"><summary data-fr="Ça marche sur téléphone ?">Does it work on a phone?</summary><p data-fr="Oui, dans n'importe quel navigateur. Ajoutez-la à l'écran d'accueil pour l'ouvrir comme une appli, même sans internet.">Yes, in any browser. Add it to your home screen to open it like an app, even offline.</p>
 <div class="hs">
 <div class="hsCard"><div class="hsPhone ios" aria-hidden="true"><div class="hsScr">
 <div class="hsWeb"><span class="hsUrl">midnightsatellite.space/space</span><span class="hsPl"></span><i class="hsShare">⬆︎</i></div>
@@ -652,5 +654,8 @@ async function iss() { try { const r = await (await fetch('https://api.wherethei
 iss(); setInterval(iss, 5000);
 })();
 </script>
+<script>(function(){function op(){var d=document.getElementById('install');if(!d)return;d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},50)}
+if(location.hash==='#install')addEventListener('load',op);addEventListener('hashchange',function(){if(location.hash==='#install')op()});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#install"]');if(a){e.preventDefault();history.replaceState(null,'','#install');op()}})})();</script>
 </body>
 </html>
