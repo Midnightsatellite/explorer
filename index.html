@@ -547,7 +547,7 @@ else if (d.getMonth() === 11 && d.getDate() === 25) line = T('🎁 It\'s Christm
 else if (d.getMonth() === 11) { const n = days(ny); line = T(`🎆 ${n} day${n > 1 ? 's' : ''} to ${ny.getFullYear()}`, `🎆 ${ny.getFullYear()} dans ${n} jour${n > 1 ? 's' : ''}`); }
 else line = T(`🎆 Happy New Year ${y}!`, `🎆 Bonne année ${y} !`);
 const B = document.createElement('div'); B.className = 'xbanner';
-B.innerHTML = `<b>${T('🎄 Merry Christmas from Midnight Satellite!', '🎄 Joyeux Noël de la part de Midnight Satellite !')}</b><span>${line}</span><a href="https://midnightsatellite.space/space/planets/${F ? 'fr/' : ''}iss.html">${T('Wave at the Space Station on Christmas night 🛰️', 'Fais coucou à la station spatiale le soir de Noël 🛰️')}</a>`;
+B.innerHTML = `<b>${T('🎄 Merry Christmas from Midnight Satellite!', '🎄 Joyeux Noël de la part de Midnight Satellite !')}</b><span>${line}</span><a href="https://midnightsatellite.space/space/iss-tonight.html${F ? '?lang=fr&' : '?'}ref=lp-xmas">${T('When to wave at the Space Station from your town 🛰️', 'Quand faire coucou à la station spatiale depuis ta ville 🛰️')}</a>`;
 document.querySelector('header')?.after(B);
 // Festive hellos
 const hi = document.querySelector('.a-hero .hi'); if (hi) hi.textContent = T('Merry Christmas, explorer! 🎄', 'Joyeux Noël, explorateur ! 🎄');
